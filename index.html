@@ -300,12 +300,14 @@
             border-color: #94a3b8;
             color: #0f172a;
         }
-        [data-theme="light-clean"] .aero-btn-import {
+        [data-theme="light-clean"] .aero-btn-import,
+        [data-theme="light-clean"] .aero-btn-primary {
             background: #16a34a;
             border-color: #15803d;
             color: #ffffff;
         }
-        [data-theme="light-clean"] .aero-btn-import:hover {
+        [data-theme="light-clean"] .aero-btn-import:hover,
+        [data-theme="light-clean"] .aero-btn-primary:hover {
             background: #15803d;
         }
         [data-theme="light-clean"] .aero-log-capsule {
@@ -703,12 +705,20 @@
             z-index: 1000;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
             flex-shrink: 0;
+            flex-wrap: nowrap;
+            overflow: hidden;
+            gap: 12px;
+            box-sizing: border-box;
         }
 
         .header-left {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
+            flex: 1 1 auto;
+            min-width: 0;
+            flex-wrap: nowrap;
+            overflow: hidden;
         }
 
         .aero-brand-badge {
@@ -717,6 +727,9 @@
             gap: 8px;
             padding-right: 12px;
             border-right: 1px solid var(--av-border);
+            height: 28px;
+            box-sizing: border-box;
+            flex-shrink: 0;
         }
 
         .aero-logo-icon {
@@ -754,7 +767,9 @@
             background: var(--av-btn-bg);
             border: 1px solid var(--av-border);
             color: var(--av-text-secondary);
-            padding: 5px 11px;
+            height: 28px;
+            padding: 0 10px;
+            box-sizing: border-box;
             border-radius: 4px;
             font-size: 11px;
             font-weight: 700;
@@ -762,7 +777,11 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            line-height: 1;
             transition: all 0.14s ease;
         }
         .aero-btn-switch:hover {
@@ -777,12 +796,25 @@
             box-shadow: none;
         }
 
+        /* Container for Log Picker and Log Tag Capsule */
+        .log-selector-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            height: 28px;
+            box-sizing: border-box;
+        }
+
         /* Primary Action: Import Log */
         .aero-btn-primary {
             background: #16a34a;
             border: 1px solid #22c55e;
             color: #ffffff;
-            padding: 5px 12px;
+            height: 28px;
+            padding: 0 11px;
+            box-sizing: border-box;
             border-radius: 4px;
             font-size: 11px;
             font-weight: 700;
@@ -790,7 +822,12 @@
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+            line-height: 1;
+            margin: 0;
             transition: all 0.14s ease;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
         }
@@ -808,9 +845,12 @@
             background: var(--av-capsule-bg);
             border: 1px solid var(--av-border);
             border-radius: 4px;
-            height: 27px;
+            height: 28px;
+            box-sizing: border-box;
             overflow: hidden;
             box-shadow: none;
+            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .aero-log-tag {
@@ -819,12 +859,16 @@
             font-family: 'B612 Mono', monospace;
             font-size: 9.5px;
             font-weight: 700;
-            padding: 0 7px;
+            padding: 0 8px;
             height: 100%;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             letter-spacing: 0.5px;
             border-right: 1px solid var(--av-border);
+            box-sizing: border-box;
+            flex-shrink: 0;
+            line-height: 1;
         }
 
         .aero-log-name {
@@ -836,37 +880,54 @@
             display: inline-flex;
             align-items: center;
             height: 100%;
-            max-width: 270px;
+            max-width: 220px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
             user-select: text;
+            box-sizing: border-box;
+            line-height: 1;
         }
 
         /* Telemetry Metadata Strip */
         .aero-meta-strip {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
             font-family: 'B612 Mono', monospace;
             font-size: 10.5px;
             color: var(--av-text-muted);
             background: var(--av-capsule-bg);
-            padding: 3px 8px;
+            padding: 0 9px;
+            height: 28px;
+            box-sizing: border-box;
             border-radius: 4px;
             border: 1px solid var(--av-border);
+            flex-shrink: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            line-height: 1;
         }
         .aero-meta-item {
             color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
         }
         .aero-meta-sep {
             color: #33363e;
+            display: inline-flex;
+            align-items: center;
+            user-select: none;
         }
 
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         /* Avionic Rocker Switcher (3D Spatial vs 2D Tactical) */
@@ -875,22 +936,33 @@
             align-items: center;
             background: var(--av-capsule-bg);
             padding: 2px;
+            height: 28px;
+            box-sizing: border-box;
             border-radius: 4px;
             border: 1px solid var(--av-border);
             box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .aero-rocker-btn {
             background: transparent;
-            border: none;
+            border: 1px solid transparent;
             color: #64748b;
-            padding: 4px 11px;
+            padding: 0 10px;
+            height: 22px;
+            box-sizing: border-box;
             border-radius: 3px;
             font-size: 10.5px;
             font-weight: 700;
             letter-spacing: 0.4px;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: all 0.14s ease;
+            white-space: nowrap;
+            line-height: 1;
         }
         .aero-rocker-btn:hover {
             color: #cbd5e1;
@@ -910,8 +982,8 @@
             background: var(--av-btn-bg, #18191d);
             border: 1px solid var(--av-border, #24262c);
             color: var(--av-text-secondary, #9ca3af);
-            width: 28px;
-            height: 27px;
+            width: 32px;
+            height: 28px;
             border-radius: 4px;
             cursor: pointer;
             display: inline-flex;
@@ -942,16 +1014,17 @@
             background: var(--av-btn-bg);
             border: 1px solid var(--av-border);
             color: var(--av-text-secondary);
-            padding: 5px 9px;
+            width: 32px;
+            height: 28px;
+            box-sizing: border-box;
             border-radius: 4px;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             transition: all 0.14s ease;
+            padding: 0;
+            flex-shrink: 0;
         }
         .aero-btn-graph:hover {
             background: var(--av-surface-hover);
@@ -963,6 +1036,53 @@
             border-color: #22c55e;
             color: #22c55e;
             box-shadow: none;
+        }
+
+        /* Responsive Top Navigation Bar Behavior */
+        @media (max-width: 1550px) {
+            .aero-log-name {
+                max-width: 160px;
+            }
+            #meta-board, .meta-sep-board {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 1380px) {
+            .aero-log-name {
+                max-width: 130px;
+            }
+            #meta-date, .meta-sep-date {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .aero-meta-strip {
+                display: none !important;
+            }
+            .aero-log-name {
+                max-width: 110px;
+            }
+        }
+
+        @media (max-width: 1020px) {
+            #btn-organize-logs span {
+                display: none !important;
+            }
+            #btn-organize-logs {
+                padding: 0 8px;
+            }
+            #btn-toggle-sidebar span {
+                display: none !important;
+            }
+            #btn-toggle-sidebar {
+                padding: 0 8px;
+            }
+            .aero-rocker-btn {
+                padding: 0 7px;
+                font-size: 10px;
+            }
         }
 
         /* ------------------------------------------------------------- */
@@ -5383,7 +5503,7 @@
 
             <div class="log-selector-container">
                 <!-- Import Log File Button (Native Label Trigger) -->
-                <label for="local-file-picker" class="aero-btn-primary" style="cursor: pointer; margin: 0; display: inline-flex; align-items: center; gap: 6px;" title="Import ArduPilot .bin flight log file">
+                <label for="local-file-picker" class="aero-btn-primary" title="Import ArduPilot .bin flight log file">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="17 8 12 3 7 8"></polyline>
@@ -5403,9 +5523,9 @@
             <!-- Telemetry Metadata Strip -->
             <div class="aero-meta-strip">
                 <span id="meta-date" class="aero-meta-item">DATE: ---</span>
-                <span class="aero-meta-sep">|</span>
+                <span class="aero-meta-sep meta-sep-date">|</span>
                 <span id="meta-board" class="aero-meta-item">BOARD: ---</span>
-                <span class="aero-meta-sep">|</span>
+                <span class="aero-meta-sep meta-sep-board">|</span>
                 <span id="meta-dur" class="aero-meta-item" title="Mission Elapsed Time (Total Session Duration)">MET: ---</span>
                 <span class="aero-meta-sep">|</span>
                 <span id="meta-flight-time" class="aero-meta-item" title="Airborne Flight Time (From Airspeed Alive to Touchdown)">FLT: ---</span>
