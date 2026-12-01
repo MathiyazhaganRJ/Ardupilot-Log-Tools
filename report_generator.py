@@ -875,12 +875,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     sec2_lines.append([(None, "--- IMU / AHRS / Level Trim ---")])
     ins_names = [
         "INS_GYR_ID", "INS_ACC_ID", "INS_GYRO_FILTER", "INS_ACCEL_FILTER",
-        "INS_GYROFFS_X", "INS_GYROFFS_Y", "INS_GYROFFS_Z",
-        "INS_ACCOFFS_X", "INS_ACCOFFS_Y", "INS_ACCOFFS_Z",
-        "INS_ACCSCAL_X", "INS_ACCSCAL_Y", "INS_ACCSCAL_Z",
         "INS_GYR2_ID", "INS_ACC2_ID",
-        "INS_GYR2OFFS_X", "INS_GYR2OFFS_Y", "INS_GYR2OFFS_Z",
-        "INS_ACC2OFFS_X", "INS_ACC2OFFS_Y", "INS_ACC2OFFS_Z",
         "AHRS_TRIM_X", "AHRS_TRIM_Y", "AHRS_TRIM_Z",
         "AHRS_ORIENTATION", "AHRS_EKF_TYPE",
     ]
@@ -917,13 +912,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         "GPS1_TYPE", "GPS_AUTO_SWITCH", "GPS_GNSS_MODE", "GPS_POS1_X", "GPS_POS1_Y", "GPS_POS1_Z",
         "COMPASS_ENABLE", "COMPASS_USE", "COMPASS_USE2", "COMPASS_USE3",
         "COMPASS_DEV_ID", "COMPASS_PRIO1_ID", "COMPASS_EXTERNAL", "COMPASS_ORIENT",
-        "COMPASS_OFS_X", "COMPASS_OFS_Y", "COMPASS_OFS_Z",
-        "COMPASS_DIA_X", "COMPASS_DIA_Y", "COMPASS_DIA_Z",
-        "COMPASS_ODI_X", "COMPASS_ODI_Y", "COMPASS_ODI_Z", "COMPASS_SCALE",
         "COMPASS_DEV_ID2", "COMPASS_EXTERN2", "COMPASS_ORIENT2",
-        "COMPASS_OFS2_X", "COMPASS_OFS2_Y", "COMPASS_OFS2_Z",
-        "COMPASS_DIA2_X", "COMPASS_DIA2_Y", "COMPASS_DIA2_Z",
-        "COMPASS_ODI2_X", "COMPASS_ODI2_Y", "COMPASS_ODI2_Z", "COMPASS_SCALE2",
     ]
     comp_present = [p for p in comp_gps_names if p in curr["params"] and (_is_non_def(curr, p) or p in ("GPS1_TYPE", "GPS_AUTO_SWITCH", "COMPASS_DEV_ID", "COMPASS_PRIO1_ID", "COMPASS_EXTERNAL", "COMPASS_ORIENT", "COMPASS_USE2"))]
     sec2_lines.extend(_format_kv_grid(curr, comp_present, cols=3, label_width=16, val_width=11, mark_used=used_params))
@@ -932,7 +921,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         "num": 2,
         "id": "sec-sensors",
         "title": "SENSORS (INS, BARO, ARSPD, COMPASS, AHRS, GPS)",
-        "subtitle": "Hardware IDs, sensor filter frequencies, calibrations, and primary navigation sensors.",
+        "subtitle": "Hardware IDs, sensor filter frequencies, level trim, and navigation sensor configuration (offsets omitted).",
         "lines": sec2_lines,
     })
 
@@ -1262,7 +1251,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     # ------------------------------------------------------------------
     other_non_def = sorted(
         k for k in curr["non_default_names"]
-        if k not in used_params
+        if k not in used_params and not _is_excluded_diff_param(k)
     )
     next_sec_num = 9
     if other_non_def:
