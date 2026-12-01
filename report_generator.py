@@ -553,10 +553,23 @@ def extract_log_config_snapshot(file_path):
     return snapshot
 
 
+_EXCLUDED_DIFF_RE = re.compile(
+    r"^(?:"
+    r"INS_(?:GYR\d*OFFS|GYROFFS|ACC\d*OFFS|ACCOFFS|ACC\d*SCAL|ACCSCAL)_[XYZ]"
+    r"|COMPASS_(?:OFS\d*|DIA\d*|ODI\d*|MOT\d*|SCALE\d*)(?:_[XYZ])?"
+    r")$"
+)
+
+
+def _is_excluded_diff_param(name):
+    """Excludes IMU and Compass calibration offsets from baseline comparison."""
+    return bool(_EXCLUDED_DIFF_RE.match(name or ""))
+
+
 def compute_param_diff(curr_snap, prev_snap):
     """
-    Compares ALL parameters between curr_snap and prev_snap (including STAT_*).
-    Uses final logged values from each log.
+    Compares configuration, tuning, trim, and STAT_* parameters between
+    curr_snap and prev_snap, excluding IMU and Compass calibration offsets.
     """
     if not prev_snap:
         return None
@@ -570,6 +583,8 @@ def compute_param_diff(curr_snap, prev_snap):
 
     all_keys = sorted(set(cp.keys()) | set(pp.keys()))
     for k in all_keys:
+        if _is_excluded_diff_param(k):
+            continue
         in_c = k in cp
         in_p = k in pp
         if in_c and in_p:
@@ -642,8 +657,8 @@ def _is_non_def(snap, name):
         return False
 
 
-def _format_kv_grid(snap, names, cols=3, label_width=18, val_width=10, mark_used=None, suffix_map=None, max_line_len=86):
-    """Formats parameter names into aligned columns while strictly staying within max_line_len."""
+def _format_kv_grid(snap, names, cols=2, label_width=18, val_width=15, mark_used=None, suffix_map=None, max_line_len=82):
+    """Formats parameters into clean, spacious, evenly aligned fixed-width columns."""
     present = [n for n in names if n in snap["params"]]
     if not present:
         return []
@@ -651,14 +666,19 @@ def _format_kv_grid(snap, names, cols=3, label_width=18, val_width=10, mark_used
         mark_used.update(present)
 
     suffix_map = suffix_map or {}
+    # Force clean 2-column spacious layout for readability unless explicitly 1 col
+    eff_cols = 1 if cols == 1 else 2
+    eff_label = max(label_width, 18)
+    eff_val = max(val_width, 16)
+
     entries = []
     for p in present:
         val_str = _fmt_num(_pval(snap, p))
         if p in suffix_map and suffix_map[p]:
             val_str = f"{val_str} {suffix_map[p]}"
-        pad_p = max(1, label_width - len(p))
+        pad_p = max(1, eff_label - len(p))
         eq_part = f"{' ' * pad_p}= {val_str}"
-        pad_v = max(2, val_width - len(val_str))
+        pad_v = max(4, eff_val - len(val_str))
         entries.append((p, eq_part, " " * pad_v))
 
     lines = []
@@ -667,8 +687,7 @@ def _format_kv_grid(snap, names, cols=3, label_width=18, val_width=10, mark_used
     for idx, (p, eq_part, gap_str) in enumerate(entries):
         item_len = len(p) + len(eq_part)
         gap_needed = len(cur_tokens[-1][2]) if cur_tokens else 0
-        if cur_tokens and (len(cur_tokens) >= cols or (cur_len + gap_needed + item_len) > max_line_len):
-            # Flush cur_tokens without trailing gap on last item
+        if cur_tokens and (len(cur_tokens) >= eff_cols or (cur_len + gap_needed + item_len) > max_line_len):
             flushed = []
             for j, (tp, teq, tgap) in enumerate(cur_tokens):
                 flushed.append((tp, teq + (tgap if j < len(cur_tokens) - 1 else "")))
@@ -1265,7 +1284,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         prev_bird = (prev_meta or {}).get("bird_name") or prev["board"]
         diff_lines.append([(None, f"Baseline Log : {diff['prev_filename']} ({diff['prev_date_str']})")])
         diff_lines.append([(None, f"Baseline HW  : {prev_bird} | {diff['prev_firmware']}")])
-        diff_lines.append([(None, f"Diff Summary : {diff['changed_count']} modified (incl. STAT_*), {diff['added_count']} added, {diff['removed_count']} removed")])
+        diff_lines.append([(None, f"Diff Summary : {diff['changed_count']} modified, {diff['added_count']} added, {diff['removed_count']} removed (offsets excluded)")])
         diff_lines.append([(None, "")])
 
         if diff["changed"]:
@@ -1298,8 +1317,8 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
                 diff_lines.append([(pn, f"{pad_n} = {item['prev']} (REMOVED)")])
 
         diff_subtitle = (
-            f"Full parameter comparison against {diff['prev_filename']} "
-            f"(includes all configuration, tuning, trim, and STAT_* parameters)."
+            f"Comparison against {diff['prev_filename']} "
+            f"(includes STAT_* and all config/tuning params; excludes IMU & compass offsets)."
         )
     else:
         diff_lines = [[(None, "(No previous baseline log selected for parameter comparison.)")]]
@@ -1367,8 +1386,8 @@ def render_latex_source(report_data):
         r"\usepackage{etoolbox}",
         "",
         r"\fvset{",
-        r"  fontsize=\fontsize{9.6}{12.8}\selectfont,",
-        r"  xleftmargin=4pt,",
+        r"  fontsize=\fontsize{10.0}{13.2}\selectfont,",
+        r"  xleftmargin=6pt,",
         r"  commandchars=\\\{\}",
         r"}",
         r"\BeforeBeginEnvironment{Verbatim}{\vspace{3pt}}",
