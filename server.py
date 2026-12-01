@@ -19,6 +19,7 @@ import threading
 from PIL import Image
 import parser
 import organizer
+import report_generator
 
 PORT = 8085
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -430,6 +431,98 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                 saved = parser.save_flight_notes_for_path(target_path, notes_dict, folder_path=folder)
                 self._send_json({'success': True, 'path': target_path, 'notes': saved})
             except Exception as e:
+                self._send_json({'success': False, 'error': str(e)})
+            return
+
+        # 10. API: Log Parameter Report Data & Previous Log Diff
+        elif path == '/api/log_report_data':
+            target_path = query.get('path', [None])[0]
+            prev_param = query.get('prev_path', [None])[0]
+            folder = query.get('folder', [None])[0]
+            if not target_path or not os.path.exists(target_path):
+                self._send_json({'success': False, 'error': 'Missing or invalid flight log path'})
+                return
+            try:
+                lb = parser.get_historical_flight_logbook(folder)
+                flights = lb.get('flights', [])
+                curr_meta, candidates, auto_prev_path, meta_by_path = report_generator.resolve_report_candidates(target_path, flights)
+                if prev_param is None or prev_param == 'auto':
+                    selected_prev = auto_prev_path
+                elif prev_param.lower() == 'none' or prev_param == '':
+                    selected_prev = None
+                else:
+                    selected_prev = prev_param
+                prev_meta = meta_by_path.get(os.path.normpath(selected_prev)) if selected_prev else None
+                report_data = report_generator.build_report_structure(
+                    target_path,
+                    prev_path=selected_prev,
+                    flight_meta=curr_meta,
+                    prev_meta=prev_meta,
+                )
+                preview_html = report_generator.render_preview_html(report_data)
+                self._send_json({
+                    'success': True,
+                    'report': report_data,
+                    'preview_html': preview_html,
+                    'candidates': candidates,
+                    'selected_prev_path': selected_prev or '',
+                    'auto_prev_path': auto_prev_path or '',
+                })
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
+                self._send_json({'success': False, 'error': str(e)})
+            return
+
+        # 11. API: Export Log Parameter Report as Compiled LaTeX PDF or .tex
+        elif path == '/api/log_report_export':
+            target_path = query.get('path', [None])[0]
+            prev_param = query.get('prev_path', [None])[0]
+            folder = query.get('folder', [None])[0]
+            fmt = (query.get('format', ['pdf'])[0] or 'pdf').lower()
+            if not target_path or not os.path.exists(target_path):
+                self.send_error(404, "Missing or invalid flight log path")
+                return
+            try:
+                lb = parser.get_historical_flight_logbook(folder)
+                flights = lb.get('flights', [])
+                curr_meta, _, auto_prev_path, meta_by_path = report_generator.resolve_report_candidates(target_path, flights)
+                if prev_param is None or prev_param == 'auto':
+                    selected_prev = auto_prev_path
+                elif prev_param.lower() == 'none' or prev_param == '':
+                    selected_prev = None
+                else:
+                    selected_prev = prev_param
+                prev_meta = meta_by_path.get(os.path.normpath(selected_prev)) if selected_prev else None
+                report_data = report_generator.build_report_structure(
+                    target_path,
+                    prev_path=selected_prev,
+                    flight_meta=curr_meta,
+                    prev_meta=prev_meta,
+                )
+                tex_src = report_generator.render_latex_source(report_data)
+                stem = os.path.splitext(os.path.basename(target_path))[0]
+                safe_stem = "".join(c if c.isalnum() or c in ('-', '_', ' ') else '_' for c in stem).strip() or "Flight_Log"
+
+                if fmt == 'tex':
+                    payload = tex_src.encode('utf-8')
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'text/plain; charset=utf-8')
+                    self.send_header('Content-Disposition', f'attachment; filename="{safe_stem}_Parameters.tex"')
+                    self.send_header('Content-Length', str(len(payload)))
+                    self.end_headers()
+                    self.wfile.write(payload)
+                else:
+                    pdf_bytes = report_generator.compile_latex_pdf(tex_src)
+                    self.send_response(200)
+                    self.send_header('Content-Type', 'application/pdf')
+                    self.send_header('Content-Disposition', f'attachment; filename="{safe_stem}_Parameters.pdf"')
+                    self.send_header('Content-Length', str(len(pdf_bytes)))
+                    self.end_headers()
+                    self.wfile.write(pdf_bytes)
+            except Exception as e:
+                import traceback
+                traceback.print_exc()
                 self._send_json({'success': False, 'error': str(e)})
             return
 

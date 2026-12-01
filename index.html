@@ -4296,6 +4296,250 @@
         }
 
         /* ------------------------------------------------------------- */
+        /* Log Parameter & Baseline Diff Report Modal (.lp-paper)        */
+        /* ------------------------------------------------------------- */
+        #modal-log-report .modal-box {
+            width: 960px;
+            max-width: 96vw;
+            height: 92vh;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            background: #14171f;
+            border: 1px solid #2a3140;
+            border-radius: 8px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+            padding: 0;
+        }
+        #modal-log-report .lr-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: #0f1218;
+            border-bottom: 1px solid #242a36;
+            flex-shrink: 0;
+        }
+        #modal-log-report .lr-title {
+            font-family: 'B612 Mono', Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #modal-log-report .lr-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 16px;
+            background: #171b24;
+            border-bottom: 1px solid #242a36;
+            flex-shrink: 0;
+        }
+        #modal-log-report .lr-baseline-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1 1 380px;
+            min-width: 0;
+        }
+        #modal-log-report .lr-baseline-label {
+            font-family: 'B612 Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            color: #38bdf8;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        #modal-log-report #log-report-baseline-select {
+            flex: 1;
+            min-width: 220px;
+            background: #0c0e13;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-family: 'B612 Mono', Consolas, monospace;
+            font-size: 11px;
+            outline: none;
+        }
+        #modal-log-report #log-report-baseline-select:focus {
+            border-color: #22c55e;
+        }
+        #modal-log-report .lr-jump-bar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .lr-jump-pill {
+            background: #222734;
+            border: 1px solid #333b4d;
+            color: #cbd5e1;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-family: 'B612 Mono', monospace;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+        .lr-jump-pill:hover {
+            background: #2c3345;
+            border-color: #38bdf8;
+            color: #ffffff;
+        }
+        .lr-jump-pill.diff-pill {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(34, 197, 94, 0.45);
+            color: #4ade80;
+        }
+        #modal-log-report .lr-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px 20px;
+            background: #0b0d12;
+        }
+        #modal-log-report .lr-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 16px;
+            background: #0f1218;
+            border-top: 1px solid #242a36;
+            flex-shrink: 0;
+            gap: 10px;
+        }
+        #modal-log-report #log-report-status {
+            font-family: 'B612 Mono', monospace;
+            font-size: 10.5px;
+            color: #94a3b8;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .lp-paper {
+            background: #ffffff;
+            color: #111827;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 26px 32px;
+            border-radius: 3px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+            font-family: 'Latin Modern Roman', 'Computer Modern', 'Times New Roman', serif;
+        }
+        .lp-running-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 9px;
+            color: #374151;
+            border-bottom: 0.75pt solid #111827;
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+        }
+        .lp-doc-title {
+            text-align: center;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            color: #000000;
+            margin: 4px 0 6px 0;
+        }
+        .lp-title-rule {
+            border: none;
+            border-top: 1pt solid #111827;
+            margin: 0 0 12px 0;
+        }
+        .lp-section {
+            margin-bottom: 14px;
+            page-break-inside: avoid;
+        }
+        .lp-sec-heading {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: #000000;
+            margin: 10px 0 3px 0;
+        }
+        .lp-sec-sub {
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 9.5px;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+        .lp-verbatim {
+            font-family: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
+            font-size: 10.5px;
+            line-height: 1.42;
+            color: #111827;
+            background: #fafafa;
+            border-left: 2pt solid #cbd5e1;
+            padding: 6px 10px;
+            margin: 3px 0 6px 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .lp-verbatim strong {
+            font-weight: 700;
+            color: #000000;
+        }
+
+        [data-theme="light-clean"] #modal-log-report .modal-box {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+        }
+        [data-theme="light-clean"] #modal-log-report .lr-header,
+        [data-theme="light-clean"] #modal-log-report .lr-footer {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+        }
+        [data-theme="light-clean"] #modal-log-report .lr-title {
+            color: #0f172a;
+        }
+        [data-theme="light-clean"] #modal-log-report .lr-toolbar {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+        [data-theme="light-clean"] #modal-log-report .lr-baseline-label {
+            color: #0369a1;
+        }
+        [data-theme="light-clean"] #modal-log-report #log-report-baseline-select {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        [data-theme="light-clean"] .lr-jump-pill {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+        [data-theme="light-clean"] .lr-jump-pill:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+            border-color: #0284c7;
+        }
+        [data-theme="light-clean"] .lr-jump-pill.diff-pill {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #15803d;
+        }
+        [data-theme="light-clean"] #modal-log-report .lr-body {
+            background: #e2e8f0;
+        }
+        [data-theme="light-clean"] #modal-log-report #log-report-status {
+            color: #475569;
+        }
+
+        /* ------------------------------------------------------------- */
         /* A4 Print Specification (@media print)                         */
         /* ------------------------------------------------------------- */
         @media print {
@@ -5644,6 +5888,9 @@
                         </button>
                         <button type="button" class="uav-tree-tab-btn" style="flex: 0 0 auto; padding: 4px 7px;" onclick="openParametersModal()" title="View All Vehicle Parameters Table">
                             &#9776; Table
+                        </button>
+                        <button type="button" class="uav-tree-tab-btn" style="flex: 0 0 auto; padding: 4px 7px; color: #38bdf8;" onclick="openLogReportModal()" title="Generate Parameter Report &amp; Baseline Diff (LaTeX PDF)">
+                            Report
                         </button>
                     </div>
 
@@ -7351,6 +7598,7 @@
                             <td><span class="cell-wind">${windStr}</span></td>
                             <td class="atis-no-print" style="white-space: nowrap;">
                                 <button class="btn-table-debrief ${hasNotes ? 'debriefed' : ''}" onclick="event.stopPropagation(); openFlightNotesModal('${f.filepath.replace(/\\/g, '\\\\')}')" title="${hasNotes ? 'View & Edit Flight Notes (Saved)' : 'Add Flight Notes'}">${hasNotes ? 'NOTES' : 'NOTES'}</button>
+                                <button class="btn-table-debrief" onclick="event.stopPropagation(); openLogReportModal('${f.filepath.replace(/\\/g, '\\\\')}')" title="Open Parameter Report &amp; Diff vs. Previous Log (LaTeX PDF)">PARAMS</button>
                                 <button class="btn-table-load" onclick="event.stopPropagation(); loadAtisFlight('${f.filepath.replace(/\\/g, '\\\\')}')">LOAD FLIGHT</button>
                             </td>
                         </tr>
@@ -10557,7 +10805,9 @@
             if (openModal) {
                 // Allow Escape key to close the active modal dialog gracefully
                 if (e.key === 'Escape') {
-                    if (document.getElementById('modal-flight-notes')?.style.display !== 'none') {
+                    if (document.getElementById('modal-log-report')?.style.display !== 'none') {
+                        closeLogReportModal();
+                    } else if (document.getElementById('modal-flight-notes')?.style.display !== 'none') {
                         closeFlightNotesModal();
                     } else if (document.getElementById('modal-flight-specs')?.style.display !== 'none') {
                         closeSpecsModal();
@@ -12600,6 +12850,7 @@
 
                 <button type="button" class="uav-pill-action-btn" onclick="exportParametersFile('param')" style="padding: 6px 10px; font-size: 11px;" title="Download ArduPilot standard .param file">Export .param</button>
                 <button type="button" class="uav-pill-action-btn" onclick="exportParametersFile('csv')" style="padding: 6px 10px; font-size: 11px;" title="Download CSV spreadsheet">Export CSV</button>
+                <button type="button" class="uav-pill-action-btn" onclick="closeParametersModal(); openLogReportModal();" style="padding: 6px 10px; font-size: 11px; border-color: #22c55e; color: #4ade80;" title="Generate Formal Parameter Report &amp; Previous Log Diff (LaTeX PDF)">Param Report</button>
             </div>
 
             <!-- Table Header -->
@@ -12933,5 +13184,228 @@
             </div>
         </div>
     </div>
+    <!-- Modal: DataFlash Log Parameter & Baseline Diff Report -->
+    <div id="modal-log-report" class="modal-overlay atis-no-print" style="display: none;" onclick="if(event.target===this) closeLogReportModal()" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
+        <div class="modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
+            <div class="lr-header">
+                <div class="lr-title">
+                    <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></span>
+                    <span>DATAFLASH PARAMETER REPORT &amp; BASELINE DIFF</span>
+                    <span id="log-report-header-file" style="font-size: 10.5px; color: #38bdf8; font-weight: 500; margin-left: 6px;"></span>
+                </div>
+                <button type="button" class="avionics-close-dot" onclick="closeLogReportModal()" title="Close (Esc)">&times;</button>
+            </div>
+
+            <div class="lr-toolbar">
+                <div class="lr-baseline-wrap">
+                    <label for="log-report-baseline-select" class="lr-baseline-label">Compare Against:</label>
+                    <select id="log-report-baseline-select" onchange="onLogReportBaselineChange(this.value)">
+                        <option value="auto">Loading baseline logs...</option>
+                    </select>
+                </div>
+                <div class="lr-jump-bar" id="log-report-jump-bar">
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-summary')">Summary</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-sensors')">Sensors</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-serial')">Serial</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-rc-batt')">RC/Batt</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-servos')">Servos</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-tuning')">Tuning</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-ekf3')">EKF3</button>
+                    <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-waypoints')">Waypoints</button>
+                    <button type="button" class="lr-jump-pill diff-pill" onclick="scrollToReportSection('sec-diff')">Diff vs Prev</button>
+                </div>
+            </div>
+
+            <div id="log-report-preview-body" class="lr-body">
+                <div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'B612 Mono', monospace; font-size: 12px;">
+                    Extracting parameters and building report...
+                </div>
+            </div>
+
+            <div class="lr-footer">
+                <div id="log-report-status">Ready</div>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <button type="button" class="uav-pill-action-btn" onclick="closeLogReportModal()" style="padding: 6px 14px; font-size: 11px;">CLOSE</button>
+                    <button type="button" class="uav-pill-action-btn" onclick="downloadLogReport('tex')" style="padding: 6px 12px; font-size: 11px;" title="Download editable LaTeX .tex source">EXPORT .TEX</button>
+                    <button type="button" class="uav-pill-action-btn" onclick="printLogReportPreview()" style="padding: 6px 12px; font-size: 11px;" title="Print A4 preview directly">PRINT A4</button>
+                    <button type="button" id="btn-export-latex-pdf" onclick="downloadLogReport('pdf')" style="padding: 6px 16px; font-size: 11px; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-family: 'B612 Mono', monospace; font-weight: 700; border-radius: 4px; cursor: pointer;" title="Compile with MiKTeX pdflatex (Computer Modern / Latin Modern) and download PDF">EXPORT LATEX PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let activeReportLogPath = '';
+        let activeReportPrevPath = 'auto';
+        let activeReportPreviewHtml = '';
+
+        function openLogReportModal(targetPath) {
+            const pathToUse = targetPath || (currentFlightData && currentFlightData.metadata ? currentFlightData.metadata.path : '');
+            if (!pathToUse) {
+                alert('Please load a flight log first.');
+                return;
+            }
+            activeReportLogPath = pathToUse;
+            activeReportPrevPath = 'auto';
+
+            const modal = document.getElementById('modal-log-report');
+            const bodyEl = document.getElementById('log-report-preview-body');
+            const headerFile = document.getElementById('log-report-header-file');
+            const statusEl = document.getElementById('log-report-status');
+            if (headerFile) {
+                const fn = pathToUse.replace(/\\/g, '/').split('/').pop();
+                headerFile.textContent = fn ? `[${fn}]` : '';
+            }
+            if (bodyEl) {
+                bodyEl.innerHTML = `<div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'B612 Mono', monospace; font-size: 12px;">Extracting DataFlash PARM, CMD, and computing parameter diff...</div>`;
+            }
+            if (statusEl) statusEl.textContent = 'Generating report...';
+            if (modal) modal.style.display = 'flex';
+
+            fetchAndRenderLogReport(pathToUse, 'auto', true);
+        }
+
+        function closeLogReportModal() {
+            const modal = document.getElementById('modal-log-report');
+            if (modal) modal.style.display = 'none';
+        }
+
+        function onLogReportBaselineChange(prevVal) {
+            if (!activeReportLogPath) return;
+            activeReportPrevPath = prevVal || 'none';
+            const statusEl = document.getElementById('log-report-status');
+            if (statusEl) statusEl.textContent = 'Recomputing parameter comparison...';
+            fetchAndRenderLogReport(activeReportLogPath, activeReportPrevPath, false);
+        }
+
+        async function fetchAndRenderLogReport(targetPath, prevPath, populateDropdown) {
+            const bodyEl = document.getElementById('log-report-preview-body');
+            const statusEl = document.getElementById('log-report-status');
+            const selectEl = document.getElementById('log-report-baseline-select');
+            const folderInput = document.getElementById('sidebar-atis-folder-input') || document.getElementById('atis-folder-input');
+            const folderVal = (folderInput && folderInput.value) ? folderInput.value.trim() : '';
+
+            try {
+                let url = `/api/log_report_data?path=${encodeURIComponent(targetPath)}&prev_path=${encodeURIComponent(prevPath || 'auto')}`;
+                if (folderVal) url += `&folder=${encodeURIComponent(folderVal)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (!data.success) {
+                    throw new Error(data.error || 'Failed to build parameter report');
+                }
+
+                activeReportPrevPath = data.selected_prev_path || 'none';
+                activeReportPreviewHtml = data.preview_html || '';
+
+                if (populateDropdown && selectEl) {
+                    const cands = data.candidates || [];
+                    const autoPath = (data.auto_prev_path || '').toLowerCase();
+                    let optsHtml = `<option value="none">None (Skip Parameter Comparison)</option>`;
+                    cands.forEach(c => {
+                        const isAuto = autoPath && c.filepath.toLowerCase() === autoPath;
+                        const tag = isAuto ? '[AUTO PREV] ' : (c.same_bird ? '[SAME BIRD] ' : '');
+                        const birdTxt = c.bird_name || c.fc_name || 'Aircraft';
+                        const dtTxt = c.date_str ? c.date_str.slice(0, 16) : '';
+                        const label = `${tag}${dtTxt} | ${c.filename} (${birdTxt})`;
+                        const sel = (c.filepath.toLowerCase() === activeReportPrevPath.toLowerCase()) ? 'selected' : '';
+                        optsHtml += `<option value="${escapeHtml(c.filepath)}" ${sel}>${escapeHtml(label)}</option>`;
+                    });
+                    selectEl.innerHTML = optsHtml;
+                }
+
+                if (bodyEl) {
+                    bodyEl.innerHTML = activeReportPreviewHtml;
+                }
+
+                if (statusEl && data.report) {
+                    const curr = data.report.curr || {};
+                    const ds = data.report.diff_summary;
+                    let msg = `${curr.non_default_count || 0} non-default / ${curr.total_params || 0} total params`;
+                    if (ds && data.report.prev) {
+                        msg += ` | Diff vs ${data.report.prev.filename}: ${ds.changed_count} modified, ${ds.added_count} added, ${ds.removed_count} removed`;
+                    }
+                    statusEl.textContent = msg;
+                }
+            } catch (err) {
+                console.error('Log report error:', err);
+                if (bodyEl) {
+                    bodyEl.innerHTML = `<div style="padding: 24px; color: #f87171; font-family: 'B612 Mono', monospace; font-size: 12px;">Error generating report: ${escapeHtml(err.message)}</div>`;
+                }
+                if (statusEl) statusEl.textContent = `Error: ${err.message}`;
+            }
+        }
+
+        function scrollToReportSection(secId) {
+            const container = document.getElementById('log-report-preview-body');
+            const target = document.getElementById(secId);
+            if (container && target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        async function downloadLogReport(format) {
+            if (!activeReportLogPath) return;
+            const statusEl = document.getElementById('log-report-status');
+            const pdfBtn = document.getElementById('btn-export-latex-pdf');
+            const folderInput = document.getElementById('sidebar-atis-folder-input') || document.getElementById('atis-folder-input');
+            const folderVal = (folderInput && folderInput.value) ? folderInput.value.trim() : '';
+
+            let url = `/api/log_report_export?path=${encodeURIComponent(activeReportLogPath)}&prev_path=${encodeURIComponent(activeReportPrevPath || 'none')}&format=${encodeURIComponent(format || 'pdf')}`;
+            if (folderVal) url += `&folder=${encodeURIComponent(folderVal)}`;
+
+            if (format === 'pdf' && pdfBtn) {
+                pdfBtn.disabled = true;
+                pdfBtn.textContent = 'COMPILING LATEX...';
+            }
+            if (statusEl) {
+                statusEl.textContent = (format === 'pdf') ? 'Compiling formal LaTeX PDF via MiKTeX pdflatex...' : 'Generating LaTeX .tex source...';
+            }
+
+            try {
+                const res = await fetch(url);
+                const ctype = res.headers.get('Content-Type') || '';
+                if (!res.ok || ctype.includes('application/json')) {
+                    const errJson = await res.json().catch(() => ({ error: 'Export failed' }));
+                    throw new Error(errJson.error || 'Export failed');
+                }
+                const blob = await res.blob();
+                const disp = res.headers.get('Content-Disposition') || '';
+                const m = disp.match(/filename="([^"]+)"/);
+                const dlName = m ? m[1] : `Flight_Report.${format}`;
+                const objUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = objUrl;
+                a.download = dlName;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
+                if (statusEl) statusEl.textContent = `Downloaded ${dlName}`;
+            } catch (err) {
+                alert('Export failed: ' + err.message);
+                if (statusEl) statusEl.textContent = `Export failed: ${err.message}`;
+            } finally {
+                if (pdfBtn) {
+                    pdfBtn.disabled = false;
+                    pdfBtn.textContent = 'EXPORT LATEX PDF';
+                }
+            }
+        }
+
+        function printLogReportPreview() {
+            if (!activeReportPreviewHtml) return;
+            const printContainer = document.getElementById('flight-whitepaper-print-container');
+            if (!printContainer) return;
+            printContainer.innerHTML = activeReportPreviewHtml;
+            document.body.classList.add('printing-whitepaper');
+            window.print();
+            window.addEventListener('afterprint', () => {
+                document.body.classList.remove('printing-whitepaper');
+            }, { once: true });
+            setTimeout(() => {
+                document.body.classList.remove('printing-whitepaper');
+            }, 1500);
+        }
+    </script>
 </body>
 </html>
