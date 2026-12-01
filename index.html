@@ -3916,24 +3916,24 @@
         .tag-temp-warm { color: #fbbf24; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
         .tag-temp-hot  { color: #fca5a5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
 
-        /* Clean Light Mode Numeric Cell Styling */
+        /* High-Contrast Light Mode Crisp Typography Colors */
         [data-theme="light-clean"] table.atis-table td {
-            color: #1e293b !important;
-            font-weight: 500;
+            color: #0f172a !important;
+            font-weight: 600;
             font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
             font-variant-numeric: tabular-nums;
         }
         [data-theme="light-clean"] .cell-coords {
-            color: #475569 !important;
-            font-weight: 400 !important;
+            color: #334155 !important;
+            font-weight: 600 !important;
         }
         [data-theme="light-clean"] .cell-elev {
             color: #0f172a !important;
-            font-weight: 500 !important;
+            font-weight: 700 !important;
         }
         [data-theme="light-clean"] .cell-duration {
-            color: #334155 !important;
-            font-weight: 500 !important;
+            color: #0f172a !important;
+            font-weight: 700 !important;
         }
         [data-theme="light-clean"] .tag-temp-cool {
             color: #0369a1 !important;
@@ -3986,16 +3986,16 @@
         }
         [data-theme="light-clean"] .cell-da {
             color: #0f172a !important;
-            font-weight: 900 !important;
+            font-weight: 700 !important;
             font-size: 11.5px !important;
         }
         [data-theme="light-clean"] .cell-wind {
             color: #0f172a !important;
-            font-weight: 800 !important;
+            font-weight: 700 !important;
         }
         [data-theme="light-clean"] .tag-date-time {
             color: #0f172a !important;
-            font-weight: 800 !important;
+            font-weight: 700 !important;
         }
         [data-theme="light-clean"] .month-stat-chip {
             background: #ffffff !important;
@@ -4065,13 +4065,14 @@
             color: #ffffff;
         }
         .btn-table-debrief.debriefed {
-            background: rgba(48, 209, 88, 0.20);
-            border-color: #30d158;
-            color: #30d158;
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
         }
         .btn-table-debrief.debriefed:hover {
-            background: rgba(48, 209, 88, 0.32);
-            color: #86efac;
+            background: #15803d;
+            border-color: #15803d;
+            color: #ffffff;
         }
         [data-theme="light-clean"] .btn-table-debrief {
             background: #dcfce7;
@@ -5390,13 +5391,13 @@
         }
 
         [data-theme="light-clean"] .month-badge-pill {
-            background: #eff6ff !important;
-            color: #1d4ed8 !important;
-            border: 1px solid #bfdbfe !important;
+            background: #007aff !important;
+            color: #ffffff !important;
+            border: none !important;
             padding: 3px 9px !important;
-            border-radius: 5px !important;
+            border-radius: 6px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 600 !important;
+            font-weight: 700 !important;
             letter-spacing: 0.4px !important;
             box-shadow: none !important;
         }
@@ -5404,30 +5405,30 @@
         [data-theme="light-clean"] .month-stat-chip {
             background: #ffffff !important;
             border: 1px solid #cbd5e1 !important;
-            color: #475569 !important;
+            color: #334155 !important;
             padding: 3px 8px !important;
-            border-radius: 5px !important;
+            border-radius: 6px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
             font-variant-numeric: tabular-nums !important;
             font-size: 10px !important;
-            font-weight: 500 !important;
+            font-weight: 600 !important;
         }
 
         [data-theme="light-clean"] .month-stat-chip strong {
             color: #0f172a !important;
-            font-weight: 600 !important;
+            font-weight: 700 !important;
         }
 
         /* Table Badges in Light Mode */
         [data-theme="light-clean"] .atis-tag-callsign {
             display: inline-block !important;
-            padding: 2px 7px !important;
-            border-radius: 5px !important;
-            font-weight: 600 !important;
+            padding: 2.5px 7px !important;
+            border-radius: 6px !important;
+            font-weight: 700 !important;
             font-size: 10.5px !important;
-            background: #f1f5f9 !important;
-            color: #475569 !important;
-            border: 1px solid #cbd5e1 !important;
+            background: #eff6ff !important;
+            color: #007aff !important;
+            border: 1px solid #bfdbfe !important;
             min-width: 24px !important;
             text-align: center !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
@@ -5439,21 +5440,21 @@
             align-items: center !important;
             gap: 4px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 500 !important;
+            font-weight: 600 !important;
             font-size: 11px !important;
             color: #0f172a !important;
-            background: #f8fafc !important;
+            background: #f1f5f9 !important;
             border: 1px solid #cbd5e1 !important;
-            padding: 2px 8px !important;
-            border-radius: 5px !important;
+            padding: 2.5px 8px !important;
+            border-radius: 6px !important;
             cursor: pointer !important;
             transition: all 0.12s ease !important;
             box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .tag-bird-name:hover {
-            background: #f1f5f9 !important;
-            border-color: #94a3b8 !important;
+            background: #e2e8f0 !important;
+            border-color: #007aff !important;
         }
 
         [data-theme="light-clean"] .tag-specs-weight {
@@ -5493,9 +5494,9 @@
             border: 1px solid #cbd5e1 !important;
             border-radius: 5px !important;
             padding: 2px 8px !important;
-            color: #334155 !important;
+            color: #0f172a !important;
             font-size: 11px !important;
-            font-weight: 500 !important;
+            font-weight: 600 !important;
             display: inline-flex !important;
             align-items: center !important;
             gap: 4px !important;
@@ -5523,22 +5524,22 @@
             background: transparent !important;
             border: none !important;
             font-size: 11px !important;
-            font-weight: 500 !important;
-            color: #475569 !important;
+            font-weight: 700 !important;
+            color: #ea580c !important;
             white-space: nowrap !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
             letter-spacing: 0.1px !important;
         }
 
         [data-theme="light-clean"] .tag-fc-name:hover {
-            color: #0f172a !important;
+            color: #c2410c !important;
             background: transparent !important;
             text-decoration: underline !important;
         }
 
         [data-theme="light-clean"] .tag-flt-time {
-            font-weight: 600 !important;
-            color: #30d158 !important;
+            font-weight: 700 !important;
+            color: #16a34a !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
@@ -5547,10 +5548,10 @@
             padding: 0 !important;
         }
 
-        /* Clean Minimal Thermal Palette for Light Mode */
+        /* Crisp Light Mode Thermal Palette (Blue / Green / Orange / Red) */
         [data-theme="light-clean"] .tag-temp-cool {
-            color: #0369a1 !important;
-            font-weight: 600 !important;
+            color: #0284c7 !important;
+            font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5559,8 +5560,8 @@
         }
 
         [data-theme="light-clean"] .tag-temp-nom {
-            color: #30d158 !important;
-            font-weight: 600 !important;
+            color: #16a34a !important;
+            font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5569,8 +5570,8 @@
         }
 
         [data-theme="light-clean"] .tag-temp-warm {
-            color: #b45309 !important;
-            font-weight: 600 !important;
+            color: #d97706 !important;
+            font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5579,8 +5580,8 @@
         }
 
         [data-theme="light-clean"] .tag-temp-hot {
-            color: #b91c1c !important;
-            font-weight: 600 !important;
+            color: #dc2626 !important;
+            font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5590,8 +5591,8 @@
 
         /* Action Buttons in Table */
         [data-theme="light-clean"] .btn-table-load {
-            background: #2563eb !important;
-            border: 1px solid #1d4ed8 !important;
+            background: #007aff !important;
+            border: none !important;
             color: #ffffff !important;
             padding: 3.5px 10px !important;
             border-radius: 5px !important;
@@ -5603,14 +5604,14 @@
         }
 
         [data-theme="light-clean"] .btn-table-load:hover {
-            background: #1d4ed8 !important;
+            background: #0a84ff !important;
             box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .btn-table-debrief {
             background: #f1f5f9 !important;
             border: 1px solid #cbd5e1 !important;
-            color: #334155 !important;
+            color: #0f172a !important;
             padding: 3px 8px !important;
             border-radius: 6px !important;
             font-size: 9.5px !important;
@@ -5621,13 +5622,19 @@
         [data-theme="light-clean"] .btn-table-debrief:hover {
             background: #e2e8f0 !important;
             color: #0f172a !important;
-            border-color: #2563eb !important;
+            border-color: #007aff !important;
         }
 
         [data-theme="light-clean"] .btn-table-debrief.debriefed {
-            background: #dcfce7 !important;
+            background: #16a34a !important;
             border-color: #16a34a !important;
-            color: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        [data-theme="light-clean"] .btn-table-debrief.debriefed:hover {
+            background: #15803d !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
         }
 
         /* Top Bar Rocker Switcher in Light Mode */
@@ -5981,7 +5988,7 @@
                         </button>
                     </div>
 
-                    <input type="text" id="field-search-input" class="uav-filter-box" placeholder="Type keyword to filter (e.g. volt, speed, batt, pid)..." oninput="onSidebarFilterInput(this.value)">
+                    <input type="text" id="field-search-input" class="uav-filter-box" placeholder="Search params..." oninput="onSidebarFilterInput(this.value)">
                     <div id="tree-search-summary" style="display: none; font-size: 10px; color: #22c55e; padding: 2px 4px 6px 4px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; border-bottom: 1px solid #24262c; margin-bottom: 6px;"></div>
 
                     <div id="message-tree" style="flex: 1; overflow-y: auto;"></div>
@@ -11390,22 +11397,7 @@
                 }
             });
 
-            // 4. Autopilot Vehicle Parameters (PARM)
-            if (typeof currentFlightParameters !== 'undefined') {
-                Object.keys(currentFlightParameters).forEach(p => {
-                    if (!seen.has(p)) {
-                        seen.add(p);
-                        const val = currentFlightParameters[p];
-                        list.push({
-                            id: p,
-                            name: p,
-                            type: 'parm',
-                            badge: `Param = ${val}`,
-                            label: p
-                        });
-                    }
-                });
-            }
+            // Only graph telemetry signals, channels, aliases, and math functions are searchable here
 
             // 5. Mathematical Functions
             const mathOps = ['sqrt', 'abs', 'min', 'max', 'exp', 'log', 'sin', 'cos', 'tan'];
@@ -11469,8 +11461,8 @@
             const syns = synonyms[q] || [];
 
             if (!q) {
-                // Return high-priority default signals when empty
-                const defaults = ['BAT.Volt', 'BAT.Curr', 'BAT.Power', 'ARSP.Airspeed', 'GPS.Spd', 'alt', 'rel_alt', 'CTUN.ThO', 'AOA.AOA', 'Calc.Density', 'BATT_CAPACITY'];
+                // Return common graph signals when empty
+                const defaults = ['BAT.Volt', 'BAT.Curr', 'BAT.Power', 'ARSP.Airspeed', 'GPS.Spd', 'alt', 'rel_alt', 'CTUN.ThO', 'AOA.AOA', 'Calc.Density'];
                 return all.filter(s => defaults.includes(s.name));
             }
 
@@ -11580,8 +11572,8 @@
 
             panel.style.display = 'block';
             if (title) {
-                const qLabel = token ? `for "${token}"` : `(Common Signals)`;
-                title.textContent = `Matching Signals & Parameters ${qLabel} (${matches.length}):`;
+                const qLabel = token ? `for "${token}"` : '';
+                title.textContent = qLabel ? `Graph Signals ${qLabel} (${matches.length})` : `Graph Signals (${matches.length})`;
             }
 
             chips.innerHTML = '';
@@ -12805,83 +12797,53 @@
 
     <!-- Custom Expression Modal Dialog -->
     <div id="expression-modal" class="modal-overlay" onclick="if(event.target===this) closeExpressionModal()">
-        <div class="modal-box" style="width: 520px; max-width: 95vw; border: 1px solid #282a32; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); background: #0f1013;">
-            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                <span>ADD CUSTOM EXPRESSION</span>
+        <div class="modal-box" style="width: 460px; max-width: 95vw; border-radius: 10px; padding: 20px;">
+            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--av-border); padding-bottom: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></span>
+                    <span style="font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px;">ADD CUSTOM EXPRESSION</span>
+                </div>
                 <button type="button" class="avionics-close-dot" onclick="closeExpressionModal()" title="Close">&times;</button>
             </div>
-            <p style="font-size: 11px; color: #94a3b8; margin: 0 0 12px 0; line-height: 1.4;">
-                Enter a mathematical formula using telemetry signals (e.g. <code>BAT.Volt * BAT.Curr</code>, <code>ARSP.Airspeed * 3.6</code>, <code>alt - field_elev</code>, <code>sqrt(XKF2.VWN^2 + XKF2.VWE^2)</code>).
-            </p>
 
-            <!-- Quick Preset Chips -->
-            <div style="margin-bottom: 8px;">
-                <div style="font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px;">Quick Presets</div>
-                <div style="display: flex; flex-wrap: wrap; gap: 5px;">
-                    <button type="button" class="uav-pill-action-btn" style="font-size: 10px; padding: 2px 7px;" onclick="setCustomExprPreset('BAT.Volt * BAT.Curr', 'Power (W)', 1)">Power (W)</button>
-                    <button type="button" class="uav-pill-action-btn" style="font-size: 10px; padding: 2px 7px;" onclick="setCustomExprPreset('ARSP.Airspeed * 3.6', 'Airspeed (km/h)', 0)">Airspeed (km/h)</button>
-                    <button type="button" class="uav-pill-action-btn" style="font-size: 10px; padding: 2px 7px;" onclick="setCustomExprPreset('GPS.Spd * 3.6', 'Groundspeed (km/h)', 0)">Groundspeed (km/h)</button>
-                    <button type="button" class="uav-pill-action-btn" style="font-size: 10px; padding: 2px 7px;" onclick="setCustomExprPreset('alt - field_elev', 'Height AGL (m)', 0)">Height AGL (m)</button>
-                    <button type="button" class="uav-pill-action-btn" style="font-size: 10px; padding: 2px 7px;" onclick="setCustomExprPreset('sqrt(XKF2.VWN^2 + XKF2.VWE^2)', 'Wind Speed (m/s)', 0)">Wind Speed (m/s)</button>
-                    <button type="button" class="uav-pill-action-btn" style="font-size: 10px; padding: 2px 7px;" onclick="setCustomExprPreset('0.5 * Calc.Density * ARSP.Airspeed^2', 'Dynamic Press q (Pa)', 1)">Dyn Press q (Pa)</button>
-                </div>
-            </div>
-
-            <!-- Popular Keyword Quick Selector Strip -->
-            <div id="expr-quick-keywords" style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-bottom: 10px;">
-                <span style="font-size: 9px; color: #64748b; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Quick Keywords:</span>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('BAT')">BAT</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('ARSP')">ARSP</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('GPS')">GPS</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('CTUN')">CTUN</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('ATT')">ATT</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('BARO')">BARO</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('XKF')">XKF</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('alt')">alt</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('volt')">volt</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('curr')">curr</button>
-                <button type="button" class="expr-chip-btn" onclick="filterExprKeywords('power')">power</button>
-            </div>
-
-            <!-- Formula Input with Keyword Autocomplete -->
-            <label style="display: block; font-size: 10.5px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px;">
-                Mathematical Expression <span style="color: #ef4444;">*</span>
+            <!-- Formula Input -->
+            <label style="display: block; font-size: 11px; font-weight: 600; color: var(--av-text-secondary); margin-bottom: 6px;">
+                Expression <span style="color: #ef4444;">*</span>
             </label>
-            <div style="position: relative; margin-bottom: 8px;">
-                <input type="text" id="custom-expr-input" class="modal-input" placeholder="Type keyword or formula (e.g. BAT, ARSP, volt, alt)..." style="margin-bottom: 0; padding-right: 28px;" oninput="onCustomExprInput(this)" onkeydown="onCustomExprKeyDown(event)" onfocus="onCustomExprFocus(this)" autocomplete="off" spellcheck="false">
-                <button type="button" id="custom-expr-clear-btn" onclick="clearCustomExprInput()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: #64748b; font-size: 14px; cursor: pointer; display: none; line-height: 1;" title="Clear">&times;</button>
+            <div style="position: relative; margin-bottom: 10px;">
+                <input type="text" id="custom-expr-input" class="modal-input" placeholder="Search graph params or formula..." style="margin-bottom: 0; padding-right: 28px; height: 34px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px;" oninput="onCustomExprInput(this)" onkeydown="onCustomExprKeyDown(event)" onfocus="onCustomExprFocus(this)" autocomplete="off" spellcheck="false">
+                <button type="button" id="custom-expr-clear-btn" onclick="clearCustomExprInput()" style="position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--av-text-muted); font-size: 14px; cursor: pointer; display: none; line-height: 1;" title="Clear">&times;</button>
             </div>
 
-            <!-- Live Keyword Parameter / Signal Selection Box -->
-            <div id="expr-keyword-selection-panel" style="margin-bottom: 12px; display: none;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <span id="expr-matching-title" style="font-size: 10px; font-weight: 700; color: #22c55e; text-transform: uppercase; letter-spacing: 0.5px;">Matching Signals & Parameters:</span>
-                    <span style="font-size: 9px; color: #64748b;">Click chip or press Down Arrow to insert</span>
+            <!-- Graph Signal Selection Box -->
+            <div id="expr-keyword-selection-panel" style="margin-bottom: 14px; display: none;">
+                <div style="margin-bottom: 5px;">
+                    <span id="expr-matching-title" style="font-size: 10px; font-weight: 600; color: #22c55e; text-transform: uppercase; letter-spacing: 0.4px;">Graph Signals</span>
                 </div>
-                <div id="expr-matching-chips" style="display: flex; flex-wrap: wrap; gap: 5px; max-height: 110px; overflow-y: auto; padding: 6px 8px; background: #090a0c; border-radius: 4px; border: 1px solid #24262c;"></div>
+                <div id="expr-matching-chips" style="display: flex; flex-wrap: wrap; gap: 5px; max-height: 120px; overflow-y: auto; padding: 8px; background: var(--av-capsule-bg); border-radius: 6px; border: 1px solid var(--av-border);"></div>
             </div>
 
             <!-- Label Input -->
-            <label style="display: block; font-size: 10.5px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px;">
-                Curve Label (Optional)
+            <label style="display: block; font-size: 11px; font-weight: 600; color: var(--av-text-secondary); margin-bottom: 6px;">
+                Label (Optional)
             </label>
-            <input type="text" id="custom-expr-label" class="modal-input" placeholder="e.g. Total Electrical Power (W)" style="margin-bottom: 12px;">
+            <input type="text" id="custom-expr-label" class="modal-input" style="margin-bottom: 12px; height: 34px;">
 
             <!-- Target Y-Axis Selection -->
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; background: #090a0c; padding: 8px 10px; border-radius: 4px; border: 1px solid #24262c;">
-                <label style="font-size: 11px; font-weight: 600; color: #cbd5e1;">Target Plot Axis:</label>
-                <select id="custom-expr-axis" style="background: #0f1013; color: #ffffff; border: 1px solid #282a32; border-radius: 4px; padding: 4px 8px; font-size: 11px; outline: none;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; background: var(--av-capsule-bg); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--av-border);">
+                <label style="font-size: 11px; font-weight: 600; color: var(--av-text-secondary);">Target Axis</label>
+                <select id="custom-expr-axis" style="background: var(--av-panel-surface); color: var(--av-text-primary); border: 1px solid var(--av-border); border-radius: 5px; padding: 4px 8px; font-size: 11px; outline: none;">
                     <option value="0">Axis 1 (Left Y1)</option>
                     <option value="1">Axis 2 (Right Y2)</option>
                 </select>
             </div>
 
             <!-- Error message feedback -->
-            <div id="custom-expr-error" style="display: none; color: #f87171; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 10px; border-radius: 4px; margin-bottom: 12px;"></div>
+            <div id="custom-expr-error" style="display: none; color: #f87171; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, monospace; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 10px; border-radius: 4px; margin-bottom: 12px;"></div>
 
-            <div class="modal-actions">
-                <button type="button" class="uav-pill-action-btn" onclick="closeExpressionModal()" style="padding: 5px 12px; font-size: 11px;">Cancel</button>
-                <button type="button" class="btn" onclick="addCustomExpression()" style="padding: 5px 14px; font-size: 11px; background: #22c55e; color: #000000; font-weight: 700; border: none; border-radius: 4px; cursor: pointer;">Add to Plot</button>
+            <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 8px;">
+                <button type="button" class="uav-pill-action-btn" onclick="closeExpressionModal()" style="padding: 6px 14px; font-size: 11px;">Cancel</button>
+                <button type="button" class="btn" onclick="addCustomExpression()" style="padding: 6px 16px; font-size: 11px; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-weight: 600; border-radius: 5px; cursor: pointer;">Add to Plot</button>
             </div>
         </div>
     </div>
