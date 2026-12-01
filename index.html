@@ -2427,6 +2427,28 @@
             border-color: #22c55e;
             box-shadow: none;
         }
+        .uav-tree-report-btn {
+            flex: 0 0 auto !important;
+            padding: 4px 10px !important;
+            background: #16a34a !important;
+            border: 1px solid #22c55e !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+        }
+        .uav-tree-report-btn:hover {
+            background: #15803d !important;
+            border-color: #22c55e !important;
+            color: #ffffff !important;
+        }
+        [data-theme="light-clean"] .uav-tree-report-btn {
+            background: #16a34a !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+        }
+        [data-theme="light-clean"] .uav-tree-report-btn:hover {
+            background: #15803d !important;
+            color: #ffffff !important;
+        }
         .uav-param-row {
             display: flex;
             align-items: center;
@@ -5946,18 +5968,15 @@
                     <span class="uav-caret">&#9662;</span>
                 </div>
                 <div id="tree-wrapper" style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
-                    <!-- Tree Tab Bar: Channels vs Parameters -->
+                    <!-- Tree Tab Bar: Channels, Table, Report -->
                     <div class="uav-tree-tabs">
                         <button type="button" id="tab-telemetry-tree" class="uav-tree-tab-btn active" onclick="switchSidebarTreeTab('telemetry')">
                             Channels (<span id="telemetry-ch-count">0</span>)
                         </button>
-                        <button type="button" id="tab-params-tree" class="uav-tree-tab-btn" onclick="switchSidebarTreeTab('parameters')">
-                            Parameters (<span id="vehicle-params-count">0</span>)
-                        </button>
-                        <button type="button" class="uav-tree-tab-btn" style="flex: 0 0 auto; padding: 4px 7px;" onclick="openParametersModal()" title="View All Vehicle Parameters Table">
+                        <button type="button" class="uav-tree-tab-btn" style="flex: 0 0 auto; padding: 4px 10px;" onclick="openParametersModal()" title="View All Vehicle Parameters Table">
                             &#9776; Table
                         </button>
-                        <button type="button" class="uav-tree-tab-btn" style="flex: 0 0 auto; padding: 4px 7px; color: #38bdf8;" onclick="openLogReportModal()" title="Generate Parameter Report &amp; Baseline Diff (LaTeX PDF)">
+                        <button type="button" class="uav-tree-tab-btn uav-tree-report-btn" onclick="openLogReportModal()" title="Generate Parameter Report &amp; Baseline Diff (LaTeX PDF)">
                             Report
                         </button>
                     </div>
@@ -9959,7 +9978,7 @@
                     chCount += n.querySelectorAll('.field-item[style*="display: flex"]').length;
                 });
                 let paramHint = matchingParams > 0
-                    ? ` &nbsp;|&nbsp; <a href="javascript:void(0)" onclick="switchSidebarTreeTab('parameters')" style="color:#fbbf24; text-decoration:underline;">${matchingParams} Vehicle Params &rarr;</a>`
+                    ? ` &nbsp;|&nbsp; <a href="javascript:void(0)" onclick="openParametersModal()" style="color:#fbbf24; text-decoration:underline;">${matchingParams} Vehicle Params &rarr;</a>`
                     : '';
                 summaryEl.innerHTML = `<span><strong>${chCount}</strong> channels in <strong>${nodes.length}</strong> msgs</span>${paramHint}`;
             } else {
@@ -12891,8 +12910,8 @@
 
     <!-- Vehicle Parameters Register Modal Dialog -->
     <div id="params-modal" class="modal-overlay" onclick="if(event.target===this) closeParametersModal()">
-        <div class="modal-box" style="width: 760px; max-width: 95vw; max-height: 85vh; display: flex; flex-direction: column; border: 1px solid #282a32; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); padding: 18px 22px; background: #0f1013;">
-            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+        <div class="modal-box" style="width: 860px; max-width: 95vw; max-height: 85vh; display: flex; flex-direction: column; border: 1px solid #282a32; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); padding: 18px 22px; background: #0f1013;">
+            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #f8fafc;">
                 <span>ARDUPILOT VEHICLE PARAMETERS REGISTER (PARM)</span>
                 <button type="button" class="avionics-close-dot" onclick="closeParametersModal()" title="Close">&times;</button>
             </div>
@@ -12901,10 +12920,10 @@
             </p>
 
             <!-- Search and Filter Bar -->
-            <div style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
-                <input type="text" id="params-modal-search" class="modal-input" placeholder="Search parameters (e.g. BATT_, WP_SPEED, TECS, PTCH)..." style="margin-bottom: 0; flex: 1;" oninput="onParamsModalSearchInput(this.value)">
+            <div style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: nowrap;">
+                <input type="text" id="params-modal-search" class="modal-input" placeholder="Search parameters (e.g. BATT_, WP_SPEED, TECS, PTCH)..." style="margin-bottom: 0; flex: 1 1 auto; min-width: 180px; height: 32px; box-sizing: border-box;" oninput="onParamsModalSearchInput(this.value)">
                 
-                <select id="params-modal-subsystem" class="uav-axis-select" style="padding: 7px 10px; background: #090a0c; color: #ffffff; border: 1px solid #24262c; border-radius: 4px; font-size: 11px;" onchange="onParamsModalSubsystemChange(this.value)">
+                <select id="params-modal-subsystem" class="uav-axis-select" style="flex: 0 0 185px; width: 185px; min-width: 170px; height: 32px; box-sizing: border-box; padding: 0 10px; background: #090a0c; color: #ffffff; border: 1px solid #24262c; border-radius: 4px; font-size: 11px;" onchange="onParamsModalSubsystemChange(this.value)">
                     <option value="all">All Subsystems</option>
                     <option value="BATT">Battery & Power (BATT_)</option>
                     <option value="ARSPD">Airspeed Sensors (ARSPD_)</option>
@@ -12920,9 +12939,9 @@
                     <option value="EKF">EKF & Navigation (EKF_, AHRS_, INS_)</option>
                 </select>
 
-                <button type="button" class="uav-pill-action-btn" onclick="exportParametersFile('param')" style="padding: 6px 10px; font-size: 11px;" title="Download ArduPilot standard .param file">Export .param</button>
-                <button type="button" class="uav-pill-action-btn" onclick="exportParametersFile('csv')" style="padding: 6px 10px; font-size: 11px;" title="Download CSV spreadsheet">Export CSV</button>
-                <button type="button" class="uav-pill-action-btn" onclick="closeParametersModal(); openLogReportModal();" style="padding: 6px 10px; font-size: 11px; border-color: #22c55e; color: #4ade80;" title="Generate Formal Parameter Report &amp; Previous Log Diff (LaTeX PDF)">Param Report</button>
+                <button type="button" class="uav-pill-action-btn" onclick="exportParametersFile('param')" style="flex: 0 0 auto; white-space: nowrap; height: 30px; padding: 0 11px; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;" title="Download ArduPilot standard .param file">Export .param</button>
+                <button type="button" class="uav-pill-action-btn" onclick="exportParametersFile('csv')" style="flex: 0 0 auto; white-space: nowrap; height: 30px; padding: 0 11px; font-size: 11px; display: inline-flex; align-items: center; justify-content: center;" title="Download CSV spreadsheet">Export CSV</button>
+                <button type="button" class="uav-pill-action-btn" onclick="closeParametersModal(); openLogReportModal();" style="flex: 0 0 auto; white-space: nowrap; height: 30px; padding: 0 12px; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-weight: 700;" title="Generate Formal Parameter Report &amp; Previous Log Diff (LaTeX PDF)">Param Report</button>
             </div>
 
             <!-- Table Header -->
