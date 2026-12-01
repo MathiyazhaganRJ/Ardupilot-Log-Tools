@@ -284,6 +284,7 @@ def parse_flight_telemetry(file_path, target_samples=8000):
 
     last_sample_t = 0.0
     sample_interval = 0.05  # 20 Hz timeline
+    dirty_msgs = {}
 
     while True:
         msg = mlog.recv_match(type=TARGET_TYPES, blocking=False)
@@ -364,26 +365,16 @@ def parse_flight_telemetry(file_path, target_samples=8000):
             continue
         t_s = t_us / 1e6
 
-        # Determine instance prefix
+        # Determine instance prefix and defer expensive to_dict()/rounding until sample ticks
         inst_col = INST_MSGS.get(mtype)
         inst = getattr(msg, inst_col, None) if inst_col else None
         prefix = f"{mtype}[{inst}]" if inst is not None else mtype
 
-        # Register in logged formats
         if prefix not in logged_formats and mtype in fmts:
             col_list = [c for c in fmts[mtype] if c not in ('TimeUS', inst_col)]
             logged_formats[prefix] = col_list
 
-        # Fast dictionary extraction & float sanitization (no NaN/Inf)
-        d = msg.to_dict()
-        for k, v in d.items():
-            if k in ('mavpackettype', 'TimeUS', inst_col):
-                continue
-            if isinstance(v, (int, float)):
-                v_clean = clean_num(v)
-                current_state[f"{prefix}.{k}"] = v_clean
-                if inst == 0:
-                    current_state[f"{mtype}.{k}"] = v_clean
+        dirty_msgs[prefix] = (msg, inst_col, mtype, inst)
 
         # Standard navigation & attitude updates
         if mtype == 'GPS':
@@ -487,6 +478,23 @@ def parse_flight_telemetry(file_path, target_samples=8000):
 
         # Sample onto the synchronized timeline at 20 Hz
         if (t_s - last_sample_t) >= sample_interval and t_s > 0:
+            if dirty_msgs:
+                for d_prefix, (d_msg, d_inst_col, d_mtype, d_inst) in dirty_msgs.items():
+                    d = d_msg.to_dict()
+                    for k, v in d.items():
+                        if k == 'mavpackettype' or k == 'TimeUS' or k == d_inst_col:
+                            continue
+                        if isinstance(v, float):
+                            v_clean = None if (math.isnan(v) or math.isinf(v)) else round(v, 4)
+                            current_state[f"{d_prefix}.{k}"] = v_clean
+                            if d_inst == 0:
+                                current_state[f"{d_mtype}.{k}"] = v_clean
+                        elif isinstance(v, int):
+                            current_state[f"{d_prefix}.{k}"] = v
+                            if d_inst == 0:
+                                current_state[f"{d_mtype}.{k}"] = v
+                dirty_msgs.clear()
+
             rec = dict(current_state)
             rec['time'] = round(t_s, 2)
             rec['mode'] = cur_mode

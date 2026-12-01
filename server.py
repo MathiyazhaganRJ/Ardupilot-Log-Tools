@@ -24,6 +24,25 @@ import report_generator
 PORT = 8085
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 LOG_CACHE = {}
+LOG_WIRE_CACHE = {}  # {path: (raw_json_bytes, gzip_json_bytes)}
+
+
+def encode_json_pair(data):
+    """Serializes response JSON safely and pre-compresses payloads over 1 KB."""
+    try:
+        raw_bytes = json.dumps(data, allow_nan=False).encode('utf-8')
+    except (ValueError, TypeError):
+        def sanitize(obj):
+            if isinstance(obj, float):
+                return None if (math.isnan(obj) or math.isinf(obj)) else obj
+            elif isinstance(obj, dict):
+                return {k: sanitize(v) for k, v in obj.items()}
+            elif isinstance(obj, list):
+                return [sanitize(v) for v in obj]
+            return obj
+        raw_bytes = json.dumps(sanitize(data), allow_nan=False).encode('utf-8')
+    gz_bytes = gzip.compress(raw_bytes, compresslevel=4) if len(raw_bytes) > 1024 else None
+    return raw_bytes, gz_bytes
 
 # Local Tile & DEM Cache Directories (integrated with SITL cache if present)
 LOCAL_TILE_CACHE = os.environ.get("SITL_TILE_CACHE", r"C:\Users\KARSHAK_Tamal\Desktop\Git\ArdupilotSITL\tile_cache\My_Home_Airfield")
@@ -175,14 +194,26 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                 self._send_json({'success': False, 'error': 'No log file found'})
                 return
 
+            if target_path in LOG_WIRE_CACHE:
+                raw_bytes, gz_bytes = LOG_WIRE_CACHE[target_path]
+                self._send_preencoded_json(raw_bytes, gz_bytes)
+                return
+
             if target_path in LOG_CACHE:
-                self._send_json({'success': True, 'cached': True, **LOG_CACHE[target_path]})
+                payload_obj = {'success': True, 'cached': True, **LOG_CACHE[target_path]}
+                raw_bytes, gz_bytes = encode_json_pair(payload_obj)
+                LOG_WIRE_CACHE[target_path] = (raw_bytes, gz_bytes)
+                self._send_preencoded_json(raw_bytes, gz_bytes)
                 return
 
             try:
                 res = parser.parse_flight_telemetry(target_path)
                 LOG_CACHE[target_path] = res
-                self._send_json({'success': True, 'cached': False, **res})
+                # Pre-encode cached response for subsequent requests while returning cached=False now
+                first_raw, first_gz = encode_json_pair({'success': True, 'cached': False, **res})
+                cached_raw, cached_gz = encode_json_pair({'success': True, 'cached': True, **res})
+                LOG_WIRE_CACHE[target_path] = (cached_raw, cached_gz)
+                self._send_preencoded_json(first_raw, first_gz)
             except Exception as e:
                 self._send_json({'success': False, 'error': str(e)})
             return
@@ -885,33 +916,26 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
 
         self.send_error(404, "Not found")
 
-    def _send_json(self, data):
-        try:
-            payload = json.dumps(data, allow_nan=False).encode('utf-8')
-        except (ValueError, TypeError):
-            import math
-            def sanitize(obj):
-                if isinstance(obj, float):
-                    return None if (math.isnan(obj) or math.isinf(obj)) else obj
-                elif isinstance(obj, dict):
-                    return {k: sanitize(v) for k, v in obj.items()}
-                elif isinstance(obj, list):
-                    return [sanitize(v) for v in obj]
-                return obj
-            payload = json.dumps(sanitize(data), allow_nan=False).encode('utf-8')
+    def _send_preencoded_json(self, raw_bytes, gz_bytes):
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Access-Control-Allow-Origin', '*')
         self.send_header('Cache-Control', 'no-cache, no-store, must-revalidate')
 
         accept_encoding = self.headers.get('Accept-Encoding', '') if hasattr(self, 'headers') and self.headers else ''
-        if 'gzip' in accept_encoding and len(payload) > 1024:
-            payload = gzip.compress(payload, compresslevel=4)
+        if gz_bytes is not None and 'gzip' in accept_encoding:
+            payload = gz_bytes
             self.send_header('Content-Encoding', 'gzip')
+        else:
+            payload = raw_bytes
 
         self.send_header('Content-Length', str(len(payload)))
         self.end_headers()
         self.wfile.write(payload)
+
+    def _send_json(self, data):
+        raw_bytes, gz_bytes = encode_json_pair(data)
+        self._send_preencoded_json(raw_bytes, gz_bytes)
 
     def log_message(self, format, *args):
         pass
@@ -943,7 +967,8 @@ def background_preload_first_log():
             print(f"[PRELOAD] Pre-parsing flight log: {logs[0]['filename']}...")
             res = parser.parse_flight_telemetry(target)
             LOG_CACHE[target] = res
-            print(f"[PRELOAD] Flight log pre-cached successfully.")
+            LOG_WIRE_CACHE[target] = encode_json_pair({'success': True, 'cached': True, **res})
+            print(f"[PRELOAD] Flight log pre-cached & pre-serialized successfully.")
     except Exception as e:
         print(f"[PRELOAD] Background preload notice: {e}")
 

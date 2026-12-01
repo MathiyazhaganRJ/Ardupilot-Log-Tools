@@ -302,28 +302,28 @@
             color: #0f172a;
         }
         [data-theme="light-clean"] .aero-btn-switch.active {
-            background: #ecfdf5;
-            border-color: #10b981;
-            color: #047857;
+            background: #ffffff;
+            border-color: #16a34a;
+            color: #16a34a;
             box-shadow: none;
         }
         [data-theme="light-clean"] .aero-btn-import,
         [data-theme="light-clean"] .aero-btn-primary {
-            background: #059669;
-            border-color: #047857;
+            background: #16a34a;
+            border-color: #15803d;
             color: #ffffff;
         }
         [data-theme="light-clean"] .aero-btn-import:hover,
         [data-theme="light-clean"] .aero-btn-primary:hover {
-            background: #047857;
+            background: #15803d;
         }
         [data-theme="light-clean"] .aero-log-capsule {
             background: #f8fafc;
             border-color: #cbd5e1;
         }
         [data-theme="light-clean"] .aero-log-tag {
-            background: #ecfdf5;
-            color: #059669;
+            background: #f1f5f9;
+            color: #16a34a;
             border-right-color: #cbd5e1;
         }
         [data-theme="light-clean"] .aero-log-name {
@@ -817,8 +817,8 @@
 
         /* Primary Action: Import Log */
         .aero-btn-primary {
-            background: #059669;
-            border: 1px solid #10b981;
+            background: #16a34a;
+            border: 1px solid #22c55e;
             color: #ffffff;
             height: 28px;
             padding: 0 11px;
@@ -840,9 +840,9 @@
             box-shadow: none;
         }
         .aero-btn-primary:hover {
-            background: #047857;
-            border-color: #059669;
-            color: #ffffff;
+            background: #22c55e;
+            border-color: #22c55e;
+            color: #000000;
             box-shadow: none;
         }
 
@@ -862,8 +862,8 @@
         }
 
         .aero-log-tag {
-            background: rgba(16, 185, 129, 0.10);
-            color: #34d399;
+            background: #18191d;
+            color: #22c55e;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 9.5px;
             font-weight: 600;
@@ -2723,20 +2723,20 @@
         }
 
         .aero-loader-card {
-            background: rgba(8, 11, 10, 0.94);
-            border: 1px solid rgba(34, 197, 94, 0.38);
-            border-radius: 16px;
-            padding: 26px 36px;
+            background: #121316;
+            border: 1px solid #24262c;
+            border-radius: 10px;
+            padding: 20px 24px;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 30px rgba(34, 197, 94, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-            min-width: 380px;
-            max-width: 480px;
+            align-items: stretch;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+            width: 340px;
+            max-width: 90vw;
             user-select: none;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            transform: scale(0.96);
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scale(0.98);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         #log-loading-overlay.active .aero-loader-card {
@@ -2744,77 +2744,35 @@
         }
 
         [data-theme="light-clean"] #log-loading-overlay {
-            background: rgba(245, 247, 248, 0.72);
+            background: rgba(248, 250, 252, 0.78);
         }
 
         [data-theme="light-clean"] .aero-loader-card {
-            background: rgba(255, 255, 255, 0.96);
-            border: 1px solid rgba(22, 163, 74, 0.36);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12), 0 0 24px rgba(22, 163, 74, 0.14);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10);
         }
 
-        .aero-radar-spinner {
-            width: 68px;
-            height: 68px;
-            margin-bottom: 16px;
-            position: relative;
+        .simple-loader-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
         }
 
-        .radar-svg {
-            width: 100%;
-            height: 100%;
-            overflow: visible;
+        .simple-spinner-ring {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.14);
+            border-top-color: #22c55e;
+            animation: radarSpin 0.8s linear infinite;
+            flex-shrink: 0;
         }
 
-        .radar-track {
-            fill: none;
-            stroke: rgba(255, 255, 255, 0.14);
-            stroke-width: 2.5;
-        }
-
-        [data-theme="light-clean"] .radar-track {
-            stroke: rgba(0, 0, 0, 0.12);
-        }
-
-        .radar-sweep {
-            fill: none;
-            stroke: #22c55e;
-            stroke-width: 2.5;
-            stroke-linecap: round;
-            stroke-dasharray: 60 160;
-            transform-origin: 40px 40px;
-            animation: radarSpin 1.35s linear infinite;
-            filter: drop-shadow(0 0 7px rgba(34, 197, 94, 0.85));
-        }
-
-        [data-theme="light-clean"] .radar-sweep {
-            stroke: #16a34a;
-            filter: drop-shadow(0 0 5px rgba(22, 163, 74, 0.45));
-        }
-
-        .radar-inner {
-            fill: none;
-            stroke: rgba(34, 197, 94, 0.22);
-            stroke-width: 1.5;
-            stroke-dasharray: 4 4;
-        }
-
-        [data-theme="light-clean"] .radar-inner {
-            stroke: rgba(22, 163, 74, 0.22);
-        }
-
-        .radar-aircraft {
-            fill: #ee3424;
-            stroke: #ffffff;
-            stroke-width: 1.4;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.75));
-        }
-
-        [data-theme="light-clean"] .radar-aircraft {
-            fill: #ee3424;
-            stroke: #ffffff;
-            stroke-width: 1.4;
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+        [data-theme="light-clean"] .simple-spinner-ring {
+            border-color: rgba(15, 23, 42, 0.12);
+            border-top-color: #16a34a;
         }
 
         @keyframes radarSpin {
@@ -2823,27 +2781,22 @@
         }
 
         .aero-loader-title {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-            color: #22c55e;
-            text-transform: uppercase;
-            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            color: #e2e8f0;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         [data-theme="light-clean"] .aero-loader-title {
-            color: #16a34a;
+            color: #0f172a;
         }
 
         .aero-loader-filename {
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 600;
             color: #ffffff;
-            letter-spacing: 0.1px;
-            margin-bottom: 6px;
-            text-align: center;
-            max-width: 440px;
+            margin-bottom: 4px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -2855,56 +2808,53 @@
         }
 
         .aero-loader-status {
-            font-size: 11.5px;
-            color: #cbd5e1;
-            margin-bottom: 16px;
-            text-align: center;
-            min-height: 16px;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+            min-height: 15px;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
 
         [data-theme="light-clean"] .aero-loader-status {
-            color: #475569;
+            color: #64748b;
         }
 
         .aero-linear-track {
-            width: 320px;
-            height: 5px;
-            background: rgba(255, 255, 255, 0.12);
-            border-radius: 4px;
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.10);
+            border-radius: 3px;
             overflow: hidden;
             position: relative;
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6);
         }
 
         [data-theme="light-clean"] .aero-linear-track {
-            background: rgba(0, 0, 0, 0.10);
-            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12);
+            background: #e2e8f0;
         }
 
         .aero-linear-bar {
             height: 100%;
             width: 0%;
-            background: linear-gradient(90deg, #15803d, #22c55e, #4ade80);
-            border-radius: 4px;
+            background: #22c55e;
+            border-radius: 3px;
             transition: width 0.16s ease-out;
-            box-shadow: 0 0 12px rgba(34, 197, 94, 0.85);
+            box-shadow: none;
         }
 
         [data-theme="light-clean"] .aero-linear-bar {
-            background: linear-gradient(90deg, #16a34a, #22c55e);
-            box-shadow: 0 0 10px rgba(22, 163, 74, 0.5);
+            background: #16a34a;
+            box-shadow: none;
         }
 
         .aero-loader-bottom {
-            width: 320px;
+            width: 100%;
             display: flex;
             justify-content: space-between;
             margin-top: 8px;
             font-size: 11px;
-            font-family: 'JetBrains Mono', monospace;
-            font-weight: 600;
-            letter-spacing: 0.4px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
             color: #94a3b8;
         }
 
@@ -3053,21 +3003,21 @@
         }
 
         .atis-btn-primary {
-            background: #059669;
-            border: 1px solid #10b981;
-            color: #ffffff;
-            font-weight: 600;
+            background: #30d158;
+            border: none;
+            color: #051408;
+            font-weight: 700;
             box-shadow: none;
         }
 
         .atis-btn-primary:hover {
-            background: #047857;
-            color: #ffffff;
+            background: #34c759;
+            color: #000000;
         }
 
         [data-theme="light-clean"] .atis-btn-primary {
-            background: #059669;
-            border: 1px solid #047857;
+            background: #16a34a;
+            border: 1px solid #15803d;
             color: #ffffff;
         }
 
@@ -3178,12 +3128,12 @@
         }
 
         .pill-stat strong {
-            color: #34d399;
+            color: #30d158;
             font-weight: 600;
         }
 
         [data-theme="light-clean"] .pill-stat strong {
-            color: #059669;
+            color: #15803d;
         }
 
         .pill-sep {
@@ -3423,9 +3373,9 @@
         }
 
         .legend-density-normal {
-            background: rgba(16, 185, 129, 0.10);
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.24);
+            background: rgba(48, 209, 88, 0.16);
+            color: #30d158;
+            border: 1px solid rgba(48, 209, 88, 0.35);
         }
 
         .legend-density-hot {
@@ -3435,16 +3385,16 @@
         }
 
         [data-theme="light-clean"] .legend-chip {
-            font-weight: 500 !important;
+            font-weight: 600 !important;
             font-size: 10px !important;
             padding: 2.5px 9px !important;
             border-radius: 5px !important;
         }
 
         [data-theme="light-clean"] .legend-density-normal {
-            background: #ecfdf5 !important;
-            color: #047857 !important;
-            border: 1px solid #a7f3d0 !important;
+            background: #dcfce7 !important;
+            color: #15803d !important;
+            border: 1px solid #86efac !important;
         }
 
         [data-theme="light-clean"] .legend-density-hot {
@@ -3732,15 +3682,15 @@
         }
 
         .tag-specs-weight {
-            background: rgba(255, 255, 255, 0.05) !important;
-            color: #e2e8f0 !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            border-radius: 5px !important;
-            padding: 2px 8px !important;
+            background: #16a34a !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-radius: 9999px !important;
+            padding: 2.5px 9.5px !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
             font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
-            font-weight: 500 !important;
+            font-weight: 600 !important;
             letter-spacing: 0.1px !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -3750,15 +3700,15 @@
         }
 
         .tag-specs-weight:hover {
-            background: rgba(255, 255, 255, 0.10) !important;
-            border-color: rgba(255, 255, 255, 0.24) !important;
+            background: #15803d !important;
+            border: none !important;
             color: #ffffff !important;
             box-shadow: none !important;
         }
 
         .tag-specs-weight .bird-edit-icon {
-            stroke: currentColor;
-            opacity: 0.6;
+            stroke: #ffffff;
+            opacity: 0.85;
         }
 
         .tag-specs-weight:hover .bird-edit-icon {
@@ -3913,7 +3863,7 @@
         }
         .tag-flt-time {
             font-weight: 600;
-            color: #34d399;
+            color: #30d158;
             font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
             font-variant-numeric: tabular-nums;
             font-size: 11px;
@@ -3962,7 +3912,7 @@
             font-size: 11px;
         }
         .tag-temp-cool { color: #7dd3fc; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
-        .tag-temp-nom  { color: #6ee7b7; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-nom  { color: #30d158; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
         .tag-temp-warm { color: #fbbf24; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
         .tag-temp-hot  { color: #fca5a5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
 
@@ -4115,13 +4065,13 @@
             color: #ffffff;
         }
         .btn-table-debrief.debriefed {
-            background: rgba(16, 185, 129, 0.12);
-            border-color: rgba(16, 185, 129, 0.35);
-            color: #6ee7b7;
+            background: rgba(48, 209, 88, 0.20);
+            border-color: #30d158;
+            color: #30d158;
         }
         .btn-table-debrief.debriefed:hover {
-            background: rgba(16, 185, 129, 0.22);
-            color: #a7f3d0;
+            background: rgba(48, 209, 88, 0.32);
+            color: #86efac;
         }
         [data-theme="light-clean"] .btn-table-debrief {
             background: #dcfce7;
@@ -4945,11 +4895,11 @@
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
         #sidebar-logbook-content .sidebar-rescan-btn {
-            background: #059669 !important;
-            border: 1px solid #10b981 !important;
-            color: #ffffff !important;
+            background: #30d158 !important;
+            border: none !important;
+            color: #041c0c !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 600 !important;
+            font-weight: 700 !important;
             font-size: 10.5px !important;
             border-radius: 6px !important;
             padding: 5px 8px !important;
@@ -4958,7 +4908,7 @@
             transition: all 0.15s ease !important;
         }
         #sidebar-logbook-content .sidebar-rescan-btn:hover {
-            background: #047857 !important;
+            background: #34c759 !important;
             box-shadow: none !important;
         }
         #sidebar-logbook-content .btn.atis-btn.sidebar-export-btn,
@@ -5010,7 +4960,7 @@
             font-family: 'Inter', -apple-system, sans-serif !important;
         }
         #sidebar-logbook-content #sidebar-stat-airborne-time {
-            color: #34d399 !important;
+            color: #30d158 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             font-weight: 600 !important;
@@ -5169,12 +5119,12 @@
             background: #e2e8f0 !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-rescan-btn {
-            background: #059669 !important;
+            background: #16a34a !important;
             color: #ffffff !important;
-            border: 1px solid #047857 !important;
+            border: none !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-rescan-btn:hover {
-            background: #047857 !important;
+            background: #15803d !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .btn.atis-btn.sidebar-export-btn,
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-export-btn,
@@ -5342,8 +5292,8 @@
         }
 
         [data-theme="light-clean"] .atis-btn-primary {
-            background: #059669 !important;
-            border: 1px solid #047857 !important;
+            background: #16a34a !important;
+            border: none !important;
             color: #ffffff !important;
             border-radius: 6px !important;
             font-weight: 600 !important;
@@ -5351,7 +5301,7 @@
         }
 
         [data-theme="light-clean"] .atis-btn-primary:hover {
-            background: #047857 !important;
+            background: #15803d !important;
         }
 
         [data-theme="light-clean"] .atis-btn-print {
@@ -5377,7 +5327,7 @@
         }
 
         [data-theme="light-clean"] .pill-stat strong {
-            color: #059669 !important;
+            color: #30d158 !important;
             font-weight: 600 !important;
         }
 
@@ -5507,16 +5457,16 @@
         }
 
         [data-theme="light-clean"] .tag-specs-weight {
-            background: #f8fafc !important;
-            color: #0f172a !important;
-            border: 1px solid #cbd5e1 !important;
+            background: #16a34a !important;
+            color: #ffffff !important;
+            border: none !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
             font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
-            font-weight: 500 !important;
+            font-weight: 600 !important;
             letter-spacing: 0.1px !important;
-            border-radius: 5px !important;
-            padding: 2px 8px !important;
+            border-radius: 9999px !important;
+            padding: 2.5px 9.5px !important;
             box-shadow: none !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -5524,9 +5474,8 @@
         }
 
         [data-theme="light-clean"] .tag-specs-weight:hover {
-            background: #f1f5f9 !important;
-            color: #0f172a !important;
-            border-color: #94a3b8 !important;
+            background: #15803d !important;
+            color: #ffffff !important;
             box-shadow: none !important;
         }
 
@@ -5589,7 +5538,7 @@
 
         [data-theme="light-clean"] .tag-flt-time {
             font-weight: 600 !important;
-            color: #059669 !important;
+            color: #30d158 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
@@ -5610,7 +5559,7 @@
         }
 
         [data-theme="light-clean"] .tag-temp-nom {
-            color: #059669 !important;
+            color: #30d158 !important;
             font-weight: 600 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
@@ -6065,7 +6014,7 @@
                 <div class="sidebar-section sidebar-repo-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
                         <span style="font-size: 9.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.6px; text-transform: uppercase;">LOGS REPOSITORY</span>
-                        <span id="sidebar-stat-log-count" style="font-size: 9.5px; font-weight: 600; color: #34d399; background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.24); padding: 2px 7px; border-radius: 10px; font-family: 'Inter', -apple-system, sans-serif; font-variant-numeric: tabular-nums;">618 LOGS</span>
+                        <span id="sidebar-stat-log-count" style="font-size: 9.5px; font-weight: 600; color: #30d158; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.25); padding: 2px 7px; border-radius: 10px; font-family: 'Inter', -apple-system, sans-serif; font-variant-numeric: tabular-nums;">618 LOGS</span>
                     </div>
                     <input type="text" id="sidebar-atis-folder-input" class="atis-input-path sidebar-folder-box" placeholder="C:\Users\KARSHAK_Tamal\Desktop\Logs" readonly />
                     <div style="display: flex; gap: 6px;">
@@ -6156,61 +6105,39 @@
 
         <div id="content-area">
 
-            <!-- Mid Log Loading Progress Overlay (Avionics Circular Radar + Precision Linear Progress Bar) -->
+            <!-- Minimal Log Loading Overlay -->
             <div id="log-loading-overlay">
                 <div class="aero-loader-card">
-                    <div class="aero-radar-spinner">
-                        <svg class="radar-svg" viewBox="0 0 80 80">
-                            <circle class="radar-track" cx="40" cy="40" r="34" />
-                            <circle class="radar-sweep" cx="40" cy="40" r="34" />
-                            <circle class="radar-inner" cx="40" cy="40" r="20" />
-                            <!-- Center Red Aircraft Chevron (Matching Garmin Cockpit Navigation Style) -->
-                            <g class="radar-aircraft-group" style="filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));">
-                                <polygon points="40,25 33,45 40,40" fill="#c72b27" />
-                                <polygon points="40,25 40,40 47,45" fill="#ee3424" />
-                                <line x1="40" y1="25" x2="40" y2="40" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
-                                <polygon points="40,25 47,45 40,40 33,45" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
-                            </g>
-                        </svg>
+                    <div class="simple-loader-head">
+                        <div class="simple-spinner-ring"></div>
+                        <div class="aero-loader-title">Loading Flight Log</div>
                     </div>
-                    <div class="aero-loader-title">LOADING FLIGHT TELEMETRY</div>
                     <div id="aero-loader-filename" class="aero-loader-filename">Loading...</div>
-                    <div id="aero-loader-status" class="aero-loader-status">Parsing binary dataflash frames...</div>
+                    <div id="aero-loader-status" class="aero-loader-status">Reading telemetry data...</div>
                     <div class="aero-linear-track">
                         <div id="aero-linear-bar" class="aero-linear-bar"></div>
                     </div>
                     <div class="aero-loader-bottom">
-                        <span id="aero-loader-stage">EXTRACTING PACKETS</span>
+                        <span id="aero-loader-stage">Processing</span>
                         <span id="aero-loader-pct">0%</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Flight Logbook Repository Rescan Overlay (Avionics Screen Cover-Up) -->
+            <!-- Minimal Flight Logbook Rescan Overlay -->
             <div id="atis-scan-overlay">
                 <div class="aero-loader-card">
-                    <div class="aero-radar-spinner">
-                        <svg class="radar-svg" viewBox="0 0 80 80">
-                            <circle class="radar-track" cx="40" cy="40" r="34" />
-                            <circle class="radar-sweep" cx="40" cy="40" r="34" />
-                            <circle class="radar-inner" cx="40" cy="40" r="20" />
-                            <!-- Center Red Aircraft Chevron (Matching Garmin Cockpit Navigation Style) -->
-                            <g class="radar-aircraft-group" style="filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.85));">
-                                <polygon points="40,25 33,45 40,40" fill="#c72b27" />
-                                <polygon points="40,25 40,40 47,45" fill="#ee3424" />
-                                <line x1="40" y1="25" x2="40" y2="40" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" />
-                                <polygon points="40,25 47,45 40,40 33,45" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round" />
-                            </g>
-                        </svg>
+                    <div class="simple-loader-head">
+                        <div class="simple-spinner-ring"></div>
+                        <div class="aero-loader-title">Scanning Logs</div>
                     </div>
-                    <div class="aero-loader-title">SCANNING FLIGHT LOGBOOK REPOSITORY</div>
-                    <div id="atis-scan-overlay-status" class="aero-loader-filename">Detecting telemetry files & incremental deltas...</div>
-                    <div id="atis-scan-overlay-sub" class="aero-loader-status">Verifying file checksums & cache...</div>
+                    <div id="atis-scan-overlay-status" class="aero-loader-filename">Scanning log folder...</div>
+                    <div id="atis-scan-overlay-sub" class="aero-loader-status">Updating records...</div>
                     <div class="aero-linear-track">
                         <div id="atis-scan-overlay-bar" class="aero-linear-bar" style="width: 0%;"></div>
                     </div>
                     <div class="aero-loader-bottom">
-                        <span id="atis-scan-overlay-stage">INDEXING RECORDS</span>
+                        <span id="atis-scan-overlay-stage">Indexing</span>
                         <span id="atis-scan-overlay-pct">0%</span>
                     </div>
                 </div>
@@ -7783,7 +7710,7 @@
         let atisScanProgressTimer = null;
         let atisScanHideTimer = null;
 
-        function showAtisScanOverlay(statusText = 'DETECTING FLIGHT TELEMETRY LOGS...', subText = 'Verifying file checksums & incremental deltas...', initialPct = 15, stage = 'SCANNING DIRECTORY') {
+        function showAtisScanOverlay(statusText = 'Scanning logs...', subText = 'Checking directory...', initialPct = 15, stage = 'Scanning') {
             const overlay = document.getElementById('atis-scan-overlay');
             const bar = document.getElementById('atis-scan-overlay-bar');
             const statusEl = document.getElementById('atis-scan-overlay-status');
@@ -7822,13 +7749,13 @@
                     if (bar) bar.style.width = `${Math.round(currentPct)}%`;
                     if (pctEl) pctEl.textContent = `${Math.round(currentPct)}%`;
                     if (currentPct > 35 && currentPct <= 65) {
-                        if (statusEl) statusEl.textContent = 'SCANNING .BIN TELEMETRY FILES & LOG DIRECTORIES...';
-                        if (subEl) subEl.textContent = 'Comparing file modification timestamps & checksums...';
-                        if (stageEl) stageEl.textContent = 'VALIDATING CACHE';
+                        if (statusEl) statusEl.textContent = 'Reading log files...';
+                        if (subEl) subEl.textContent = 'Checking cache...';
+                        if (stageEl) stageEl.textContent = 'Scanning';
                     } else if (currentPct > 65) {
-                        if (statusEl) statusEl.textContent = 'SYNCHRONIZING AIRCRAFT CALLSIGNS & SPECS...';
-                        if (subEl) subEl.textContent = 'Updating bird names, flying weights, and debrief notes...';
-                        if (stageEl) stageEl.textContent = 'UPDATING METRICS';
+                        if (statusEl) statusEl.textContent = 'Updating logbook...';
+                        if (subEl) subEl.textContent = 'Updating records...';
+                        if (stageEl) stageEl.textContent = 'Updating';
                     }
                 }
             }, 120);
@@ -7855,7 +7782,7 @@
                 }
             }
             if (pctEl) pctEl.textContent = success ? '100%' : 'ERR';
-            if (stageEl) stageEl.textContent = success ? 'SYNC COMPLETE' : 'ERROR';
+            if (stageEl) stageEl.textContent = success ? 'Done' : 'Error';
             if (statusEl) statusEl.textContent = summaryText;
             if (subEl && subText) subEl.textContent = subText;
 
@@ -9180,14 +9107,14 @@
             const pctEl = document.getElementById('aero-loader-pct');
             const stageEl = document.getElementById('aero-loader-stage');
 
-            if (fnEl) fnEl.textContent = filename || 'Loading Flight Log...';
-            if (statusEl) statusEl.textContent = customStatus || 'Connecting to telemetry server...';
+            if (fnEl) fnEl.textContent = filename || 'Flight Log';
+            if (statusEl) statusEl.textContent = customStatus || 'Loading log...';
             if (barEl) {
                 barEl.style.width = '12%';
                 barEl.style.background = '';
             }
             if (pctEl) pctEl.textContent = '12%';
-            if (stageEl) stageEl.textContent = 'INITIALIZING STREAM';
+            if (stageEl) stageEl.textContent = 'Loading';
 
             overlay.classList.add('active');
 
@@ -9199,11 +9126,11 @@
                     if (barEl) barEl.style.width = `${progress}%`;
                     if (pctEl) pctEl.textContent = `${progress}%`;
                     if (progress > 30 && progress < 65) {
-                        if (statusEl) statusEl.textContent = 'Parsing binary dataflash frames...';
-                        if (stageEl) stageEl.textContent = 'EXTRACTING PACKETS';
+                        if (statusEl) statusEl.textContent = 'Parsing flight data...';
+                        if (stageEl) stageEl.textContent = 'Parsing';
                     } else if (progress >= 65) {
-                        if (statusEl) statusEl.textContent = 'Synthesizing 3D Spatial Twin & Trajectory...';
-                        if (stageEl) stageEl.textContent = 'BUILDING SPATIAL TWIN';
+                        if (statusEl) statusEl.textContent = 'Preparing workspace...';
+                        if (stageEl) stageEl.textContent = 'Rendering';
                     }
                 }
             }, 110);
@@ -9236,18 +9163,18 @@
             if (success) {
                 if (barEl) barEl.style.width = '100%';
                 if (pctEl) pctEl.textContent = '100%';
-                if (statusEl) statusEl.textContent = 'Telemetry Synchronized';
-                if (stageEl) stageEl.textContent = 'COMPLETE';
+                if (statusEl) statusEl.textContent = 'Ready';
+                if (stageEl) stageEl.textContent = 'Done';
                 setTimeout(() => {
                     overlay.classList.remove('active');
-                }, 280);
+                }, 220);
             } else {
                 if (barEl) {
                     barEl.style.width = '100%';
                     barEl.style.background = '#ef4444';
                 }
-                if (statusEl) statusEl.textContent = errorMessage || 'Failed to parse log telemetry';
-                if (stageEl) stageEl.textContent = 'PARSING ERROR';
+                if (statusEl) statusEl.textContent = errorMessage || 'Failed to load log';
+                if (stageEl) stageEl.textContent = 'Error';
                 setTimeout(() => {
                     overlay.classList.remove('active');
                     if (barEl) barEl.style.background = '';
@@ -9259,19 +9186,19 @@
             const metaDate = document.getElementById('meta-date');
             if (metaDate) metaDate.textContent = "Parsing flight telemetry...";
             const fname = targetPath ? targetPath.replace(/\\/g, '/').split('/').pop() : 'Default Flight Log';
-            showLogLoadingProgress(fname, "Connecting to telemetry server...");
+            showLogLoadingProgress(fname, "Loading log...");
             try {
                 const url = targetPath ? `/api/load?path=${encodeURIComponent(targetPath)}` : '/api/load';
                 const res = await fetch(url);
                 if (!res.ok) {
                     throw new Error(`Server returned HTTP ${res.status}: ${res.statusText}`);
                 }
-                updateLogLoadingProgress(75, "Extracting telemetry frames & GNSS coordinates...", "EXTRACTING PACKETS");
+                updateLogLoadingProgress(75, "Reading telemetry...", "Processing");
                 const data = await res.json();
                 if (!data.success && data.error) {
                     throw new Error(data.error);
                 }
-                updateLogLoadingProgress(90, "Synthesizing 3D Spatial Twin & Trajectory...", "BUILDING SPATIAL TWIN");
+                updateLogLoadingProgress(90, "Preparing workspace...", "Rendering");
                 applyParsedFlightData(data);
                 hideLogLoadingProgress(true);
             } catch (e) {
@@ -9393,10 +9320,10 @@
                 if (!res.ok) {
                     throw new Error(`Server returned HTTP ${res.status}: ${res.statusText}`);
                 }
-                updateLogLoadingProgress(70, "Parsing binary dataflash frames...", "EXTRACTING PACKETS");
+                updateLogLoadingProgress(70, "Parsing flight data...", "Parsing");
                 const data = await res.json();
                 if (data.success) {
-                    updateLogLoadingProgress(92, "Rendering spatial flight telemetry...", "BUILDING SPATIAL TWIN");
+                    updateLogLoadingProgress(92, "Preparing workspace...", "Rendering");
                     applyParsedFlightData(data);
                     hideLogLoadingProgress(true);
                 } else {
@@ -13219,110 +13146,83 @@
 
     <!-- Modal: Rename Bird / Airframe -->
     <div id="modal-bird-name" class="modal-overlay atis-no-print" onclick="if(event.target===this) closeBirdNameModal()">
-        <div class="modal-box" style="width: 450px; max-width: 92vw; padding: 20px; background: #181a20; border: 1px solid #22c55e; border-radius: 6px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95);">
-            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #1a1c22; padding-bottom: 8px;">
+        <div class="modal-box" style="width: 420px; max-width: 92vw; padding: 20px; border-radius: 10px;">
+            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--av-border); padding-bottom: 10px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></span>
-                    <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.6px; color: #ffffff;">ASSIGN BIRD NAME / AIRFRAME</span>
+                    <span style="font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px;">BIRD / AIRFRAME NAME</span>
                 </div>
                 <button type="button" class="avionics-close-dot" onclick="closeBirdNameModal()" title="Close">&times;</button>
             </div>
-            <div style="font-size: 11px; color: #94a3b8; margin-bottom: 12px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;">
-                Assign a custom aircraft nickname or airframe label to organize your flight operations:
-            </div>
             <div style="margin-bottom: 14px;">
-                <label style="display: block; font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #38bdf8; margin-bottom: 5px; font-weight: 700;">BIRD / AIRFRAME NAME:</label>
-                <input type="text" id="modal-bird-input" class="modal-input" placeholder="e.g. Sharkee VTOL Alpha" style="margin-bottom: 0; height: 36px;" onkeydown="if(event.key==='Enter') saveBirdNameFromModal()" />
+                <label style="display: block; font-size: 11px; color: var(--av-text-secondary); margin-bottom: 6px; font-weight: 600;">Airframe Name</label>
+                <input type="text" id="modal-bird-input" class="modal-input" style="margin-bottom: 0; height: 34px; font-family: 'Inter', -apple-system, sans-serif;" onkeydown="if(event.key==='Enter') saveBirdNameFromModal()" />
             </div>
-            <div style="margin-bottom: 18px; background: #090a0c; border: 1px solid #24262c; border-radius: 4px; padding: 10px 12px;">
-                <label style="display: block; font-size: 9.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #64748b; margin-bottom: 6px; font-weight: 700;">APPLY SCOPE:</label>
-                <div style="display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: #cbd5e1;">
-                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+            <div style="margin-bottom: 18px; background: var(--av-capsule-bg); border: 1px solid var(--av-border); border-radius: 6px; padding: 10px 12px;">
+                <label style="display: block; font-size: 10px; color: var(--av-text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.4px;">APPLY SCOPE</label>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--av-text-secondary);">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="radio" name="bird-scope" value="single" checked style="accent-color: #22c55e;" />
-                        <span>Apply to this flight log only (<span id="modal-bird-logname" style="font-family:'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color:#38bdf8;">--</span>)</span>
+                        <span>This flight only (<span id="modal-bird-logname" style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #22c55e; font-size: 11px;">--</span>)</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="radio" name="bird-scope" value="fc" style="accent-color: #22c55e;" />
-                        <span>Apply to ALL flight logs with FC: <strong id="modal-bird-fcname" style="color:#f59e0b;">--</strong></span>
+                        <span>All flights with FC: <strong id="modal-bird-fcname" style="color: var(--av-text-primary); font-weight: 600;">--</strong></span>
                     </label>
                 </div>
             </div>
             <div style="display: flex; justify-content: flex-end; gap: 8px;">
                 <button type="button" class="uav-pill-action-btn" onclick="closeBirdNameModal()" style="padding: 7px 16px; font-size: 11px;">CANCEL</button>
-                <button type="button" onclick="saveBirdNameFromModal()" style="padding: 7px 20px; font-size: 11.5px; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-weight: 700; border-radius: 4px; cursor: pointer; letter-spacing: 0.5px;">SAVE BIRD NAME</button>
+                <button type="button" onclick="saveBirdNameFromModal()" style="padding: 7px 18px; font-size: 11.5px; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-weight: 600; border-radius: 5px; cursor: pointer;">SAVE</button>
             </div>
         </div>
     </div>
 
     <!-- Modal: Assign Model Flying Weight & Battery Type -->
     <div id="modal-flight-specs" class="modal-overlay atis-no-print" style="display: none;" onclick="if(event.target===this) closeSpecsModal()" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
-        <div class="modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="width: 480px; max-width: 92vw; padding: 20px; background: #151821; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;">
-            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #1a1c22; padding-bottom: 8px;">
+        <div class="modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="width: 440px; max-width: 92vw; padding: 20px; border-radius: 10px;">
+            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--av-border); padding-bottom: 10px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></span>
-                    <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.6px; color: #ffffff;">MODEL FLYING WEIGHT &amp; BATTERY TYPE</span>
+                    <span style="font-size: 12.5px; font-weight: 600; letter-spacing: 0.3px;">MODEL FLYING WEIGHT &amp; BATTERY TYPE</span>
                 </div>
                 <button type="button" class="avionics-close-dot" onclick="closeSpecsModal()" title="Close">&times;</button>
-            </div>
-            
-            <div style="font-size: 11px; color: #94a3b8; margin-bottom: 14px; line-height: 1.4;">
-                Configure operational all-up weight (AUW) and battery chemistry for performance and flight debrief tracking:
             </div>
 
             <!-- Flying Weight Input -->
             <div style="margin-bottom: 14px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <label style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #4ade80; font-weight: 700;">MODEL FLYING WEIGHT (AUW):</label>
-                    <span style="font-size: 9px; color: #64748b;">e.g. 4.2 kg or 4200g</span>
-                </div>
-                <input type="text" id="modal-specs-weight-input" class="modal-input" placeholder="e.g. 4.2 kg" style="margin-bottom: 6px; height: 34px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: #090a0c; border: 1px solid #24262c; color: #ffffff; padding: 0 10px; width: 100%; box-sizing: border-box; border-radius: 4px;" />
-                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='3.8 kg'" style="font-size: 9px; padding: 2px 7px;">3.8 kg</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='4.0 kg'" style="font-size: 9px; padding: 2px 7px;">4.0 kg</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='4.2 kg'" style="font-size: 9px; padding: 2px 7px;">4.2 kg</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='4.5 kg'" style="font-size: 9px; padding: 2px 7px;">4.5 kg</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='5.0 kg'" style="font-size: 9px; padding: 2px 7px;">5.0 kg</button>
-                </div>
+                <label style="display: block; font-size: 11px; color: var(--av-text-secondary); margin-bottom: 6px; font-weight: 600;">Flying Weight (AUW)</label>
+                <input type="text" id="modal-specs-weight-input" class="modal-input" style="margin-bottom: 0; height: 34px; font-family: 'Inter', -apple-system, sans-serif; font-variant-numeric: tabular-nums;" />
             </div>
 
             <!-- Battery Type Input -->
             <div style="margin-bottom: 14px;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <label style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #c084fc; font-weight: 700;">BATTERY TYPE &amp; CAPACITY:</label>
-                    <span style="font-size: 9px; color: #64748b;">e.g. 15000 mah or 6S 22000mAh</span>
-                </div>
-                <input type="text" id="modal-specs-battery-input" class="modal-input" placeholder="e.g. 15000 mah" style="margin-bottom: 6px; height: 34px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: #090a0c; border: 1px solid #24262c; color: #ffffff; padding: 0 10px; width: 100%; box-sizing: border-box; border-radius: 4px;" />
-                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='15000 mah'" style="font-size: 9px; padding: 2px 7px;">15000 mah</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='Solid State 6S 22000mAh'" style="font-size: 9px; padding: 2px 7px;">Solid State 6S</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='6S 22000mAh Li-Ion'" style="font-size: 9px; padding: 2px 7px;">6S 22000mAh</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='6S LiPo 16000mAh'" style="font-size: 9px; padding: 2px 7px;">6S 16000mAh</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='4S LiPo 5000mAh'" style="font-size: 9px; padding: 2px 7px;">4S 5000mAh</button>
-                </div>
+                <label style="display: block; font-size: 11px; color: var(--av-text-secondary); margin-bottom: 6px; font-weight: 600;">Battery Type &amp; Capacity</label>
+                <input type="text" id="modal-specs-battery-input" class="modal-input" style="margin-bottom: 0; height: 34px; font-family: 'Inter', -apple-system, sans-serif; font-variant-numeric: tabular-nums;" />
             </div>
 
             <!-- Apply Scope -->
-            <div style="margin-bottom: 18px; background: #090a0c; border: 1px solid #24262c; border-radius: 4px; padding: 10px 12px;">
-                <label style="display: block; font-size: 9.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #64748b; margin-bottom: 6px; font-weight: 700;">APPLY SCOPE:</label>
-                <div style="display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: #cbd5e1;">
-                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+            <div style="margin-bottom: 18px; background: var(--av-capsule-bg); border: 1px solid var(--av-border); border-radius: 6px; padding: 10px 12px;">
+                <label style="display: block; font-size: 10px; color: var(--av-text-muted); margin-bottom: 8px; font-weight: 600; letter-spacing: 0.4px;">APPLY SCOPE</label>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; color: var(--av-text-secondary);">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="radio" name="specs-scope" value="single" checked style="accent-color: #22c55e;" />
-                        <span>Apply to this flight only (<span id="modal-specs-logname" style="font-family:'JetBrains Mono', monospace; color:#4ade80;">--</span>)</span>
+                        <span>This flight only (<span id="modal-specs-logname" style="font-family: 'JetBrains Mono', ui-monospace, monospace; color: #22c55e; font-size: 11px;">--</span>)</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="radio" name="specs-scope" value="bird" style="accent-color: #22c55e;" />
-                        <span>Apply to ALL flights for Bird: <strong id="modal-specs-birdname" style="color:#38bdf8;">--</strong></span>
+                        <span>All flights for Bird: <strong id="modal-specs-birdname" style="color: var(--av-text-primary); font-weight: 600;">--</strong></span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="radio" name="specs-scope" value="fc" style="accent-color: #22c55e;" />
-                        <span>Apply to ALL flights with FC: <strong id="modal-specs-fcname" style="color:#f59e0b;">--</strong></span>
+                        <span>All flights with FC: <strong id="modal-specs-fcname" style="color: var(--av-text-primary); font-weight: 600;">--</strong></span>
                     </label>
                 </div>
             </div>
 
             <div style="display: flex; justify-content: flex-end; gap: 8px;">
                 <button type="button" class="uav-pill-action-btn" onclick="closeSpecsModal()" style="padding: 7px 16px; font-size: 11px;">CANCEL</button>
-                <button type="button" onclick="saveSpecsFromModal()" style="padding: 7px 20px; font-size: 11.5px; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-weight: 700; border-radius: 4px; cursor: pointer; letter-spacing: 0.5px;">SAVE SPECS</button>
+                <button type="button" onclick="saveSpecsFromModal()" style="padding: 7px 18px; font-size: 11.5px; background: #16a34a; border: 1px solid #22c55e; color: #ffffff; font-weight: 600; border-radius: 5px; cursor: pointer;">SAVE</button>
             </div>
         </div>
     </div>
