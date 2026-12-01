@@ -449,6 +449,32 @@ def pick_folder_native(title="Select Folder", initial_dir=""):
     return None
 
 
+def pick_save_file_native(title="Save Parameter Report", initial_dir="", initial_file="Flight_Parameters.pdf", ext="pdf"):
+    """
+    Launches a dedicated subprocess to prompt the native Windows Save As dialog
+    with explicit interactive desktop routing to WinSta0\\Default.
+    """
+    picker_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "picker.py")
+    si = subprocess.STARTUPINFO()
+    si.lpDesktop = r"WinSta0\Default"
+    si.dwFlags = subprocess.STARTF_USESHOWWINDOW
+    si.wShowWindow = 5  # SW_SHOW
+    try:
+        p = subprocess.run(
+            [sys.executable, picker_script, "--save", title, initial_dir, initial_file, ext],
+            startupinfo=si,
+            capture_output=True,
+            text=True,
+            timeout=180
+        )
+        out = p.stdout.strip()
+        if out:
+            return os.path.normpath(out)
+    except Exception as e:
+        print(f"[Organizer] Save dialog error: {e}")
+    return None
+
+
 def open_folder_in_explorer(folder_path):
     """
     Opens target file or directory in Windows File Explorer.

@@ -14,17 +14,42 @@ import tkinter as tk
 from tkinter import filedialog
 
 def main():
-    title = sys.argv[1] if len(sys.argv) > 1 else "Select Folder"
+    args = sys.argv[1:]
     try:
         root = tk.Tk()
         root.withdraw()
         root.wm_attributes('-topmost', 1)
         root.lift()
         root.focus_force()
-        folder = filedialog.askdirectory(master=root, title=title)
-        root.destroy()
-        if folder and os.path.exists(folder):
-            sys.stdout.write(os.path.normpath(folder))
+
+        if args and args[0] == "--save":
+            title = args[1] if len(args) > 1 else "Save Report"
+            initial_dir = args[2] if len(args) > 2 else ""
+            initial_file = args[3] if len(args) > 3 else "Flight_Report.pdf"
+            ext = (args[4] if len(args) > 4 else "pdf").lower().lstrip(".")
+            if ext == "tex":
+                filetypes = [("LaTeX Document", "*.tex"), ("All Files", "*.*")]
+                defext = ".tex"
+            else:
+                filetypes = [("PDF Document", "*.pdf"), ("All Files", "*.*")]
+                defext = ".pdf"
+            out_path = filedialog.asksaveasfilename(
+                master=root,
+                title=title,
+                initialdir=initial_dir or os.path.expanduser("~\\Downloads"),
+                initialfile=initial_file,
+                defaultextension=defext,
+                filetypes=filetypes,
+            )
+            root.destroy()
+            if out_path:
+                sys.stdout.write(os.path.normpath(out_path))
+        else:
+            title = args[0] if args else "Select Folder"
+            folder = filedialog.askdirectory(master=root, title=title)
+            root.destroy()
+            if folder and os.path.exists(folder):
+                sys.stdout.write(os.path.normpath(folder))
     except Exception as e:
         sys.stderr.write(str(e))
 

@@ -4435,15 +4435,54 @@
             background: #0f1218;
             border-top: 1px solid #242a36;
             flex-shrink: 0;
-            gap: 10px;
+            gap: 12px;
         }
         #modal-log-report #log-report-status {
+            flex: 1 1 auto;
+            min-width: 0;
             font-family: 'B612 Mono', monospace;
             font-size: 10.5px;
             color: #94a3b8;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+        #modal-log-report .lr-footer-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        #modal-log-report .lr-footer-btn {
+            height: 28px;
+            padding: 0 13px;
+            border-radius: 12px;
+            font-size: 10.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-sizing: border-box;
+            line-height: 1;
+            cursor: pointer;
+        }
+        #modal-log-report #btn-export-latex-pdf {
+            background: #111827;
+            border: 1px solid #475569;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        #modal-log-report #btn-export-latex-pdf:hover {
+            background: #1f2937;
+            border-color: #cbd5e1;
+        }
+        [data-theme="light-clean"] #modal-log-report #btn-export-latex-pdf {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
         }
         .lp-paper {
             background: #ffffff;
@@ -13256,11 +13295,11 @@
 
             <div class="lr-footer">
                 <div id="log-report-status">Ready</div>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <button type="button" class="uav-pill-action-btn" onclick="closeLogReportModal()" style="padding: 6px 14px; font-size: 11px;">CLOSE</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="downloadLogReport('tex')" style="padding: 6px 12px; font-size: 11px;" title="Download editable LaTeX .tex source">EXPORT .TEX</button>
-                    <button type="button" class="uav-pill-action-btn" onclick="printLogReportPreview()" style="padding: 6px 12px; font-size: 11px;" title="Print A4 preview directly">PRINT A4</button>
-                    <button type="button" id="btn-export-latex-pdf" onclick="downloadLogReport('pdf')" style="padding: 6px 16px; font-size: 11px; background: #111827; border: 1px solid #475569; color: #ffffff; font-family: 'B612 Mono', monospace; font-weight: 700; border-radius: 4px; cursor: pointer;" title="Compile with MiKTeX pdflatex (Computer Modern / Latin Modern) and download PDF">EXPORT LATEX PDF</button>
+                <div class="lr-footer-actions">
+                    <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="closeLogReportModal()">CLOSE</button>
+                    <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="downloadLogReport('tex')" title="Save editable LaTeX .tex source">EXPORT .TEX</button>
+                    <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="printLogReportPreview()" title="Print A4 preview directly">PRINT A4</button>
+                    <button type="button" id="btn-export-latex-pdf" class="lr-footer-btn" onclick="downloadLogReport('pdf')" title="Compile with MiKTeX pdflatex and save PDF">EXPORT LATEX PDF</button>
                 </div>
             </div>
         </div>
@@ -13382,37 +13421,31 @@
             const folderInput = document.getElementById('sidebar-atis-folder-input') || document.getElementById('atis-folder-input');
             const folderVal = (folderInput && folderInput.value) ? folderInput.value.trim() : '';
 
-            let url = `/api/log_report_export?path=${encodeURIComponent(activeReportLogPath)}&prev_path=${encodeURIComponent(activeReportPrevPath || 'none')}&format=${encodeURIComponent(format || 'pdf')}`;
-            if (folderVal) url += `&folder=${encodeURIComponent(folderVal)}`;
+            let saveUrl = `/api/log_report_save?path=${encodeURIComponent(activeReportLogPath)}&prev_path=${encodeURIComponent(activeReportPrevPath || 'none')}&format=${encodeURIComponent(format || 'pdf')}`;
+            if (folderVal) saveUrl += `&folder=${encodeURIComponent(folderVal)}`;
 
             if (format === 'pdf' && pdfBtn) {
                 pdfBtn.disabled = true;
                 pdfBtn.textContent = 'COMPILING LATEX...';
             }
             if (statusEl) {
-                statusEl.textContent = (format === 'pdf') ? 'Compiling formal LaTeX PDF via MiKTeX pdflatex...' : 'Generating LaTeX .tex source...';
+                statusEl.textContent = (format === 'pdf') ? 'Compiling formal LaTeX PDF & opening Save As dialog...' : 'Preparing LaTeX .tex & opening Save As dialog...';
             }
 
             try {
-                const res = await fetch(url);
-                const ctype = res.headers.get('Content-Type') || '';
-                if (!res.ok || ctype.includes('application/json')) {
-                    const errJson = await res.json().catch(() => ({ error: 'Export failed' }));
-                    throw new Error(errJson.error || 'Export failed');
+                const res = await fetch(saveUrl);
+                const data = await res.json();
+                if (data.cancelled) {
+                    if (statusEl) statusEl.textContent = 'Save cancelled.';
+                    return;
                 }
-                const blob = await res.blob();
-                const disp = res.headers.get('Content-Disposition') || '';
-                const m = disp.match(/filename="([^"]+)"/);
-                const dlName = m ? m[1] : `Flight_Report.${format}`;
-                const objUrl = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = objUrl;
-                a.download = dlName;
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
-                if (statusEl) statusEl.textContent = `Saved to your Downloads folder: ${dlName}`;
+                if (!data.success) {
+                    throw new Error(data.error || 'Save failed');
+                }
+                if (statusEl) {
+                    statusEl.textContent = `Saved: ${data.saved_path}`;
+                    statusEl.title = data.saved_path;
+                }
             } catch (err) {
                 alert('Export failed: ' + err.message);
                 if (statusEl) statusEl.textContent = `Export failed: ${err.message}`;
