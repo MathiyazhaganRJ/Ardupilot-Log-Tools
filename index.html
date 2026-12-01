@@ -622,9 +622,26 @@
             color: #0f172a;
         }
         [data-theme="light-clean"] .timeline-track-wrapper {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        [data-theme="light-clean"] .timeline-playhead {
+            background: #0f172a;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        [data-theme="light-clean"] .timeline-playhead::after {
+            border-top-color: #16a34a;
+        }
+        [data-theme="light-clean"] ::-webkit-scrollbar-track {
             background: #f1f5f9;
-            border-color: #cbd5e1;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06);
+        }
+        [data-theme="light-clean"] ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 3px;
+        }
+        [data-theme="light-clean"] ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
         }
         [data-theme="light-clean"] .replay-time-badge {
             background: #f8fafc;
@@ -1533,8 +1550,8 @@
             ry: 0 !important;
         }
         [data-theme="light-clean"] #main-plot .rangeslider-bg {
-            fill: #f8fafc !important;
-            stroke: #cbd5e1 !important;
+            fill: #e2e8f0 !important;
+            stroke: #94a3b8 !important;
             stroke-width: 1px !important;
             rx: 0 !important;
             ry: 0 !important;
@@ -1571,14 +1588,14 @@
             cursor: grabbing !important;
         }
         [data-theme="light-clean"] #main-plot .rangeslider-slidebox {
-            fill: rgba(0, 0, 0, 0.03) !important;
-            stroke: #94a3b8 !important;
-            stroke-width: 1px !important;
+            fill: rgba(255, 255, 255, 0.45) !important;
+            stroke: #475569 !important;
+            stroke-width: 1.5px !important;
             cursor: grab !important;
         }
         [data-theme="light-clean"] #main-plot .rangeslider-slidebox:active {
-            fill: rgba(0, 0, 0, 0.07) !important;
-            stroke: #64748b !important;
+            fill: rgba(255, 255, 255, 0.65) !important;
+            stroke: #0f172a !important;
             cursor: grabbing !important;
         }
 
@@ -1601,8 +1618,8 @@
         }
         [data-theme="light-clean"] #main-plot .rangeslider-handle-min,
         [data-theme="light-clean"] #main-plot .rangeslider-handle-max {
-            fill: #ffffff !important;
-            stroke: #94a3b8 !important;
+            fill: #334155 !important;
+            stroke: #0f172a !important;
             stroke-width: 1.5px !important;
             rx: 2px !important;
             cursor: ew-resize !important;
@@ -1611,8 +1628,8 @@
         }
         [data-theme="light-clean"] #main-plot .rangeslider-handle-min:hover,
         [data-theme="light-clean"] #main-plot .rangeslider-handle-max:hover {
-            stroke: #475569 !important;
-            fill: #f8fafc !important;
+            stroke: #16a34a !important;
+            fill: #0f172a !important;
             filter: none !important;
         }
 
@@ -4018,8 +4035,8 @@
             font-weight: 800 !important;
         }
         [data-theme="light-clean"] .month-temp-val {
-            color: #c2410c !important;
-            font-weight: 800 !important;
+            color: #b45309 !important;
+            font-weight: 600 !important;
         }
         [data-theme="light-clean"] .month-wind-val {
             color: #0284c7 !important;
@@ -5558,10 +5575,10 @@
             padding: 0 !important;
         }
 
-        /* Bright Light Mode Thermal Palette (Blue / Bright Green / Bright Orange / Bright Red) */
+        /* Restrained Non-Bold Light Mode Thermal Palette */
         [data-theme="light-clean"] .tag-temp-cool {
-            color: #0284c7 !important;
-            font-weight: 700 !important;
+            color: #0369a1 !important;
+            font-weight: 500 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5570,8 +5587,8 @@
         }
 
         [data-theme="light-clean"] .tag-temp-nom {
-            color: #16a34a !important;
-            font-weight: 700 !important;
+            color: #15803d !important;
+            font-weight: 500 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5580,8 +5597,8 @@
         }
 
         [data-theme="light-clean"] .tag-temp-warm {
-            color: #ea580c !important;
-            font-weight: 700 !important;
+            color: #b45309 !important;
+            font-weight: 500 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
@@ -5590,8 +5607,8 @@
         }
 
         [data-theme="light-clean"] .tag-temp-hot {
-            color: #dc2626 !important;
-            font-weight: 700 !important;
+            color: #b91c1c !important;
+            font-weight: 500 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             background: transparent !important;
