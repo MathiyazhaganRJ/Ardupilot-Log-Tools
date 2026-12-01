@@ -3938,10 +3938,10 @@
         .wind-spd-calm { color: #22c55e; font-weight: 600; }
         .wind-spd-mod  { color: #ff9f0a; font-weight: 600; }
         .wind-spd-high { color: #ff453a; font-weight: 600; }
-        [data-theme="light-clean"] .wind-dir-tag { color: #0284c7 !important; font-weight: 700 !important; }
-        [data-theme="light-clean"] .wind-spd-calm { color: #16a34a !important; font-weight: 700 !important; }
-        [data-theme="light-clean"] .wind-spd-mod  { color: #ea580c !important; font-weight: 700 !important; }
-        [data-theme="light-clean"] .wind-spd-high { color: #dc2626 !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-dir-tag { color: #007aff !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-spd-calm { color: #30d158 !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-spd-mod  { color: #ff7b00 !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-spd-high { color: #ff3b30 !important; font-weight: 700 !important; }
 
         /* High-Contrast Light Mode Crisp Typography Colors */
         [data-theme="light-clean"] table.atis-table td {
@@ -3999,16 +3999,16 @@
             display: inline-block;
         }
         [data-theme="light-clean"] .cell-qnh {
-            color: #0369a1 !important;
-            font-weight: 800 !important;
+            color: #007aff !important;
+            font-weight: 700 !important;
         }
         [data-theme="light-clean"] .cell-rho {
             color: #0f172a !important;
             font-weight: 800 !important;
         }
         [data-theme="light-clean"] .cell-rho-pct {
-            color: #0284c7 !important;
-            font-weight: 800 !important;
+            color: #007aff !important;
+            font-weight: 700 !important;
             font-size: 9.5px !important;
         }
         [data-theme="light-clean"] .cell-da {
@@ -4035,11 +4035,11 @@
             font-weight: 800 !important;
         }
         [data-theme="light-clean"] .month-temp-val {
-            color: #ea580c !important;
+            color: #ff7b00 !important;
             font-weight: 800 !important;
         }
         [data-theme="light-clean"] .month-wind-val {
-            color: #0284c7 !important;
+            color: #007aff !important;
             font-weight: 800 !important;
         }
 
@@ -5178,11 +5178,11 @@
             color: #64748b !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-airborne-time {
-            color: #16a34a !important;
+            color: #30d158 !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-avg-da,
         [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-total-dist {
-            color: #0284c7 !important;
+            color: #007aff !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-reset-btn {
             background: #f1f5f9 !important;
@@ -5443,8 +5443,33 @@
             font-weight: 600 !important;
         }
 
-        [data-theme="light-clean"] .month-stat-chip strong {
+        [data-theme="light-clean"] .month-stat-chip strong:not(.month-temp-val):not(.wind-dir-tag):not(.wind-spd-calm):not(.wind-spd-mod):not(.wind-spd-high) {
             color: #0f172a !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="light-clean"] .month-stat-chip strong.month-temp-val {
+            color: #ff7b00 !important;
+            font-weight: 800 !important;
+        }
+
+        [data-theme="light-clean"] .month-stat-chip strong.wind-dir-tag {
+            color: #007aff !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="light-clean"] .month-stat-chip strong.wind-spd-calm {
+            color: #30d158 !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="light-clean"] .month-stat-chip strong.wind-spd-mod {
+            color: #ff7b00 !important;
+            font-weight: 700 !important;
+        }
+
+        [data-theme="light-clean"] .month-stat-chip strong.wind-spd-high {
+            color: #ff3b30 !important;
             font-weight: 700 !important;
         }
 
@@ -5566,7 +5591,7 @@
 
         [data-theme="light-clean"] .tag-flt-time {
             font-weight: 700 !important;
-            color: #16a34a !important;
+            color: #30d158 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
@@ -5577,7 +5602,7 @@
 
         /* Bold Bright Light Mode Thermal Palette */
         [data-theme="light-clean"] .tag-temp-cool {
-            color: #0284c7 !important;
+            color: #007aff !important;
             font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
@@ -5587,7 +5612,7 @@
         }
 
         [data-theme="light-clean"] .tag-temp-nom {
-            color: #16a34a !important;
+            color: #30d158 !important;
             font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
@@ -5597,7 +5622,7 @@
         }
 
         [data-theme="light-clean"] .tag-temp-warm {
-            color: #ea580c !important;
+            color: #ff7b00 !important;
             font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
@@ -5607,7 +5632,7 @@
         }
 
         [data-theme="light-clean"] .tag-temp-hot {
-            color: #dc2626 !important;
+            color: #ff3b30 !important;
             font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
@@ -7495,7 +7520,7 @@
             const key = String(fcName || '').trim().toUpperCase();
             const palette = isDark
                 ? ['#fb923c', '#38bdf8', '#c084fc', '#2dd4bf', '#fb7185', '#a3e635']
-                : ['#ea580c', '#0284c7', '#7c3aed', '#0d9488', '#e11d48', '#4f46e5'];
+                : ['#ff7b00', '#007aff', '#8b5cf6', '#00a896', '#ff2d55', '#4f46e5'];
             if (key.includes('F405')) return palette[0];
             if (key.includes('H743') || key.includes('H7')) return palette[1];
             if (key.includes('CUBE')) return palette[2];
