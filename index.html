@@ -6,7 +6,7 @@
         <!-- Aerospace Cockpit & Precision Engineering Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=B612+Mono:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
     <title>Flight Log Analyser</title>
     
     <!-- Offline & Local Core Libraries -->
@@ -30,8 +30,9 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         .font-mono-tabular {
-            font-family: 'JetBrains Mono', 'Fira Code', 'B612 Mono', monospace;
-            font-feature-settings: "tnum" 1, "zero" 1;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-feature-settings: "tnum" 1;
         }
 
         /* Unified Precision Avionics Close Button ('×') */
@@ -300,23 +301,29 @@
             border-color: #94a3b8;
             color: #0f172a;
         }
+        [data-theme="light-clean"] .aero-btn-switch.active {
+            background: #ecfdf5;
+            border-color: #10b981;
+            color: #047857;
+            box-shadow: none;
+        }
         [data-theme="light-clean"] .aero-btn-import,
         [data-theme="light-clean"] .aero-btn-primary {
-            background: #16a34a;
-            border-color: #15803d;
+            background: #059669;
+            border-color: #047857;
             color: #ffffff;
         }
         [data-theme="light-clean"] .aero-btn-import:hover,
         [data-theme="light-clean"] .aero-btn-primary:hover {
-            background: #15803d;
+            background: #047857;
         }
         [data-theme="light-clean"] .aero-log-capsule {
             background: #f8fafc;
             border-color: #cbd5e1;
         }
         [data-theme="light-clean"] .aero-log-tag {
-            background: #f1f5f9;
-            color: #16a34a;
+            background: #ecfdf5;
+            color: #059669;
             border-right-color: #cbd5e1;
         }
         [data-theme="light-clean"] .aero-log-name {
@@ -672,7 +679,8 @@
 
         /* Aeronautical Monospace Elements */
         .font-mono {
-            font-family: 'B612 Mono', 'JetBrains Mono', Consolas, monospace !important;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace !important;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Slim Dark Bezel Scrollbars */
@@ -754,10 +762,10 @@
         }
 
         .aero-brand-sub {
-            font-family: 'B612 Mono', monospace;
-            font-size: 8.5px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
             color: var(--av-text-muted);
             text-transform: uppercase;
         }
@@ -809,16 +817,16 @@
 
         /* Primary Action: Import Log */
         .aero-btn-primary {
-            background: #16a34a;
-            border: 1px solid #22c55e;
+            background: #059669;
+            border: 1px solid #10b981;
             color: #ffffff;
             height: 28px;
             padding: 0 11px;
             box-sizing: border-box;
-            border-radius: 4px;
+            border-radius: 5px;
             font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.4px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -829,12 +837,12 @@
             line-height: 1;
             margin: 0;
             transition: all 0.14s ease;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            box-shadow: none;
         }
         .aero-btn-primary:hover {
-            background: #22c55e;
-            border-color: #22c55e;
-            color: #000000;
+            background: #047857;
+            border-color: #059669;
+            color: #ffffff;
             box-shadow: none;
         }
 
@@ -854,17 +862,17 @@
         }
 
         .aero-log-tag {
-            background: #18191d;
-            color: #22c55e;
-            font-family: 'B612 Mono', monospace;
+            background: rgba(16, 185, 129, 0.10);
+            color: #34d399;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 9.5px;
-            font-weight: 700;
+            font-weight: 600;
             padding: 0 8px;
             height: 100%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             border-right: 1px solid var(--av-border);
             box-sizing: border-box;
             flex-shrink: 0;
@@ -875,7 +883,7 @@
             color: #ffffff;
             padding: 0 10px;
             font-size: 11px;
-            font-family: 'B612 Mono', Consolas, monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-weight: 500;
             display: inline-flex;
             align-items: center;
@@ -894,7 +902,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10.5px;
             color: var(--av-text-muted);
             background: var(--av-capsule-bg);
@@ -968,11 +976,11 @@
             color: #cbd5e1;
         }
         .aero-rocker-btn.active {
-            background: #007aff !important;
-            border: 1px solid #007aff !important;
+            background: #2563eb !important;
+            border: 1px solid #3b82f6 !important;
             color: #ffffff !important;
-            box-shadow: 0 1px 6px rgba(0, 122, 255, 0.4) !important;
-            font-weight: 700 !important;
+            box-shadow: none !important;
+            font-weight: 600 !important;
         }
 
         /* Dark / Light Mode Toggle Button (Base / Dark Mode) */
@@ -1132,7 +1140,7 @@
         }
 
         .sidebar-title-badge {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 9.5px;
             color: var(--av-text-secondary);
             background: var(--av-panel-surface);
@@ -1189,14 +1197,14 @@
         }
 
         .chip-label {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10.5px;
             font-weight: 700;
             color: #f1f5f9;
         }
 
         .chip-val {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10px;
             font-weight: 700;
             color: var(--av-cyan);
@@ -1213,9 +1221,9 @@
             background: #141c28;
             border: 1px solid #243044;
             color: #94a3b8;
-            font-family: 'B612 Mono', monospace;
-            font-size: 9px;
-            font-weight: 700;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 9.5px;
+            font-weight: 600;
             padding: 1px 6px;
             border-radius: 2px;
             cursor: pointer;
@@ -1299,7 +1307,7 @@
             padding: 5px 8px;
             border-radius: 4px;
             font-size: 11px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             outline: none;
             transition: border-color 0.14s ease;
         }
@@ -1344,12 +1352,12 @@
         }
 
         .msg-name {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             letter-spacing: 0.5px;
         }
 
         .msg-pill {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 9px;
             color: var(--av-text-muted);
             background: var(--av-capsule-bg);
@@ -1373,7 +1381,7 @@
         .field-item {
             padding: 3px 6px;
             font-size: 10.5px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             color: #94a3b8;
             cursor: pointer;
             display: flex;
@@ -1388,7 +1396,7 @@
         }
 
         .plot-tag {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 8.5px;
             font-weight: 700;
             color: #6b7280;
@@ -1458,7 +1466,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-family: 'B612 Mono', Consolas, monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             white-space: nowrap;
             color: #94a3b8;
@@ -1488,7 +1496,7 @@
         }
 
         .uav-range-badge {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 9.5px;
             color: var(--av-accent);
             background: rgba(255, 255, 255, 0.05);
@@ -1631,7 +1639,7 @@
             position: absolute;
             top: 4px;
             left: 5px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 9.5px;
             font-weight: 700;
             color: #22c55e;
@@ -1721,9 +1729,9 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-family: 'B612 Mono', monospace;
-            font-size: 10px;
-            font-weight: 700;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 10.5px;
+            font-weight: 600;
             padding: 4px 10px;
             border-radius: 3px;
             text-transform: uppercase;
@@ -1781,9 +1789,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'B612 Mono', monospace;
-            font-size: 9px;
-            font-weight: 700;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 9.5px;
+            font-weight: 600;
             color: rgba(255, 255, 255, 0.95);
             text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
             border-right: 1px solid rgba(0, 0, 0, 0.4);
@@ -1836,7 +1844,7 @@
         }
 
         .replay-time-badge {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             font-weight: 700;
             color: #ffffff;
@@ -1856,7 +1864,7 @@
             border: 1px solid #282a32;
             padding: 4px 8px;
             border-radius: 3px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10.5px;
             font-weight: 700;
             cursor: pointer;
@@ -1968,7 +1976,7 @@
             padding: 8px 10px;
             border-radius: 4px;
             font-size: 12px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             margin-bottom: 14px;
             outline: none;
         }
@@ -1988,7 +1996,7 @@
             border: 1px solid #282a32;
             color: #cbd5e1;
             font-size: 10px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             padding: 3px 8px;
             border-radius: 4px;
             cursor: pointer;
@@ -2031,7 +2039,7 @@
             border-radius: 4px;
             z-index: 10002;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.95);
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
         }
         .expr-autocomplete-item {
@@ -2277,7 +2285,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             font-weight: 500;
             overflow: hidden;
@@ -2455,7 +2463,7 @@
             justify-content: space-between;
             padding: 4px 6px;
             border-bottom: 1px solid #24262c;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10.5px;
             border-radius: 2px;
             transition: background 0.1s;
@@ -2468,7 +2476,7 @@
             border: 1px solid #282a32;
             color: #9ca3af;
             font-size: 9px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             padding: 1px 4px;
             border-radius: 2px;
             cursor: pointer;
@@ -2526,7 +2534,7 @@
             flex: 1;
         }
         .msg-name {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             font-weight: 700;
             color: #ffffff;
@@ -2592,7 +2600,7 @@
             font-weight: 600;
         }
         .uav-plot-file-title {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 12px;
             font-weight: 600;
             color: #ffffff;
@@ -2617,7 +2625,7 @@
         }
         .uav-floating-legend-item {
             display: table-row;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             color: #cbd5e1;
             white-space: nowrap;
@@ -2975,7 +2983,7 @@
 
         .atis-bar-label {
             font-size: 10px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-weight: 700;
             letter-spacing: 0.6px;
             color: #94a3b8;
@@ -2996,7 +3004,7 @@
             background: #11141c;
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
-            color: #64d2ff;
+            color: #93c5fd;
             font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             padding: 5px 10px;
@@ -3045,44 +3053,44 @@
         }
 
         .atis-btn-primary {
-            background: #30d158;
-            border: none;
-            color: #051408;
-            font-weight: 800;
-            box-shadow: 0 2px 8px rgba(48, 209, 88, 0.35);
+            background: #059669;
+            border: 1px solid #10b981;
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: none;
         }
 
         .atis-btn-primary:hover {
-            background: #34c759;
-            color: #000000;
+            background: #047857;
+            color: #ffffff;
         }
 
         [data-theme="light-clean"] .atis-btn-primary {
-            background: #16a34a;
-            border: 1px solid #15803d;
+            background: #059669;
+            border: 1px solid #047857;
             color: #ffffff;
         }
 
         .atis-btn-print {
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #3b82f6 !important;
             color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            box-shadow: 0 2px 10px rgba(0, 122, 255, 0.4) !important;
+            font-weight: 600 !important;
+            border-radius: 6px !important;
+            box-shadow: none !important;
             display: inline-flex;
             align-items: center;
             padding: 6px 14px !important;
         }
 
         .atis-btn-print:hover {
-            background: #0a84ff !important;
-            box-shadow: 0 4px 14px rgba(0, 122, 255, 0.5) !important;
+            background: #1d4ed8 !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .atis-btn-print {
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #1d4ed8 !important;
             color: #ffffff !important;
         }
 
@@ -3170,12 +3178,12 @@
         }
 
         .pill-stat strong {
-            color: #30d158;
-            font-weight: 800;
+            color: #34d399;
+            font-weight: 600;
         }
 
         [data-theme="light-clean"] .pill-stat strong {
-            color: #15803d;
+            color: #059669;
         }
 
         .pill-sep {
@@ -3188,7 +3196,7 @@
             border: 1px solid rgba(34, 197, 94, 0.35);
             border-radius: 6px;
             padding: 12px 16px;
-            box-shadow: 0 0 20px rgba(34, 197, 94, 0.06);
+            box-shadow: none;
             display: flex;
             flex-direction: column;
             gap: 8px;
@@ -3231,7 +3239,7 @@
         }
 
         .terminal-title {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.8px;
@@ -3239,7 +3247,7 @@
         }
 
         .terminal-subtitle {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 9.5px;
             color: #64748b;
             letter-spacing: 0.5px;
@@ -3249,7 +3257,7 @@
             background: rgba(34, 197, 94, 0.2);
             border: 1px solid #22c55e;
             color: #4ade80;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             font-weight: 700;
             padding: 2px 8px;
@@ -3258,7 +3266,7 @@
         }
 
         .terminal-body {
-            font-family: 'B612 Mono', 'JetBrains Mono', Consolas, monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             line-height: 1.6;
             color: #4ade80;
@@ -3380,62 +3388,63 @@
         }
 
         .table-badge {
-            background: rgba(0, 122, 255, 0.16);
-            border: 1px solid rgba(0, 122, 255, 0.35);
-            color: #64d2ff;
-            font-size: 9.5px;
-            font-weight: 800;
+            background: rgba(59, 130, 246, 0.10);
+            border: 1px solid rgba(59, 130, 246, 0.24);
+            color: #93c5fd;
+            font-size: 10px;
+            font-weight: 600;
             padding: 2px 8px;
-            border-radius: 6px;
-            font-family: 'JetBrains Mono', monospace;
+            border-radius: 5px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-variant-numeric: tabular-nums;
         }
 
         [data-theme="light-clean"] .table-badge {
-            background: #dcfce7;
-            border-color: #16a34a;
-            color: #15803d;
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
         }
 
         .table-card-legend {
             display: flex;
             gap: 8px;
             font-size: 10px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'Inter', -apple-system, sans-serif;
         }
 
         .legend-chip {
-            padding: 3px 9px;
-            border-radius: 6px;
-            font-size: 9.5px;
+            padding: 2.5px 9px;
+            border-radius: 5px;
+            font-size: 10px;
             font-family: 'Inter', -apple-system, sans-serif;
-            font-weight: 700;
+            font-weight: 500;
             display: inline-flex;
             align-items: center;
         }
 
         .legend-density-normal {
-            background: rgba(48, 209, 88, 0.16);
-            color: #30d158;
-            border: 1px solid rgba(48, 209, 88, 0.35);
+            background: rgba(16, 185, 129, 0.10);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.24);
         }
 
         .legend-density-hot {
-            background: rgba(255, 159, 10, 0.16);
-            color: #ff9f0a;
-            border: 1px solid rgba(255, 159, 10, 0.35);
+            background: rgba(245, 158, 11, 0.10);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.24);
         }
 
         [data-theme="light-clean"] .legend-chip {
-            font-weight: 800 !important;
-            font-size: 9.5px !important;
-            padding: 3px 9px !important;
-            border-radius: 6px !important;
+            font-weight: 500 !important;
+            font-size: 10px !important;
+            padding: 2.5px 9px !important;
+            border-radius: 5px !important;
         }
 
         [data-theme="light-clean"] .legend-density-normal {
-            background: #dcfce7 !important;
-            color: #15803d !important;
-            border: 1px solid #86efac !important;
+            background: #ecfdf5 !important;
+            color: #047857 !important;
+            border: 1px solid #a7f3d0 !important;
         }
 
         [data-theme="light-clean"] .legend-density-hot {
@@ -3464,7 +3473,7 @@
         table.atis-table {
             width: 100%;
             border-collapse: collapse;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10.5px;
             text-align: left;
             white-space: nowrap;
@@ -3528,7 +3537,7 @@
 
         table.atis-table tbody tr.active-row {
             background: rgba(0, 122, 255, 0.14) !important;
-            border-left: 3.5px solid #007aff;
+            border-left: 3px solid #3b82f6;
         }
 
         [data-theme="light-clean"] table.atis-table tbody tr.active-row {
@@ -3538,16 +3547,17 @@
 
         .atis-tag-callsign {
             display: inline-block;
-            padding: 2.5px 7px;
-            border-radius: 6px;
-            font-weight: 800;
-            font-size: 10px;
-            background: rgba(0, 122, 255, 0.16);
-            color: #64d2ff;
-            border: 1px solid rgba(0, 122, 255, 0.35);
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-weight: 500;
+            font-size: 10.5px;
+            background: rgba(148, 163, 184, 0.10);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.20);
             min-width: 24px;
             text-align: center;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
         }
 
         .tag-fc-name {
@@ -3555,17 +3565,17 @@
             padding: 0;
             background: transparent;
             border: none;
-            font-size: 10px;
-            font-weight: 700;
-            color: #ff9f0a;
+            font-size: 11px;
+            font-weight: 500;
+            color: #94a3b8;
             white-space: nowrap;
             font-family: 'Inter', -apple-system, sans-serif;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.1px;
             transition: color 0.12s ease;
         }
 
         .tag-fc-name:hover {
-            color: #ffb84d;
+            color: #e2e8f0;
             background: transparent;
             border: none;
             box-shadow: none;
@@ -3575,9 +3585,12 @@
         
 
         .tag-date-time {
-            font-weight: 600;
-            color: #f1f5f9;
+            font-weight: 400;
+            color: #cbd5e1;
             white-space: nowrap;
+            font-size: 11px;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
         }
 
         [data-theme="light-clean"] .tag-date-time {
@@ -3622,11 +3635,11 @@
         }
 
         .fc-tab-btn.active {
-            background: rgba(0, 122, 255, 0.2);
-            color: #64d2ff;
-            border-color: #007aff;
-            font-weight: 700;
-            box-shadow: 0 0 10px rgba(0, 122, 255, 0.3);
+            background: rgba(59, 130, 246, 0.16);
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, 0.45);
+            font-weight: 600;
+            box-shadow: none;
         }
 
         [data-theme="light-clean"] .fc-tab-btn {
@@ -3667,21 +3680,23 @@
             align-items: center;
             gap: 4px;
             font-family: 'Inter', -apple-system, sans-serif;
-            font-weight: 700;
-            font-size: 10.5px;
-            color: #f2f2f7;
-            background: #1c202b;
+            font-weight: 500;
+            font-size: 11px;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 2.5px 8px;
-            border-radius: 6px;
+            padding: 2px 8px;
+            border-radius: 5px;
             cursor: pointer;
             transition: all 0.12s ease;
+            box-shadow: none;
         }
 
         .tag-bird-name:hover {
-            background: rgba(56, 189, 248, 0.25);
-            border-color: #38bdf8;
-            box-shadow: 0 0 6px rgba(56, 189, 248, 0.3);
+            background: rgba(255, 255, 255, 0.10);
+            border-color: rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+            box-shadow: none;
         }
 
         .tag-bird-name .bird-edit-icon {
@@ -3717,31 +3732,33 @@
         }
 
         .tag-specs-weight {
-            background: #16a34a !important;
-            color: #ffffff !important;
-            border: none !important;
-            border-radius: 9999px !important;
-            padding: 2.5px 9.5px !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            border-radius: 5px !important;
+            padding: 2px 8px !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.2px !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.1px !important;
             display: inline-flex !important;
             align-items: center !important;
             gap: 3.5px !important;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35) !important;
+            box-shadow: none !important;
             transition: all 0.15s ease !important;
         }
 
         .tag-specs-weight:hover {
-            background: #15803d;
-            color: #ffffff;
-            box-shadow: 0 3px 10px rgba(34, 197, 94, 0.45);
+            background: rgba(255, 255, 255, 0.10) !important;
+            border-color: rgba(255, 255, 255, 0.24) !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
         }
 
         .tag-specs-weight .bird-edit-icon {
-            stroke: #ffffff;
-            opacity: 0.85;
+            stroke: currentColor;
+            opacity: 0.6;
         }
 
         .tag-specs-weight:hover .bird-edit-icon {
@@ -3751,25 +3768,27 @@
         .tag-specs-battery {
             display: inline-flex;
             align-items: center;
-            gap: 3px;
-            padding: 0;
-            background: transparent;
-            border: none;
-            border-radius: 0;
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #ffd60a;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            gap: 4px;
+            padding: 2px 8px;
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 500;
+            color: #cbd5e1;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.1px;
             cursor: pointer;
             transition: all 0.12s ease;
         }
 
         .tag-specs-battery:hover {
-            color: #ffe066;
-            background: transparent;
-            border: none;
+            color: #f8fafc;
+            background: rgba(148, 163, 184, 0.16);
+            border-color: rgba(148, 163, 184, 0.32);
             box-shadow: none;
-            text-decoration: underline;
+            text-decoration: none;
         }
 
         .tag-specs-battery .bird-edit-icon {
@@ -3831,25 +3850,25 @@
         .month-badge-pill {
             font-family: 'Inter', -apple-system, sans-serif;
             font-size: 10px;
-            font-weight: 800;
-            color: #0a84ff;
-            letter-spacing: 0.8px;
-            background: rgba(0, 122, 255, 0.16);
+            font-weight: 600;
+            color: #93c5fd;
+            letter-spacing: 0.4px;
+            background: rgba(59, 130, 246, 0.12);
             padding: 2.5px 8px;
-            border-radius: 6px;
-            border: 1px solid rgba(0, 122, 255, 0.32);
+            border-radius: 5px;
+            border: 1px solid rgba(59, 130, 246, 0.28);
         }
 
         [data-theme="light-clean"] .month-badge-pill {
             font-family: 'Inter', -apple-system, sans-serif;
             font-size: 10px;
-            font-weight: 800;
-            color: #15803d;
-            letter-spacing: 0.8px;
-            background: #dcfce7;
+            font-weight: 600;
+            color: #1d4ed8;
+            letter-spacing: 0.4px;
+            background: #eff6ff;
             padding: 2.5px 8px;
-            border-radius: 6px;
-            border: 1px solid #86efac;
+            border-radius: 5px;
+            border: 1px solid #bfdbfe;
         }
 
         .month-stat-chip {
@@ -3880,82 +3899,91 @@
         /* High-Density Flight Logbook Table Cell Styling */
         .cell-coords {
             color: #94a3b8;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
             font-size: 10.5px;
-            font-weight: 500;
+            font-weight: 400;
         }
         .cell-elev {
-            color: #f8fafc;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
-            font-weight: 700;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
             font-size: 11px;
         }
         .tag-flt-time {
-            font-weight: 800;
-            color: #30d158;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            font-weight: 600;
+            color: #34d399;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
             font-size: 11px;
         }
         .cell-duration {
             color: #cbd5e1;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
-            font-weight: 600;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
             font-size: 11px;
         }
         .cell-qnh {
-            color: #f1f5f9;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
-            font-weight: 600;
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
             font-size: 11px;
         }
         .cell-rho {
-            color: #f1f5f9;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
-            font-weight: 600;
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
             font-size: 11px;
         }
         .cell-rho-pct {
-            color: #38bdf8;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
-            font-weight: 700;
-            font-size: 9px;
+            color: #93c5fd;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
+            font-size: 9.5px;
         }
         .cell-da {
-            color: #ffffff;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
-            font-weight: 800;
-            font-size: 11.5px;
-            letter-spacing: 0.2px;
-        }
-        .cell-wind {
             color: #f1f5f9;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
             font-weight: 600;
             font-size: 11px;
+            letter-spacing: 0;
         }
-        .tag-temp-cool { color: #64d2ff; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
-        .tag-temp-nom { color: #30d158; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
-        .tag-temp-warm { color: #ff9f0a; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
-        .tag-temp-hot { color: #ff453a; font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+        .cell-wind {
+            color: #cbd5e1;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
+            font-size: 11px;
+        }
+        .tag-temp-cool { color: #7dd3fc; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-nom  { color: #6ee7b7; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-warm { color: #fbbf24; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-hot  { color: #fca5a5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
 
-        /* Light Mode High-Vibrancy Crisp Numbers & Letters */
+        /* Clean Light Mode Numeric Cell Styling */
         [data-theme="light-clean"] table.atis-table td {
-            color: #0f172a !important;
-            font-weight: 600;
-            font-family: 'JetBrains Mono', 'B612 Mono', monospace;
+            color: #1e293b !important;
+            font-weight: 500;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-variant-numeric: tabular-nums;
         }
         [data-theme="light-clean"] .cell-coords {
-            color: #334155 !important;
-            font-weight: 600 !important;
+            color: #475569 !important;
+            font-weight: 400 !important;
         }
         [data-theme="light-clean"] .cell-elev {
             color: #0f172a !important;
-            font-weight: 800 !important;
+            font-weight: 500 !important;
         }
-
         [data-theme="light-clean"] .cell-duration {
-            color: #0f172a !important;
-            font-weight: 800 !important;
+            color: #334155 !important;
+            font-weight: 500 !important;
         }
         [data-theme="light-clean"] .tag-temp-cool {
             color: #0369a1 !important;
@@ -4039,61 +4067,61 @@
         }
 
         .btn-table-load {
-            background: #007aff;
-            border: none;
+            background: #2563eb;
+            border: 1px solid #3b82f6;
             color: #ffffff;
             padding: 3.5px 10px;
-            border-radius: 6px;
-            font-size: 9.5px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
+            border-radius: 5px;
+            font-size: 10px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.12s ease;
-            box-shadow: 0 1px 4px rgba(0, 122, 255, 0.35);
+            box-shadow: none;
         }
 
         .btn-table-load:hover {
-            background: #0a84ff;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.5);
+            background: #3b82f6;
+            box-shadow: none;
         }
 
         [data-theme="light-clean"] .btn-table-load {
-            background: #007aff;
-            border: none;
+            background: #2563eb;
+            border: 1px solid #1d4ed8;
             color: #ffffff;
         }
 
         [data-theme="light-clean"] .btn-table-load:hover {
-            background: #0a84ff;
+            background: #1d4ed8;
         }
 
         /* Debrief Action Button in Table */
         .btn-table-debrief {
-            background: #242834;
+            background: rgba(255, 255, 255, 0.05);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            color: #f2f2f7;
-            padding: 3px 8px;
-            border-radius: 6px;
-            font-size: 9.5px;
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
+            color: #cbd5e1;
+            padding: 3.5px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.12s ease;
             margin-right: 4px;
         }
         .btn-table-debrief:hover {
-            background: #2d3342;
-            border-color: #007aff;
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.28);
             color: #ffffff;
         }
         .btn-table-debrief.debriefed {
-            background: rgba(48, 209, 88, 0.2);
-            border-color: #30d158;
-            color: #30d158;
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.35);
+            color: #6ee7b7;
         }
         .btn-table-debrief.debriefed:hover {
-            background: rgba(48, 209, 88, 0.32);
-            color: #86efac;
+            background: rgba(16, 185, 129, 0.22);
+            color: #a7f3d0;
         }
         [data-theme="light-clean"] .btn-table-debrief {
             background: #dcfce7;
@@ -4114,8 +4142,8 @@
 
         /* Modal Flight Notes & Debrief Styling */
         .notes-section-title {
-            font-size: 10px;
-            font-family: 'B612 Mono', monospace;
+            font-size: 10.5px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: #38bdf8;
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -4126,7 +4154,7 @@
         }
         .notes-section-hint {
             font-size: 9px;
-            font-family: 'B612', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: #64748b;
             font-weight: normal;
         }
@@ -4136,7 +4164,7 @@
             background: #090a0d;
             border: 1px solid #282a32;
             color: #f1f5f9;
-            font-family: 'B612', -apple-system, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 11.5px;
             line-height: 1.45;
             padding: 8px 10px;
@@ -4165,7 +4193,7 @@
             background: #090a0d;
             border: 1px solid #282a32;
             color: #f1f5f9;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             padding: 7px 10px;
             border-radius: 4px;
@@ -4183,7 +4211,7 @@
         .notes-tab-btn {
             padding: 6px 14px;
             font-size: 10.5px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-weight: 700;
             background: transparent;
             border: none;
@@ -4364,7 +4392,7 @@
             flex-shrink: 0;
         }
         #modal-log-report .lr-title {
-            font-family: 'B612 Mono', Consolas, monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 12.5px;
             font-weight: 700;
             letter-spacing: 0.5px;
@@ -4392,7 +4420,7 @@
             min-width: 0;
         }
         #modal-log-report .lr-baseline-label {
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10px;
             font-weight: 700;
             color: #cbd5e1;
@@ -4407,7 +4435,7 @@
             border: 1px solid #334155;
             border-radius: 4px;
             padding: 5px 8px;
-            font-family: 'B612 Mono', Consolas, monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 11px;
             outline: none;
         }
@@ -4426,7 +4454,7 @@
             color: #e2e8f0;
             border-radius: 4px;
             padding: 3px 8px;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10px;
             font-weight: 600;
             cursor: pointer;
@@ -4462,7 +4490,7 @@
         #modal-log-report #log-report-status {
             flex: 1 1 auto;
             min-width: 0;
-            font-family: 'B612 Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
             font-size: 10.5px;
             color: #94a3b8;
             overflow: hidden;
@@ -4882,8 +4910,8 @@
         }
         .sidebar-search-box:focus {
             outline: none;
-            border-color: #007aff !important;
-            box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.25) !important;
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.20) !important;
             background: #141720 !important;
         }
         .sidebar-folder-box {
@@ -4917,21 +4945,21 @@
             border-color: rgba(255, 255, 255, 0.2) !important;
         }
         #sidebar-logbook-content .sidebar-rescan-btn {
-            background: #30d158 !important;
-            border: none !important;
-            color: #041c0c !important;
+            background: #059669 !important;
+            border: 1px solid #10b981 !important;
+            color: #ffffff !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 700 !important;
-            font-size: 10px !important;
+            font-weight: 600 !important;
+            font-size: 10.5px !important;
             border-radius: 6px !important;
             padding: 5px 8px !important;
             cursor: pointer !important;
-            box-shadow: 0 2px 8px rgba(48, 209, 88, 0.25) !important;
+            box-shadow: none !important;
             transition: all 0.15s ease !important;
         }
         #sidebar-logbook-content .sidebar-rescan-btn:hover {
-            background: #34c759 !important;
-            box-shadow: 0 4px 12px rgba(48, 209, 88, 0.4) !important;
+            background: #047857 !important;
+            box-shadow: none !important;
         }
         #sidebar-logbook-content .btn.atis-btn.sidebar-export-btn,
         #sidebar-logbook-content .sidebar-export-btn,
@@ -4941,25 +4969,25 @@
             padding: 8px 12px !important;
             font-size: 11px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.3px !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.2px !important;
             display: flex !important;
             align-items: center !important;
             justify-content: center !important;
             gap: 7px !important;
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #3b82f6 !important;
             color: #ffffff !important;
-            border-radius: 7px !important;
+            border-radius: 6px !important;
             cursor: pointer !important;
             transition: all 0.15s ease !important;
-            box-shadow: 0 2px 10px rgba(0, 122, 255, 0.35) !important;
+            box-shadow: none !important;
         }
         #sidebar-logbook-content .btn.atis-btn.sidebar-export-btn:hover,
         #sidebar-logbook-content .sidebar-export-btn:hover,
         .sidebar-export-btn:hover {
-            background: #0a84ff !important;
-            box-shadow: 0 4px 14px rgba(0, 122, 255, 0.5) !important;
+            background: #1d4ed8 !important;
+            box-shadow: none !important;
         }
         .sidebar-metric-grid {
             display: grid;
@@ -4982,16 +5010,18 @@
             font-family: 'Inter', -apple-system, sans-serif !important;
         }
         #sidebar-logbook-content #sidebar-stat-airborne-time {
-            color: #30d158 !important;
-            font-family: 'JetBrains Mono', monospace !important;
-            font-weight: 700 !important;
+            color: #34d399 !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
+            font-weight: 600 !important;
             font-size: 13px !important;
             margin-top: 3px !important;
         }
         #sidebar-logbook-content #sidebar-stat-avg-da {
-            color: #38bdf8 !important;
-            font-family: 'JetBrains Mono', monospace !important;
-            font-weight: 700 !important;
+            color: #93c5fd !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
+            font-weight: 600 !important;
             font-size: 13px !important;
             margin-top: 3px !important;
         }
@@ -5063,11 +5093,11 @@
             color: #ffffff !important;
         }
         #sidebar-logbook-content .fc-tab-btn.active {
-            background: #007aff !important;
-            border-color: #007aff !important;
+            background: #2563eb !important;
+            border-color: #3b82f6 !important;
             color: #ffffff !important;
             font-weight: 600 !important;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35) !important;
+            box-shadow: none !important;
         }
         #sidebar-logbook-content .tab-count-badge {
             font-size: 10px !important;
@@ -5119,8 +5149,8 @@
             color: #94a3b8 !important;
         }
         [data-theme="light-clean"] .sidebar-search-box:focus {
-            border-color: #007aff !important;
-            box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.2) !important;
+            border-color: #2563eb !important;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18) !important;
         }
         [data-theme="light-clean"] .sidebar-search-icon {
             color: #94a3b8 !important;
@@ -5139,26 +5169,26 @@
             background: #e2e8f0 !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-rescan-btn {
-            background: #16a34a !important;
+            background: #059669 !important;
             color: #ffffff !important;
-            border: none !important;
+            border: 1px solid #047857 !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-rescan-btn:hover {
-            background: #15803d !important;
+            background: #047857 !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .btn.atis-btn.sidebar-export-btn,
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-export-btn,
         [data-theme="light-clean"] .sidebar-export-btn {
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #1d4ed8 !important;
             color: #ffffff !important;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35) !important;
+            box-shadow: none !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .btn.atis-btn.sidebar-export-btn:hover,
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-export-btn:hover,
         [data-theme="light-clean"] .sidebar-export-btn:hover {
-            background: #0a84ff !important;
-            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.45) !important;
+            background: #1d4ed8 !important;
+            box-shadow: none !important;
         }
         [data-theme="light-clean"] .sidebar-metric-box {
             background: #f8fafc !important;
@@ -5204,10 +5234,10 @@
             color: #0f172a !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .fc-tab-btn.active {
-            background: #007aff !important;
-            border-color: #007aff !important;
+            background: #2563eb !important;
+            border-color: #1d4ed8 !important;
             color: #ffffff !important;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35) !important;
+            box-shadow: none !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .tab-count-badge {
             background: #e2e8f0 !important;
@@ -5312,42 +5342,43 @@
         }
 
         [data-theme="light-clean"] .atis-btn-primary {
-            background: #16a34a !important;
-            border: none !important;
+            background: #059669 !important;
+            border: 1px solid #047857 !important;
             color: #ffffff !important;
-            border-radius: 8px !important;
-            font-weight: 700 !important;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3) !important;
+            border-radius: 6px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .atis-btn-primary:hover {
-            background: #15803d !important;
+            background: #047857 !important;
         }
 
         [data-theme="light-clean"] .atis-btn-print {
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #1d4ed8 !important;
             color: #ffffff !important;
-            border-radius: 8px !important;
-            font-weight: 700 !important;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.35) !important;
+            border-radius: 6px !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .atis-btn-print:hover {
-            background: #0a84ff !important;
+            background: #1d4ed8 !important;
         }
 
         [data-theme="light-clean"] .atis-stats-pill {
             background: #f8fafc !important;
             border: 1px solid #e2e8f0 !important;
-            border-radius: 8px !important;
-            color: #64748b !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            border-radius: 6px !important;
+            color: #475569 !important;
+            font-family: 'Inter', -apple-system, sans-serif !important;
+            font-variant-numeric: tabular-nums !important;
         }
 
         [data-theme="light-clean"] .pill-stat strong {
-            color: #30d158 !important;
-            font-weight: 800 !important;
+            color: #059669 !important;
+            font-weight: 600 !important;
         }
 
         [data-theme="light-clean"] .atis-chart-card {
@@ -5380,7 +5411,7 @@
         }
 
         [data-theme="light-clean"] table.atis-table th:hover {
-            color: #007aff !important;
+            color: #2563eb !important;
             background: #eff6ff !important;
         }
 
@@ -5397,7 +5428,7 @@
 
         [data-theme="light-clean"] table.atis-table tbody tr.active-row {
             background: #eff6ff !important;
-            border-left: 3.5px solid #007aff !important;
+            border-left: 3px solid #2563eb !important;
         }
 
         /* ForeFlight Light Mode Month Banners */
@@ -5409,15 +5440,15 @@
         }
 
         [data-theme="light-clean"] .month-badge-pill {
-            background: #007aff !important;
-            color: #ffffff !important;
-            border: none !important;
+            background: #eff6ff !important;
+            color: #1d4ed8 !important;
+            border: 1px solid #bfdbfe !important;
             padding: 3px 9px !important;
-            border-radius: 6px !important;
+            border-radius: 5px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 800 !important;
-            letter-spacing: 0.6px !important;
-            box-shadow: 0 1px 4px rgba(0, 122, 255, 0.3) !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.4px !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .month-stat-chip {
@@ -5425,30 +5456,32 @@
             border: 1px solid #cbd5e1 !important;
             color: #475569 !important;
             padding: 3px 8px !important;
-            border-radius: 6px !important;
-            font-family: 'JetBrains Mono', monospace !important;
-            font-size: 9.5px !important;
-            font-weight: 700 !important;
+            border-radius: 5px !important;
+            font-family: 'Inter', -apple-system, sans-serif !important;
+            font-variant-numeric: tabular-nums !important;
+            font-size: 10px !important;
+            font-weight: 500 !important;
         }
 
         [data-theme="light-clean"] .month-stat-chip strong {
             color: #0f172a !important;
-            font-weight: 800 !important;
+            font-weight: 600 !important;
         }
 
         /* Table Badges in Light Mode */
         [data-theme="light-clean"] .atis-tag-callsign {
             display: inline-block !important;
-            padding: 2.5px 7px !important;
-            border-radius: 6px !important;
-            font-weight: 800 !important;
-            font-size: 10px !important;
-            background: #eff6ff !important;
-            color: #007aff !important;
-            border: 1px solid #bfdbfe !important;
+            padding: 2px 7px !important;
+            border-radius: 5px !important;
+            font-weight: 600 !important;
+            font-size: 10.5px !important;
+            background: #f1f5f9 !important;
+            color: #475569 !important;
+            border: 1px solid #cbd5e1 !important;
             min-width: 24px !important;
             text-align: center !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
         }
 
         [data-theme="light-clean"] .tag-bird-name {
@@ -5456,42 +5489,45 @@
             align-items: center !important;
             gap: 4px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 700 !important;
-            font-size: 10.5px !important;
+            font-weight: 500 !important;
+            font-size: 11px !important;
             color: #0f172a !important;
-            background: #f1f5f9 !important;
+            background: #f8fafc !important;
             border: 1px solid #cbd5e1 !important;
-            padding: 2.5px 8px !important;
-            border-radius: 6px !important;
+            padding: 2px 8px !important;
+            border-radius: 5px !important;
             cursor: pointer !important;
             transition: all 0.12s ease !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .tag-bird-name:hover {
-            background: #e2e8f0 !important;
-            border-color: #007aff !important;
+            background: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
         }
 
         [data-theme="light-clean"] .tag-specs-weight {
-            background: #16a34a !important;
-            color: #ffffff !important;
-            border: none !important;
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-variant-numeric: tabular-nums !important;
             font-size: 11px !important;
-            font-weight: 700 !important;
-            letter-spacing: 0.2px !important;
-            border-radius: 9999px !important;
-            padding: 2.5px 9.5px !important;
-            box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25) !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.1px !important;
+            border-radius: 5px !important;
+            padding: 2px 8px !important;
+            box-shadow: none !important;
             display: inline-flex !important;
             align-items: center !important;
             gap: 3.5px !important;
         }
 
         [data-theme="light-clean"] .tag-specs-weight:hover {
-            background: #15803d !important;
-            color: #ffffff !important;
-            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.35) !important;
+            background: #f1f5f9 !important;
+            color: #0f172a !important;
+            border-color: #94a3b8 !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .tag-specs-weight .bird-edit-icon {
@@ -5504,22 +5540,32 @@
         }
 
         [data-theme="light-clean"] .tag-specs-battery {
-            background: transparent !important;
-            border: none !important;
-            padding: 0 !important;
-            color: #d97706 !important;
-            font-size: 10.5px !important;
-            font-weight: 800 !important;
+            background: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 5px !important;
+            padding: 2px 8px !important;
+            color: #334155 !important;
+            font-size: 11px !important;
+            font-weight: 500 !important;
             display: inline-flex !important;
             align-items: center !important;
-            gap: 3px !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            gap: 4px !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-variant-numeric: tabular-nums !important;
+            letter-spacing: 0.1px !important;
         }
 
         [data-theme="light-clean"] .tag-specs-battery:hover {
-            background: transparent !important;
-            color: #b45309 !important;
-            text-decoration: underline !important;
+            background: #f1f5f9 !important;
+            border-color: #94a3b8 !important;
+            color: #0f172a !important;
+            text-decoration: none !important;
+        }
+
+        [data-theme="light-clean"] .tag-specs-battery.unassigned {
+            background: #f8fafc !important;
+            border: 1px dashed #cbd5e1 !important;
+            color: #64748b !important;
         }
 
         [data-theme="light-clean"] .tag-fc-name {
@@ -5527,62 +5573,67 @@
             padding: 0 !important;
             background: transparent !important;
             border: none !important;
-            font-size: 10px !important;
-            font-weight: 800 !important;
-            color: #ea580c !important;
+            font-size: 11px !important;
+            font-weight: 500 !important;
+            color: #475569 !important;
             white-space: nowrap !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            letter-spacing: 0.3px !important;
+            letter-spacing: 0.1px !important;
         }
 
         [data-theme="light-clean"] .tag-fc-name:hover {
-            color: #c2410c !important;
+            color: #0f172a !important;
             background: transparent !important;
             text-decoration: underline !important;
         }
 
         [data-theme="light-clean"] .tag-flt-time {
-            font-weight: 800 !important;
-            color: #30d158 !important;
-            font-family: 'JetBrains Mono', monospace !important;
-            font-size: 11.5px !important;
+            font-weight: 600 !important;
+            color: #059669 !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
+            font-size: 11px !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
         }
 
-        /* Clean Thermal Palette for Light Mode */
+        /* Clean Minimal Thermal Palette for Light Mode */
         [data-theme="light-clean"] .tag-temp-cool {
-            color: #0284c7 !important;
-            font-weight: 800 !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            color: #0369a1 !important;
+            font-weight: 600 !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
         }
 
         [data-theme="light-clean"] .tag-temp-nom {
-            color: #30d158 !important;
-            font-weight: 800 !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            color: #059669 !important;
+            font-weight: 600 !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
         }
 
         [data-theme="light-clean"] .tag-temp-warm {
-            color: #d97706 !important;
-            font-weight: 800 !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            color: #b45309 !important;
+            font-weight: 600 !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
         }
 
         [data-theme="light-clean"] .tag-temp-hot {
-            color: #dc2626 !important;
-            font-weight: 800 !important;
-            font-family: 'JetBrains Mono', monospace !important;
+            color: #b91c1c !important;
+            font-weight: 600 !important;
+            font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+            font-variant-numeric: tabular-nums !important;
             background: transparent !important;
             border: none !important;
             padding: 0 !important;
@@ -5590,21 +5641,21 @@
 
         /* Action Buttons in Table */
         [data-theme="light-clean"] .btn-table-load {
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #1d4ed8 !important;
             color: #ffffff !important;
             padding: 3.5px 10px !important;
-            border-radius: 6px !important;
-            font-size: 9.5px !important;
+            border-radius: 5px !important;
+            font-size: 10px !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
-            font-weight: 700 !important;
+            font-weight: 600 !important;
             cursor: pointer !important;
-            box-shadow: 0 1px 4px rgba(0, 122, 255, 0.35) !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .btn-table-load:hover {
-            background: #0a84ff !important;
-            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.45) !important;
+            background: #1d4ed8 !important;
+            box-shadow: none !important;
         }
 
         [data-theme="light-clean"] .btn-table-debrief {
@@ -5621,7 +5672,7 @@
         [data-theme="light-clean"] .btn-table-debrief:hover {
             background: #e2e8f0 !important;
             color: #0f172a !important;
-            border-color: #007aff !important;
+            border-color: #2563eb !important;
         }
 
         [data-theme="light-clean"] .btn-table-debrief.debriefed {
@@ -5648,11 +5699,11 @@
         }
 
         [data-theme="light-clean"] .aero-rocker-btn.active {
-            background: #007aff !important;
-            border: none !important;
+            background: #2563eb !important;
+            border: 1px solid #1d4ed8 !important;
             color: #ffffff !important;
-            border-radius: 6px !important;
-            box-shadow: 0 1px 4px rgba(0, 122, 255, 0.35) !important;
+            border-radius: 5px !important;
+            box-shadow: none !important;
         }
 
     </style>
@@ -5982,7 +6033,7 @@
                     </div>
 
                     <input type="text" id="field-search-input" class="uav-filter-box" placeholder="Type keyword to filter (e.g. volt, speed, batt, pid)..." oninput="onSidebarFilterInput(this.value)">
-                    <div id="tree-search-summary" style="display: none; font-size: 10px; color: #22c55e; padding: 2px 4px 6px 4px; font-family: 'B612 Mono', monospace; border-bottom: 1px solid #24262c; margin-bottom: 6px;"></div>
+                    <div id="tree-search-summary" style="display: none; font-size: 10px; color: #22c55e; padding: 2px 4px 6px 4px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; border-bottom: 1px solid #24262c; margin-bottom: 6px;"></div>
 
                     <div id="message-tree" style="flex: 1; overflow-y: auto;"></div>
                     <div id="parameters-tree" style="flex: 1; overflow-y: auto; display: none;"></div>
@@ -6014,7 +6065,7 @@
                 <div class="sidebar-section sidebar-repo-card">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;">
                         <span style="font-size: 9.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.6px; text-transform: uppercase;">LOGS REPOSITORY</span>
-                        <span id="sidebar-stat-log-count" style="font-size: 9.5px; font-weight: 700; color: #30d158; background: rgba(48, 209, 88, 0.12); border: 1px solid rgba(48, 209, 88, 0.25); padding: 2px 7px; border-radius: 10px; font-family: 'JetBrains Mono', monospace;">618 LOGS</span>
+                        <span id="sidebar-stat-log-count" style="font-size: 9.5px; font-weight: 600; color: #34d399; background: rgba(16, 185, 129, 0.10); border: 1px solid rgba(16, 185, 129, 0.24); padding: 2px 7px; border-radius: 10px; font-family: 'Inter', -apple-system, sans-serif; font-variant-numeric: tabular-nums;">618 LOGS</span>
                     </div>
                     <input type="text" id="sidebar-atis-folder-input" class="atis-input-path sidebar-folder-box" placeholder="C:\Users\KARSHAK_Tamal\Desktop\Logs" readonly />
                     <div style="display: flex; gap: 6px;">
@@ -6204,10 +6255,10 @@
                     <div class="atis-print-header" style="display: none;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0f172a; padding-bottom: 8px;">
                             <div>
-                                <h1 style="font-size: 15pt; font-weight: 700; margin: 0; font-family: 'B612', 'Latin Modern Roman', serif; text-transform: uppercase; letter-spacing: 0.5px;">Sharkee UAV Flight Logbook & Meteorological Operations Report</h1>
-                                <div style="font-size: 9pt; color: #475569; margin-top: 4px; font-family: 'B612 Mono', monospace;">Historical Flight Log Telemetry, Flight Hours Tracking, Density Altitude & Propulsion Energetics</div>
+                                <h1 style="font-size: 15pt; font-weight: 700; margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-transform: uppercase; letter-spacing: 0.5px;">Sharkee UAV Flight Logbook & Meteorological Operations Report</h1>
+                                <div style="font-size: 9pt; color: #475569; margin-top: 4px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;">Historical Flight Log Telemetry, Flight Hours Tracking, Density Altitude & Propulsion Energetics</div>
                             </div>
-                            <div style="text-align: right; font-size: 8.5pt; font-family: 'B612 Mono', monospace; color: #334155;">
+                            <div style="text-align: right; font-size: 8.5pt; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #334155;">
                                 <div>ORGANIZATION: AERONAUTICAL FLIGHT RESEARCH</div>
                                 <div id="atis-print-meta-date">REPORT DATE: ---</div>
                             </div>
@@ -6276,7 +6327,7 @@
                         </div>
 
                         <!-- Active Filter Chips Bar (Shown only when filtered, with 1-click removal) -->
-                        <div id="atis-active-filters-bar" class="atis-no-print" style="display: none; padding: 7px 14px; gap: 8px; align-items: center; background: rgba(15, 23, 42, 0.4); border-bottom: 1px solid var(--av-border); font-size: 10px; font-family: 'B612 Mono', monospace;">
+                        <div id="atis-active-filters-bar" class="atis-no-print" style="display: none; padding: 7px 14px; gap: 8px; align-items: center; background: rgba(15, 23, 42, 0.4); border-bottom: 1px solid var(--av-border); font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;">
                             <span style="color: #64748b; font-weight: 700; font-size: 9.5px; letter-spacing: 0.5px;">ACTIVE FILTERS:</span>
                             <div id="atis-active-filter-chips" style="display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center;"></div>
                         </div>
@@ -6326,8 +6377,8 @@
                 </svg>
                 <span id="play-icon">PLAY</span>
             </button>
-            <button class="replay-btn" style="padding: 4px 7px; font-family: 'B612 Mono', monospace;" title="Step Back 5 Seconds" onclick="stepReplayTime(-5)">-5s</button>
-            <button class="replay-btn" style="padding: 4px 7px; font-family: 'B612 Mono', monospace;" title="Step Forward 5 Seconds" onclick="stepReplayTime(5)">+5s</button>
+            <button class="replay-btn" style="padding: 4px 7px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;" title="Step Back 5 Seconds" onclick="stepReplayTime(-5)">-5s</button>
+            <button class="replay-btn" style="padding: 4px 7px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;" title="Step Forward 5 Seconds" onclick="stepReplayTime(5)">+5s</button>
             
             <!-- Flight Mode Annunciator (FMA) Panel -->
             <div id="replay-mode-pill" class="flight-mode-annunciator">
@@ -7352,7 +7403,7 @@
             const tableBody = document.getElementById('atis-table-body');
             
             if (tableBody && !atisGlobalData) {
-                tableBody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding: 25px; color:#38bdf8; font-family:\'B612 Mono\', monospace;">SCANNING LOGBOOK REPOSITORY & EXTRACTING FLIGHT METEOROLOGY...</td></tr>';
+                tableBody.innerHTML = '<tr><td colspan="13" style="text-align:center; padding: 25px; color:#38bdf8; font-family:\'JetBrains Mono\', monospace;">SCANNING LOGBOOK REPOSITORY & EXTRACTING FLIGHT METEOROLOGY...</td></tr>';
             }
             if (terminalText && !atisGlobalData) {
                 terminalText.textContent = "QUERYING FLIGHT LOGBOOK & METEOROLOGICAL TELEMETRY DATABASE...";
@@ -8448,7 +8499,7 @@
             const layout1 = {
                 paper_bgcolor: bgColor,
                 plot_bgcolor: bgColor,
-                font: { family: 'JetBrains Mono, B612 Mono, monospace', size: 9, color: fontColor },
+                font: { family: 'Inter, -apple-system, sans-serif', size: 9, color: fontColor },
                 margin: { l: 45, r: 25, t: 15, b: 65 },
                 legend: { orientation: 'h', x: 0, y: 1.15, font: { size: 9 } },
                 xaxis: {
@@ -8456,7 +8507,7 @@
                     gridcolor: gridColor,
                     tickangle: -45,
                     automargin: true,
-                    tickfont: { size: 9, family: 'JetBrains Mono, B612 Mono, monospace', color: fontColor }
+                    tickfont: { size: 9, family: 'Inter, -apple-system, sans-serif', color: fontColor }
                 },
                 yaxis: {
                     title: 'Temperature (°C)',
@@ -8476,8 +8527,8 @@
                 name: 'Mean Wind (kt)',
                 type: 'scatter',
                 mode: 'lines+markers',
-                line: { color: isDark ? '#22c55e' : '#16a34a', width: 2.2 },
-                marker: { size: 6, color: '#9333ea' },
+                line: { color: isDark ? '#60a5fa' : '#2563eb', width: 2.2 },
+                marker: { size: 5.5, color: isDark ? '#93c5fd' : '#1d4ed8' },
                 customdata: monthly.map(m => [m.cardStr, m.count, m.maxWind, m.ym]),
                 hovertemplate: '<b>%{x}</b> (%{customdata[1]} flights)<br>Mean Wind: <b>%{y:.1f} kt</b> (Peak: %{customdata[2]:.1f} kt)<extra></extra>'
             };
@@ -8488,8 +8539,8 @@
                 name: 'Peak Gust (kt)',
                 type: 'scatter',
                 mode: 'lines+markers',
-                line: { color: isDark ? 'rgba(168, 85, 247, 0.45)' : 'rgba(147, 51, 234, 0.45)', width: 1.5, dash: 'dot' },
-                marker: { size: 4, color: '#c084fc' },
+                line: { color: isDark ? 'rgba(148, 163, 184, 0.48)' : 'rgba(100, 116, 139, 0.48)', width: 1.5, dash: 'dot' },
+                marker: { size: 4, color: isDark ? '#94a3b8' : '#64748b' },
                 customdata: monthly.map(m => [m.cardStr, m.count, m.maxWind, m.ym]),
                 hovertemplate: '<b>%{x}</b><br>Peak Wind: <b>%{y:.1f} kt</b><extra></extra>'
             };
@@ -8504,7 +8555,7 @@
                 marker: { size: 7, color: '#10b981', symbol: 'diamond' },
                 text: cardTexts,
                 textposition: 'top center',
-                textfont: { size: 8, color: '#10b981', family: 'B612 Mono, monospace' },
+                textfont: { size: 8, color: '#10b981', family: 'Inter, -apple-system, sans-serif' },
                 customdata: monthly.map(m => [m.cardStr, m.count, m.maxWind, m.ym]),
                 hovertemplate: '<b>%{x}</b> (%{customdata[1]} flights)<br>Prevailing Heading: <b>%{customdata[0]}</b><extra></extra>'
             };
@@ -8512,7 +8563,7 @@
             const layout2 = {
                 paper_bgcolor: bgColor,
                 plot_bgcolor: bgColor,
-                font: { family: 'JetBrains Mono, B612 Mono, monospace', size: 9, color: fontColor },
+                font: { family: 'Inter, -apple-system, sans-serif', size: 9, color: fontColor },
                 margin: { l: 45, r: 55, t: 15, b: 65 },
                 legend: { orientation: 'h', x: 0, y: 1.15, font: { size: 9 } },
                 xaxis: {
@@ -8520,12 +8571,12 @@
                     gridcolor: gridColor,
                     tickangle: -45,
                     automargin: true,
-                    tickfont: { size: 9, family: 'JetBrains Mono, B612 Mono, monospace', color: fontColor }
+                    tickfont: { size: 9, family: 'Inter, -apple-system, sans-serif', color: fontColor }
                 },
                 yaxis: {
                     title: 'Wind Speed (kt)',
-                    titlefont: { size: 9, color: '#a855f7' },
-                    tickfont: { size: 8.5, color: '#a855f7' },
+                    titlefont: { size: 9.5, color: isDark ? '#93c5fd' : '#2563eb' },
+                    tickfont: { size: 9, color: isDark ? '#93c5fd' : '#2563eb' },
                     showgrid: true,
                     gridcolor: gridColor
                 },
@@ -10464,7 +10515,7 @@
                             showarrow: false,
                             textangle: -90,
                             font: {
-                                family: "'B612 Mono', monospace",
+                                family: "'Inter', -apple-system, sans-serif",
                                 size: 9.5,
                                 color: labelColors[seg.mode] || '#475569',
                                 weight: 700
@@ -10511,10 +10562,10 @@
                 annotations: annotations,
                 dragmode: 'zoom',
                 xaxis: {
-                    title: { text: 'time_boot (ms)', font: { family: "'B612 Mono', monospace", size: 9.5, color: axisTextColor } },
+                    title: { text: 'time_boot (ms)', font: { family: "'JetBrains Mono', ui-monospace, 'Consolas', monospace", size: 9.5, color: axisTextColor } },
                     gridcolor: gridColor,
                     zerolinecolor: zeroLineColor,
-                    tickfont: { family: "'B612 Mono', monospace", size: 9.5, color: axisTextColor },
+                    tickfont: { family: "'JetBrains Mono', ui-monospace, 'Consolas', monospace", size: 9.5, color: axisTextColor },
                     showline: true,
                     linecolor: isLightBg ? '#cbd5e1' : '#2d3340',
                     linewidth: 2,
@@ -10529,18 +10580,18 @@
                     }
                 },
                 yaxis: {
-                    title: { text: y1Fields.join(', ') || '', font: { family: "'B612 Mono', monospace", size: 9.5, color: '#f59e0b' } },
+                    title: { text: y1Fields.join(', ') || '', font: { family: "'JetBrains Mono', ui-monospace, 'Consolas', monospace", size: 9.5, color: '#f59e0b' } },
                     gridcolor: gridColor,
                     zerolinecolor: zeroLineColor,
-                    tickfont: { family: "'B612 Mono', monospace", size: 9.5, color: '#f59e0b' },
+                    tickfont: { family: "'JetBrains Mono', ui-monospace, 'Consolas', monospace", size: 9.5, color: '#f59e0b' },
                     fixedrange: true
                 },
                 yaxis2: {
-                    title: { text: y2Fields.join(', ') || '', font: { family: "'B612 Mono', monospace", size: 9.5, color: '#22c55e' } },
+                    title: { text: y2Fields.join(', ') || '', font: { family: "'JetBrains Mono', ui-monospace, 'Consolas', monospace", size: 9.5, color: '#22c55e' } },
                     overlaying: 'y',
                     side: 'right',
                     gridcolor: 'transparent',
-                    tickfont: { family: "'B612 Mono', monospace", size: 9.5, color: '#22c55e' },
+                    tickfont: { family: "'JetBrains Mono', ui-monospace, 'Consolas', monospace", size: 9.5, color: '#22c55e' },
                     fixedrange: true
                 }
             };
@@ -12899,7 +12950,7 @@
             </div>
 
             <!-- Error message feedback -->
-            <div id="custom-expr-error" style="display: none; color: #f87171; font-size: 11px; font-family: 'B612 Mono', monospace; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 10px; border-radius: 4px; margin-bottom: 12px;"></div>
+            <div id="custom-expr-error" style="display: none; color: #f87171; font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 6px 10px; border-radius: 4px; margin-bottom: 12px;"></div>
 
             <div class="modal-actions">
                 <button type="button" class="uav-pill-action-btn" onclick="closeExpressionModal()" style="padding: 5px 12px; font-size: 11px;">Cancel</button>
@@ -12945,7 +12996,7 @@
             </div>
 
             <!-- Table Header -->
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; padding: 4px 8px; border-bottom: 1px solid #24262c; font-family: 'B612 Mono', monospace;">
+            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; padding: 4px 8px; border-bottom: 1px solid #24262c; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;">
                 <span style="flex: 2;">Parameter Name</span>
                 <span style="flex: 1; text-align: right; padding-right: 20px;">Value</span>
                 <span style="flex: 1;">Subsystem</span>
@@ -12953,7 +13004,7 @@
             </div>
 
             <!-- Table Body -->
-            <div id="params-modal-table-body" style="flex: 1; overflow-y: auto; max-height: 400px; font-family: 'B612 Mono', monospace; font-size: 11px;">
+            <div id="params-modal-table-body" style="flex: 1; overflow-y: auto; max-height: 400px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 11px;">
                 <!-- Populated dynamically -->
             </div>
 
@@ -12985,10 +13036,10 @@
                     <label style="font-size: 10.5px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px;">
                         1. Source Log Directory (SD Card, Downloads, or Raw Folder)
                     </label>
-                    <div id="org-scan-summary" style="font-size: 10.5px; font-family: 'B612 Mono', monospace;"></div>
+                    <div id="org-scan-summary" style="font-size: 10.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;"></div>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center;">
-                    <input type="text" id="org-source-dir" class="modal-input" placeholder="e.g. C:\Users\KARSHAK_Tamal\Downloads or E:\" oninput="onOrgSourceInput(this.value)" onchange="onOrgSourceInput(this.value)" onkeydown="if(event.key==='Enter') startLogOrganization()" style="margin-bottom: 0; flex: 1; height: 36px; padding: 0 12px; font-size: 11.5px; font-family: 'B612 Mono', monospace; background: #0f1013; border: 1px solid #282a32; border-radius: 4px; color: #ffffff;">
+                    <input type="text" id="org-source-dir" class="modal-input" placeholder="e.g. C:\Users\KARSHAK_Tamal\Downloads or E:\" oninput="onOrgSourceInput(this.value)" onchange="onOrgSourceInput(this.value)" onkeydown="if(event.key==='Enter') startLogOrganization()" style="margin-bottom: 0; flex: 1; height: 36px; padding: 0 12px; font-size: 11.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: #0f1013; border: 1px solid #282a32; border-radius: 4px; color: #ffffff;">
                     <button type="button" id="org-btn-browse-src" class="uav-pill-action-btn" onclick="browseNativeFolder('source')" style="height: 36px; padding: 0 16px; font-size: 11px; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: #22c55e18; border-color: #22c55e55; color: #4ade80; font-weight: 600;" title="Open native Windows Folder Picker dialog">Browse...</button>
                     <button type="button" class="uav-pill-action-btn" onclick="toggleFolderNavigator('source')" style="height: 36px; padding: 0 12px; font-size: 11px; white-space: nowrap;" title="Explore local drives and folders in workstation">Folder Tree</button>
                     <button type="button" class="uav-pill-action-btn" onclick="scanOrganizerSource()" style="height: 36px; padding: 0 16px; font-size: 11px; white-space: nowrap; background: #22c55e28; border-color: #22c55e77; color: #22c55e; font-weight: 600;" title="Scan folder for .bin files">Scan</button>
@@ -13005,7 +13056,7 @@
                     </label>
                 </div>
                 <div style="display: flex; gap: 8px; align-items: center;">
-                    <input type="text" id="org-dest-dir" class="modal-input" placeholder="e.g. C:\Users\KARSHAK_Tamal\Desktop\Logs" oninput="onOrgDestInput(this.value)" onchange="onOrgDestInput(this.value)" onkeydown="if(event.key==='Enter') startLogOrganization()" style="margin-bottom: 0; flex: 1; height: 36px; padding: 0 12px; font-size: 11.5px; font-family: 'B612 Mono', monospace; background: #0f1013; border: 1px solid #282a32; border-radius: 4px; color: #ffffff;">
+                    <input type="text" id="org-dest-dir" class="modal-input" placeholder="e.g. C:\Users\KARSHAK_Tamal\Desktop\Logs" oninput="onOrgDestInput(this.value)" onchange="onOrgDestInput(this.value)" onkeydown="if(event.key==='Enter') startLogOrganization()" style="margin-bottom: 0; flex: 1; height: 36px; padding: 0 12px; font-size: 11.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: #0f1013; border: 1px solid #282a32; border-radius: 4px; color: #ffffff;">
                     <button type="button" id="org-btn-browse-dest" class="uav-pill-action-btn" onclick="browseNativeFolder('dest')" style="height: 36px; padding: 0 16px; font-size: 11px; white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; background: #22c55e18; border-color: #22c55e55; color: #4ade80; font-weight: 600;" title="Open native Windows Folder Picker dialog">Browse...</button>
                     <button type="button" class="uav-pill-action-btn" onclick="toggleFolderNavigator('dest')" style="height: 36px; padding: 0 12px; font-size: 11px; white-space: nowrap;" title="Explore local drives and folders in workstation">Folder Tree</button>
                     <button type="button" class="uav-pill-action-btn" onclick="openPathInExplorer()" style="height: 36px; padding: 0 14px; font-size: 11px; white-space: nowrap;" title="Open destination directory in Windows Explorer">Explorer</button>
@@ -13053,7 +13104,7 @@
             </div>
 
             <!-- Metric Summary Badges -->
-            <div style="display: flex; gap: 10px; margin-bottom: 10px; font-size: 10.5px; font-family: 'B612 Mono', monospace;">
+            <div style="display: flex; gap: 10px; margin-bottom: 10px; font-size: 10.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;">
                 <div style="flex: 1; background: #090a0c; border: 1px solid #24262c; padding: 7px 12px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center;">
                     <span style="color: #64748b;">TOTAL .BIN:</span>
                     <span id="org-cnt-total" style="color: #ffffff; font-weight: 700; font-size: 12px;">0</span>
@@ -13073,7 +13124,7 @@
             </div>
 
             <!-- Activity / File List -->
-            <div id="org-activity-list" style="flex: 1; min-height: 220px; max-height: 320px; overflow-y: auto; background: #090a0c; border: 1px solid #24262c; border-radius: 5px; padding: 6px; font-family: 'B612 Mono', monospace; font-size: 11px; margin-bottom: 12px;">
+            <div id="org-activity-list" style="flex: 1; min-height: 220px; max-height: 320px; overflow-y: auto; background: #090a0c; border: 1px solid #24262c; border-radius: 5px; padding: 6px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 11px; margin-bottom: 12px;">
                 <div style="color: #64748b; padding: 36px 20px; text-align: center; font-size: 11.5px;">
                     Select or browse a source folder, then click Scan or Start Organizing.
                 </div>
@@ -13081,7 +13132,7 @@
 
             <!-- Footer Actions -->
             <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 2px;">
-                <div id="org-footer-status" style="font-size: 11.5px; color: #94a3b8; font-family: 'B612 Mono', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%;">
+                <div id="org-footer-status" style="font-size: 11.5px; color: #94a3b8; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 65%;">
                     Ready
                 </div>
                 <div style="display: flex; gap: 8px;">
@@ -13176,19 +13227,19 @@
                 </div>
                 <button type="button" class="avionics-close-dot" onclick="closeBirdNameModal()" title="Close">&times;</button>
             </div>
-            <div style="font-size: 11px; color: #94a3b8; margin-bottom: 12px; font-family: 'B612', sans-serif;">
+            <div style="font-size: 11px; color: #94a3b8; margin-bottom: 12px; font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;">
                 Assign a custom aircraft nickname or airframe label to organize your flight operations:
             </div>
             <div style="margin-bottom: 14px;">
-                <label style="display: block; font-size: 10px; font-family: 'B612 Mono', monospace; color: #38bdf8; margin-bottom: 5px; font-weight: 700;">BIRD / AIRFRAME NAME:</label>
+                <label style="display: block; font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #38bdf8; margin-bottom: 5px; font-weight: 700;">BIRD / AIRFRAME NAME:</label>
                 <input type="text" id="modal-bird-input" class="modal-input" placeholder="e.g. Sharkee VTOL Alpha" style="margin-bottom: 0; height: 36px;" onkeydown="if(event.key==='Enter') saveBirdNameFromModal()" />
             </div>
             <div style="margin-bottom: 18px; background: #090a0c; border: 1px solid #24262c; border-radius: 4px; padding: 10px 12px;">
-                <label style="display: block; font-size: 9.5px; font-family: 'B612 Mono', monospace; color: #64748b; margin-bottom: 6px; font-weight: 700;">APPLY SCOPE:</label>
+                <label style="display: block; font-size: 9.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #64748b; margin-bottom: 6px; font-weight: 700;">APPLY SCOPE:</label>
                 <div style="display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: #cbd5e1;">
                     <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
                         <input type="radio" name="bird-scope" value="single" checked style="accent-color: #22c55e;" />
-                        <span>Apply to this flight log only (<span id="modal-bird-logname" style="font-family:'B612 Mono', monospace; color:#38bdf8;">--</span>)</span>
+                        <span>Apply to this flight log only (<span id="modal-bird-logname" style="font-family:'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color:#38bdf8;">--</span>)</span>
                     </label>
                     <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
                         <input type="radio" name="bird-scope" value="fc" style="accent-color: #22c55e;" />
@@ -13205,7 +13256,7 @@
 
     <!-- Modal: Assign Model Flying Weight & Battery Type -->
     <div id="modal-flight-specs" class="modal-overlay atis-no-print" style="display: none;" onclick="if(event.target===this) closeSpecsModal()" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
-        <div class="modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="width: 480px; max-width: 92vw; padding: 20px; background: #151821; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); font-family: 'B612', sans-serif;">
+        <div class="modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="width: 480px; max-width: 92vw; padding: 20px; background: #151821; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;">
             <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #1a1c22; padding-bottom: 8px;">
                 <div style="display: flex; align-items: center; gap: 8px;">
                     <span style="display: inline-block; width: 8px; height: 8px; background: #22c55e; border-radius: 50%;"></span>
@@ -13221,10 +13272,10 @@
             <!-- Flying Weight Input -->
             <div style="margin-bottom: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <label style="font-size: 10px; font-family: 'B612 Mono', monospace; color: #4ade80; font-weight: 700;">MODEL FLYING WEIGHT (AUW):</label>
+                    <label style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #4ade80; font-weight: 700;">MODEL FLYING WEIGHT (AUW):</label>
                     <span style="font-size: 9px; color: #64748b;">e.g. 4.2 kg or 4200g</span>
                 </div>
-                <input type="text" id="modal-specs-weight-input" class="modal-input" placeholder="e.g. 4.2 kg" style="margin-bottom: 6px; height: 34px; font-family: 'B612 Mono', monospace; background: #090a0c; border: 1px solid #24262c; color: #ffffff; padding: 0 10px; width: 100%; box-sizing: border-box; border-radius: 4px;" />
+                <input type="text" id="modal-specs-weight-input" class="modal-input" placeholder="e.g. 4.2 kg" style="margin-bottom: 6px; height: 34px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: #090a0c; border: 1px solid #24262c; color: #ffffff; padding: 0 10px; width: 100%; box-sizing: border-box; border-radius: 4px;" />
                 <div style="display: flex; gap: 5px; flex-wrap: wrap;">
                     <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='3.8 kg'" style="font-size: 9px; padding: 2px 7px;">3.8 kg</button>
                     <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-weight-input').value='4.0 kg'" style="font-size: 9px; padding: 2px 7px;">4.0 kg</button>
@@ -13237,10 +13288,10 @@
             <!-- Battery Type Input -->
             <div style="margin-bottom: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                    <label style="font-size: 10px; font-family: 'B612 Mono', monospace; color: #c084fc; font-weight: 700;">BATTERY TYPE &amp; CAPACITY:</label>
+                    <label style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #c084fc; font-weight: 700;">BATTERY TYPE &amp; CAPACITY:</label>
                     <span style="font-size: 9px; color: #64748b;">e.g. 15000 mah or 6S 22000mAh</span>
                 </div>
-                <input type="text" id="modal-specs-battery-input" class="modal-input" placeholder="e.g. 15000 mah" style="margin-bottom: 6px; height: 34px; font-family: 'B612 Mono', monospace; background: #090a0c; border: 1px solid #24262c; color: #ffffff; padding: 0 10px; width: 100%; box-sizing: border-box; border-radius: 4px;" />
+                <input type="text" id="modal-specs-battery-input" class="modal-input" placeholder="e.g. 15000 mah" style="margin-bottom: 6px; height: 34px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; background: #090a0c; border: 1px solid #24262c; color: #ffffff; padding: 0 10px; width: 100%; box-sizing: border-box; border-radius: 4px;" />
                 <div style="display: flex; gap: 5px; flex-wrap: wrap;">
                     <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='15000 mah'" style="font-size: 9px; padding: 2px 7px;">15000 mah</button>
                     <button type="button" class="uav-pill-action-btn" onclick="document.getElementById('modal-specs-battery-input').value='Solid State 6S 22000mAh'" style="font-size: 9px; padding: 2px 7px;">Solid State 6S</button>
@@ -13252,7 +13303,7 @@
 
             <!-- Apply Scope -->
             <div style="margin-bottom: 18px; background: #090a0c; border: 1px solid #24262c; border-radius: 4px; padding: 10px 12px;">
-                <label style="display: block; font-size: 9.5px; font-family: 'B612 Mono', monospace; color: #64748b; margin-bottom: 6px; font-weight: 700;">APPLY SCOPE:</label>
+                <label style="display: block; font-size: 9.5px; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; color: #64748b; margin-bottom: 6px; font-weight: 700;">APPLY SCOPE:</label>
                 <div style="display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: #cbd5e1;">
                     <label style="display: flex; align-items: center; gap: 7px; cursor: pointer;">
                         <input type="radio" name="specs-scope" value="single" checked style="accent-color: #22c55e;" />
@@ -13307,7 +13358,7 @@
             </div>
 
             <div id="log-report-preview-body" class="lr-body">
-                <div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'B612 Mono', monospace; font-size: 12px;">
+                <div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 12px;">
                     Extracting parameters and building report...
                 </div>
             </div>
@@ -13347,7 +13398,7 @@
                 headerFile.textContent = fn ? `[${fn}]` : '';
             }
             if (bodyEl) {
-                bodyEl.innerHTML = `<div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'B612 Mono', monospace; font-size: 12px;">Extracting DataFlash PARM, CMD, and computing parameter diff...</div>`;
+                bodyEl.innerHTML = `<div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 12px;">Extracting DataFlash PARM, CMD, and computing parameter diff...</div>`;
             }
             if (statusEl) statusEl.textContent = 'Generating report...';
             if (modal) modal.style.display = 'flex';
@@ -13419,7 +13470,7 @@
             } catch (err) {
                 console.error('Log report error:', err);
                 if (bodyEl) {
-                    bodyEl.innerHTML = `<div style="padding: 24px; color: #f87171; font-family: 'B612 Mono', monospace; font-size: 12px;">Error generating report: ${escapeHtml(err.message)}</div>`;
+                    bodyEl.innerHTML = `<div style="padding: 24px; color: #f87171; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 12px;">Error generating report: ${escapeHtml(err.message)}</div>`;
                 }
                 if (statusEl) statusEl.textContent = `Error: ${err.message}`;
             }
