@@ -4496,9 +4496,17 @@
             color: #000000;
             margin-bottom: 5px;
         }
+        .lp-verbatim,
+        .lp-verbatim * {
+            font-family: 'Consolas', 'Courier New', monospace !important;
+            text-rendering: auto !important;
+            font-variant-ligatures: none !important;
+            font-feature-settings: "liga" 0, "calt" 0, "kern" 0 !important;
+            font-kerning: none !important;
+            letter-spacing: 0 !important;
+        }
         .lp-verbatim {
-            font-family: 'IBM Plex Mono', 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
-            font-size: 10.5px;
+            font-size: 11px;
             line-height: 1.48;
             color: #000000;
             background: transparent !important;
@@ -13404,7 +13412,7 @@
                 a.click();
                 a.remove();
                 setTimeout(() => URL.revokeObjectURL(objUrl), 2500);
-                if (statusEl) statusEl.textContent = `Downloaded ${dlName}`;
+                if (statusEl) statusEl.textContent = `Saved to your Downloads folder: ${dlName}`;
             } catch (err) {
                 alert('Export failed: ' + err.message);
                 if (statusEl) statusEl.textContent = `Export failed: ${err.message}`;
