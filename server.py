@@ -914,6 +914,37 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                 self._send_json({'success': False, 'error': str(e)})
             return
 
+        # 9. API: Save Text File (.param, .csv, etc.) via Native Windows Save-As Dialog
+        elif path == '/api/save_text_file':
+            try:
+                length = int(self.headers.get('Content-Length', 0))
+                body = self.rfile.read(length) if length > 0 else b'{}'
+                req = json.loads(body.decode('utf-8'))
+                content = req.get('content', '')
+                default_name = os.path.basename(req.get('filename', 'export.txt'))
+                ext = (req.get('ext', '') or os.path.splitext(default_name)[1] or 'txt').lower().lstrip('.')
+                downloads_dir = os.path.join(os.path.expanduser("~"), "Downloads")
+                default_dir = downloads_dir if os.path.isdir(downloads_dir) else BASE_DIR
+                save_dest = organizer.pick_save_file_native(
+                    title=f"Save {ext.upper()} File",
+                    initial_dir=default_dir,
+                    initial_file=default_name,
+                    ext=ext,
+                )
+                if not save_dest:
+                    self._send_json({'success': False, 'cancelled': True})
+                    return
+                with open(save_dest, 'w', encoding='utf-8', newline='') as f:
+                    f.write(content)
+                try:
+                    organizer.open_folder_in_explorer(save_dest)
+                except Exception:
+                    pass
+                self._send_json({'success': True, 'saved_path': save_dest, 'filename': os.path.basename(save_dest)})
+            except Exception as e:
+                self._send_json({'success': False, 'error': str(e)})
+            return
+
         self.send_error(404, "Not found")
 
     def _send_preencoded_json(self, raw_bytes, gz_bytes):

@@ -882,6 +882,8 @@ def extract_flight_atis_summary(file_path):
     cur_mode = 0
     t_start, t_end = None, None
     alive_start, alive_end = None, None
+    prev_air_coord = None
+    airborne_dist_m = 0.0
     m_count = 0
     max_packets = 180000
 
@@ -952,6 +954,17 @@ def extract_flight_atis_summary(file_path):
                     if alive_start is None:
                         alive_start = t_s
                     alive_end = t_s
+                    if lat != 0 and lng != 0:
+                        cur_lat_d = lat if abs(lat) <= 90 else lat * 1e-7
+                        cur_lng_d = lng if abs(lng) <= 180 else lng * 1e-7
+                        if prev_air_coord is not None:
+                            dlat = math.radians(cur_lat_d - prev_air_coord[0])
+                            dlon = math.radians(cur_lng_d - prev_air_coord[1])
+                            a = math.sin(dlat * 0.5) ** 2 + math.cos(math.radians(prev_air_coord[0])) * math.cos(math.radians(cur_lat_d)) * (math.sin(dlon * 0.5) ** 2)
+                            step_m = 6371000.0 * 2.0 * math.atan2(math.sqrt(a), math.sqrt(max(0.0, 1.0 - a)))
+                            if 0.05 < step_m < 350.0:
+                                airborne_dist_m += step_m
+                        prev_air_coord = (cur_lat_d, cur_lng_d)
 
                 gwk = getattr(m, 'GWk', 0)
                 gms = getattr(m, 'GMS', 0)
@@ -1072,13 +1085,20 @@ def extract_flight_atis_summary(file_path):
         w_spds = [w[0] for w in winds]
         w_dirs = [w[1] for w in winds]
         mean_w_spd_ms = round(sum(w_spds)/len(w_spds), 1)
+        max_w_spd_ms = round(max(w_spds), 1)
         mean_w_spd_kt = round(mean_w_spd_ms * 1.94384, 1)
-        max_w_spd_kt = round(max(w_spds) * 1.94384, 1)
+        max_w_spd_kt = round(max_w_spd_ms * 1.94384, 1)
         mean_w_dir = int(round(sum(w_dirs)/len(w_dirs))) % 360
     else:
-        mean_w_spd_ms, mean_w_spd_kt, max_w_spd_kt, mean_w_dir = 0.0, 0.0, 0.0, 0
+        mean_w_spd_ms, max_w_spd_ms, mean_w_spd_kt, max_w_spd_kt, mean_w_dir = 0.0, 0.0, 0.0, 0.0, 0
 
     mean_gs = round(sum(gs_list)/len(gs_list), 1) if gs_list else 0.0
+    if not is_truly_airborne:
+        airborne_dist_m = 0.0
+    elif airborne_dist_m <= 1.0 and mean_gs > 1.5 and flt_s > 0:
+        airborne_dist_m = mean_gs * flt_s
+    flight_dist_m = round(airborne_dist_m, 1)
+    flight_dist_km = round(airborne_dist_m / 1000.0, 2)
 
     def fmt_dur(s):
         m, sec = divmod(int(round(s)), 60)
@@ -1122,8 +1142,11 @@ def extract_flight_atis_summary(file_path):
         'wind_spd_kt': mean_w_spd_kt,
         'wind_spd_ms': mean_w_spd_ms,
         'wind_max_kt': max_w_spd_kt,
+        'wind_max_ms': max_w_spd_ms,
         'wind_dir_deg': mean_w_dir,
         'mean_gs_ms': mean_gs,
+        'flight_dist_m': flight_dist_m,
+        'flight_dist_km': flight_dist_km,
         'fc_name': fc_name,
         'board': fc_name,
         'firmware': firmware,
@@ -1508,6 +1531,14 @@ def get_historical_flight_logbook(folder_path=None, force_refresh=False, max_log
                 summary['elev_m'] = 0.0
                 summary['elev_ft'] = 0
                 summary['elev_str'] = '0m AMSL'
+            if 'flight_dist_km' not in summary:
+                est_m = max(0.0, float(summary.get('mean_gs_ms', 0) or 0) * float(summary.get('flight_time_s', 0) or 0))
+                summary['flight_dist_m'] = round(est_m, 1)
+                summary['flight_dist_km'] = round(est_m / 1000.0, 2)
+            if 'wind_max_ms' not in summary:
+                summary['wind_max_ms'] = round(float(summary.get('wind_max_kt', 0) or 0) / 1.94384, 1)
+            if 'wind_spd_ms' not in summary:
+                summary['wind_spd_ms'] = round(float(summary.get('wind_spd_kt', 0) or 0) / 1.94384, 1)
             flights.append(summary)
             cached_files[rel_key] = cached_entry
         else:
@@ -1651,12 +1682,16 @@ def get_historical_flight_logbook(folder_path=None, force_refresh=False, max_log
         
         temps = [f['oat_mean_c'] for f in m_flts if f.get('oat_mean_c') is not None]
         winds = [f['wind_spd_kt'] for f in m_flts if f.get('wind_spd_kt') is not None]
+        winds_ms = [f.get('wind_spd_ms', round(f.get('wind_spd_kt', 0) / 1.94384, 1)) for f in m_flts if f.get('wind_spd_kt') is not None or f.get('wind_spd_ms') is not None]
         dirs = [f['wind_dir_deg'] for f in m_flts if f.get('wind_dir_deg') is not None and f.get('wind_spd_kt', 0) > 0.5]
         das = [f['density_alt_m'] for f in m_flts if f.get('density_alt_m') is not None]
         air_sec = sum(f.get('flight_time_s', 0) for f in m_flts)
+        air_dist_km = round(sum(f.get('flight_dist_km', 0.0) for f in m_flts), 1)
         
         mean_w_spd = round(sum(winds)/len(winds), 1) if winds else 0.0
         max_w_spd = round(max(winds), 1) if winds else 0.0
+        mean_w_spd_ms = round(sum(winds_ms)/len(winds_ms), 1) if winds_ms else 0.0
+        max_w_spd_ms = round(max(winds_ms), 1) if winds_ms else 0.0
         
         if dirs and mean_w_spd > 0.5:
             sin_sum = sum(math.sin(math.radians(d)) for d in dirs)
@@ -1677,11 +1712,14 @@ def get_historical_flight_logbook(folder_path=None, force_refresh=False, max_log
             'flight_count': len(m_flts),
             'total_airborne_s': round(air_sec, 1),
             'total_airborne_str': fmt_cum_dur(air_sec),
+            'total_dist_km': air_dist_km,
             'temp_mean_c': round(sum(temps)/len(temps), 1) if temps else 25.0,
             'temp_min_c': round(min(temps), 1) if temps else 25.0,
             'temp_max_c': round(max(temps), 1) if temps else 25.0,
             'wind_spd_mean_kt': mean_w_spd,
             'wind_spd_max_kt': max_w_spd,
+            'wind_spd_mean_ms': mean_w_spd_ms,
+            'wind_spd_max_ms': max_w_spd_ms,
             'wind_dir_deg': mean_w_dir,
             'wind_dir_cardinal': cardinal_str,
             'density_alt_mean_m': round(sum(das)/len(das), 1) if das else 0.0
@@ -1690,11 +1728,13 @@ def get_historical_flight_logbook(folder_path=None, force_refresh=False, max_log
     # Compute aggregate fleet atmospheric & performance summary for valid flights
     total_flt_sec = sum(f.get('flight_time_s', 0) for f in valid_flights)
     total_dur_sec = sum(f.get('duration_s', 0) for f in valid_flights)
+    total_dist_km = round(sum(f.get('flight_dist_km', 0.0) for f in valid_flights), 1)
     
     oats = [f['oat_mean_c'] for f in valid_flights if 'oat_mean_c' in f]
     qnhs = [f['qnh_hpa'] for f in valid_flights if 'qnh_hpa' in f]
     das = [f['density_alt_m'] for f in valid_flights if 'density_alt_m' in f]
     winds = [f['wind_spd_kt'] for f in valid_flights if 'wind_spd_kt' in f]
+    winds_ms = [f.get('wind_spd_ms', round(f.get('wind_spd_kt', 0) / 1.94384, 1)) for f in valid_flights if 'wind_spd_kt' in f or 'wind_spd_ms' in f]
     elevs = [f['elev_m'] for f in valid_flights if 'elev_m' in f and f['elev_m'] > 0]
     
     # FC Model & Bird Name distribution across valid flights
@@ -1715,6 +1755,7 @@ def get_historical_flight_logbook(folder_path=None, force_refresh=False, max_log
         'valid_flights_count': len(valid_flights),
         'total_airborne_time': fmt_cum_dur(total_flt_sec),
         'total_airborne_sec': round(total_flt_sec, 1),
+        'total_dist_km': total_dist_km,
         'total_operations_time': fmt_cum_dur(total_dur_sec),
         'date_earliest': valid_dates[-1] if valid_dates else 'N/A',
         'date_latest': valid_dates[0] if valid_dates else 'N/A',
@@ -1730,6 +1771,8 @@ def get_historical_flight_logbook(folder_path=None, force_refresh=False, max_log
         'density_alt_mean_m': round(sum(das)/len(das), 1) if das else 0,
         'wind_max_kt': max(winds) if winds else 0.0,
         'wind_mean_kt': round(sum(winds)/len(winds), 1) if winds else 0.0,
+        'wind_max_ms': max(winds_ms) if winds_ms else 0.0,
+        'wind_mean_ms': round(sum(winds_ms)/len(winds_ms), 1) if winds_ms else 0.0,
         'fc_breakdown': fc_breakdown,
         'bird_breakdown': bird_breakdown,
         'bird_list': bird_list

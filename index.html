@@ -3432,7 +3432,7 @@
         table.atis-table th {
             background: #11141c;
             color: #8e8e93;
-            padding: 8px 9px;
+            padding: 7px 6px;
             font-weight: 700;
             letter-spacing: 0.6px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -3462,7 +3462,7 @@
         }
 
         table.atis-table td {
-            padding: 7px 9px;
+            padding: 6.5px 6px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.04);
             color: #cbd5e1;
         }
@@ -3911,10 +3911,20 @@
             font-weight: 500;
             font-size: 11px;
         }
-        .tag-temp-cool { color: #7dd3fc; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
-        .tag-temp-nom  { color: #30d158; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
-        .tag-temp-warm { color: #fbbf24; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
-        .tag-temp-hot  { color: #fca5a5; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-cool { color: #38bdf8; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-nom  { color: #22c55e; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-warm { color: #ff9f0a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+        .tag-temp-hot  { color: #ff453a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+        /* Wind Direction & Wind Speed Semantic Colors */
+        .wind-dir-tag { color: #38bdf8; font-weight: 600; }
+        .wind-spd-calm { color: #22c55e; font-weight: 600; }
+        .wind-spd-mod  { color: #ff9f0a; font-weight: 600; }
+        .wind-spd-high { color: #ff453a; font-weight: 600; }
+        [data-theme="light-clean"] .wind-dir-tag { color: #0284c7 !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-spd-calm { color: #16a34a !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-spd-mod  { color: #ea580c !important; font-weight: 700 !important; }
+        [data-theme="light-clean"] .wind-spd-high { color: #dc2626 !important; font-weight: 700 !important; }
 
         /* High-Contrast Light Mode Crisp Typography Colors */
         [data-theme="light-clean"] table.atis-table td {
@@ -4968,8 +4978,9 @@
             font-size: 13px !important;
             margin-top: 3px !important;
         }
-        #sidebar-logbook-content #sidebar-stat-avg-da {
-            color: #93c5fd !important;
+        #sidebar-logbook-content #sidebar-stat-avg-da,
+        #sidebar-logbook-content #sidebar-stat-total-dist {
+            color: #38bdf8 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
             font-weight: 600 !important;
@@ -5152,7 +5163,8 @@
         [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-airborne-time {
             color: #16a34a !important;
         }
-        [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-avg-da {
+        [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-avg-da,
+        [data-theme="light-clean"] #sidebar-logbook-content #sidebar-stat-total-dist {
             color: #0284c7 !important;
         }
         [data-theme="light-clean"] #sidebar-logbook-content .sidebar-reset-btn {
@@ -5525,14 +5537,12 @@
             border: none !important;
             font-size: 11px !important;
             font-weight: 700 !important;
-            color: #ea580c !important;
             white-space: nowrap !important;
             font-family: 'Inter', -apple-system, sans-serif !important;
             letter-spacing: 0.1px !important;
         }
 
         [data-theme="light-clean"] .tag-fc-name:hover {
-            color: #c2410c !important;
             background: transparent !important;
             text-decoration: underline !important;
         }
@@ -5548,7 +5558,7 @@
             padding: 0 !important;
         }
 
-        /* Crisp Light Mode Thermal Palette (Blue / Green / Orange / Red) */
+        /* Bright Light Mode Thermal Palette (Blue / Bright Green / Bright Orange / Bright Red) */
         [data-theme="light-clean"] .tag-temp-cool {
             color: #0284c7 !important;
             font-weight: 700 !important;
@@ -5570,7 +5580,7 @@
         }
 
         [data-theme="light-clean"] .tag-temp-warm {
-            color: #d97706 !important;
+            color: #ea580c !important;
             font-weight: 700 !important;
             font-family: 'JetBrains Mono', ui-monospace, monospace !important;
             font-variant-numeric: tabular-nums !important;
@@ -5683,6 +5693,9 @@
                 updatePlot();
             } else if (typeof updatePlotlyChart === 'function') {
                 updatePlotlyChart();
+            }
+            if (typeof renderAtisTable === 'function' && typeof atisGlobalData !== 'undefined' && atisGlobalData) {
+                renderAtisTable();
             }
             if (typeof renderAtisCharts === 'function' && typeof atisGlobalData !== 'undefined' && atisGlobalData) {
                 renderAtisCharts();
@@ -6037,8 +6050,8 @@
                         <div id="sidebar-stat-airborne-time">101h 11m</div>
                     </div>
                     <div class="sidebar-metric-box">
-                        <div class="metric-label">MEAN DA / ELEV</div>
-                        <div id="sidebar-stat-avg-da">1075m</div>
+                        <div class="metric-label">TOTAL DISTANCE</div>
+                        <div id="sidebar-stat-total-dist">--</div>
                     </div>
                 </div>
 
@@ -6218,7 +6231,7 @@
                                 <span class="pill-sep">|</span>
                                 <span class="pill-stat">TOTAL FLIGHT: <strong id="stat-airborne-time">--</strong></span>
                                 <span class="pill-sep">|</span>
-                                <span class="pill-stat">AVG DA: <strong id="stat-avg-da">--</strong></span>
+                                <span class="pill-stat">TOTAL DIST: <strong id="stat-total-dist">--</strong></span>
                             </div>
                         </div>
                     </div>
@@ -6241,7 +6254,7 @@
                         <div class="atis-chart-card">
                             <div class="chart-card-header">
                                 <span class="chart-card-title">MONTHLY PREVAILING WIND REGIME</span>
-                                <span class="chart-card-sub">Surface Wind Speed (kt) & Prevailing Heading (°) by Year-Month</span>
+                                <span class="chart-card-sub">Surface Wind Speed (m/s) & Prevailing Heading (°) by Year-Month</span>
                             </div>
                             <div id="chart-atis-wind-energy" class="atis-plotly-container"></div>
                         </div>
@@ -6961,8 +6974,9 @@
                 }
                 map[ym].flights.push(f);
                 if (typeof f.oat_mean_c === 'number') map[ym].temps.push(f.oat_mean_c);
-                if (typeof f.wind_spd_kt === 'number') map[ym].winds.push(f.wind_spd_kt);
-                if (typeof f.wind_dir_deg === 'number' && (f.wind_spd_kt || 0) > 0.5) map[ym].dirs.push(f.wind_dir_deg);
+                const wMs = (typeof f.wind_spd_ms === 'number') ? f.wind_spd_ms : ((typeof f.wind_spd_kt === 'number') ? (f.wind_spd_kt / 1.94384) : null);
+                if (wMs !== null) map[ym].winds.push(wMs);
+                if (typeof f.wind_dir_deg === 'number' && ((wMs || 0) > 0.3)) map[ym].dirs.push(f.wind_dir_deg);
                 if (typeof f.density_alt_m === 'number') map[ym].das.push(f.density_alt_m);
             });
 
@@ -7371,28 +7385,31 @@
                 // Update summary badges
                 const statCount = document.getElementById('stat-log-count');
                 const statAirborne = document.getElementById('stat-airborne-time');
-                const statAvgDa = document.getElementById('stat-avg-da');
+                const statTotalDist = document.getElementById('stat-total-dist');
                 const counterBadge = document.getElementById('table-flight-counter');
                 const printMetaDate = document.getElementById('atis-print-meta-date');
 
                 const totalLogs = data.summary.valid_flights_count || data.summary.total_logs;
                 const totalAir = data.summary.total_airborne_time || '--';
-                const meanDa = `${Math.round(data.summary.density_alt_mean_m || 0)}m`;
+                const computedDistKm = (typeof data.summary.total_dist_km === 'number')
+                    ? data.summary.total_dist_km
+                    : (data.flights || []).reduce((acc, f) => acc + (typeof f.flight_dist_km === 'number' ? f.flight_dist_km : (((f.mean_gs_ms || 0) * (f.flight_time_s || 0)) / 1000.0)), 0);
+                const totalDistStr = `${Number(computedDistKm || 0).toFixed(1)} km`;
 
                 const sFolderInput = document.getElementById('sidebar-atis-folder-input');
                 const sStatCount = document.getElementById('sidebar-stat-log-count');
                 const sStatAir = document.getElementById('sidebar-stat-airborne-time');
-                const sStatAvgDa = document.getElementById('sidebar-stat-avg-da');
+                const sStatTotalDist = document.getElementById('sidebar-stat-total-dist');
 
                 if (statCount) statCount.textContent = totalLogs;
                 if (statAirborne) statAirborne.textContent = totalAir;
-                if (statAvgDa) statAvgDa.textContent = meanDa;
+                if (statTotalDist) statTotalDist.textContent = totalDistStr;
                 if (counterBadge) counterBadge.textContent = `${totalLogs} FLIGHTS INDEXED`;
 
                 if (sFolderInput) sFolderInput.value = data.folder || savedFolder;
                 if (sStatCount) sStatCount.textContent = `${totalLogs} LOGS`;
                 if (sStatAir) sStatAir.textContent = totalAir;
-                if (sStatAvgDa) sStatAvgDa.textContent = meanDa;
+                if (sStatTotalDist) sStatTotalDist.textContent = totalDistStr;
                 if (printMetaDate) {
                     const now = new Date();
                     printMetaDate.textContent = `GENERATED: ${now.toISOString().replace('T', ' ').substr(0, 19)} UTC | REPO: ${data.folder}`;
@@ -7455,6 +7472,25 @@
                     r.classList.remove('active-row');
                 }
             });
+        }
+
+        function getFcBadgeColor(fcName, isDark) {
+            const key = String(fcName || '').trim().toUpperCase();
+            const palette = isDark
+                ? ['#fb923c', '#38bdf8', '#c084fc', '#2dd4bf', '#fb7185', '#a3e635']
+                : ['#ea580c', '#0284c7', '#7c3aed', '#0d9488', '#e11d48', '#4f46e5'];
+            if (key.includes('F405')) return palette[0];
+            if (key.includes('H743') || key.includes('H7')) return palette[1];
+            if (key.includes('CUBE')) return palette[2];
+            if (key.includes('PIX')) return palette[3];
+            if (key.includes('SPEEDY')) return palette[4];
+            if (key.includes('KAKUTE') || key.includes('HOLYBRO')) return palette[5];
+            let h = 0;
+            for (let i = 0; i < key.length; i++) {
+                h = ((h << 5) - h) + key.charCodeAt(i);
+                h |= 0;
+            }
+            return palette[Math.abs(h) % palette.length];
         }
 
         function renderAtisTable() {
@@ -7566,18 +7602,25 @@
                 const monthTitle = ymDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
                 
                 const mTemps = mFlts.map(f => f.oat_mean_c).filter(v => typeof v === 'number');
-                const mWinds = mFlts.map(f => f.wind_spd_kt).filter(v => typeof v === 'number');
-                const mDirs = mFlts.filter(f => (f.wind_spd_kt || 0) > 0.5 && typeof f.wind_dir_deg === 'number').map(f => f.wind_dir_deg);
+                const mWindsMs = mFlts.map(f => (typeof f.wind_spd_ms === 'number') ? f.wind_spd_ms : ((typeof f.wind_spd_kt === 'number') ? (f.wind_spd_kt / 1.94384) : null)).filter(v => v !== null);
+                const mDirs = mFlts.filter(f => {
+                    const w = (typeof f.wind_spd_ms === 'number') ? f.wind_spd_ms : ((f.wind_spd_kt || 0) / 1.94384);
+                    return w > 0.3 && typeof f.wind_dir_deg === 'number';
+                }).map(f => f.wind_dir_deg);
                 const totalAirSec = mFlts.reduce((sum, f) => sum + (f.flight_time_s || 0), 0);
                 const hrs = Math.floor(totalAirSec / 3600);
                 const mins = Math.floor((totalAirSec % 3600) / 60);
                 const durStr = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+                const totalMonthDistKm = mFlts.reduce((sum, f) => sum + (typeof f.flight_dist_km === 'number' ? f.flight_dist_km : (((f.mean_gs_ms || 0) * (f.flight_time_s || 0)) / 1000.0)), 0);
+                const distStr = `${totalMonthDistKm.toFixed(1)} km`;
                 
                 const avgTemp = mTemps.length ? (mTemps.reduce((a,b)=>a+b,0) / mTemps.length).toFixed(1) : '--';
-                const avgWind = mWinds.length ? (mWinds.reduce((a,b)=>a+b,0) / mWinds.length).toFixed(1) : '0.0';
+                const avgWindMs = mWindsMs.length ? (mWindsMs.reduce((a,b)=>a+b,0) / mWindsMs.length).toFixed(1) : '0.0';
+                const avgWindNum = parseFloat(avgWindMs);
+                const monthWindCls = avgWindNum >= 8.0 ? 'wind-spd-high' : (avgWindNum >= 4.0 ? 'wind-spd-mod' : 'wind-spd-calm');
                 
                 let windHdg = 'CALM';
-                if (mDirs.length && parseFloat(avgWind) > 0.5) {
+                if (mDirs.length && avgWindNum > 0.3) {
                     let sinS = 0, cosS = 0;
                     mDirs.forEach(d => {
                         const rad = d * Math.PI / 180;
@@ -7598,10 +7641,11 @@
                                     <span class="month-badge-pill">${monthTitle}</span>
                                     <span class="month-stat-chip"><strong>${mFlts.length}</strong> FLIGHTS</span>
                                     <span class="month-stat-chip">AIRBORNE: <strong>${durStr}</strong></span>
+                                    <span class="month-stat-chip">AIRBORNE DIST: <strong>${distStr}</strong></span>
                                 </div>
                                 <div class="month-banner-right">
                                     <span class="month-stat-chip">MEAN TEMP: <strong class="month-temp-val">${parseFloat(avgTemp) > 0 ? '+' : ''}${avgTemp}°C</strong></span>
-                                    <span class="month-stat-chip">PREVAILING WIND: <strong class="month-wind-val">${windHdg} @ ${avgWind} kt</strong></span>
+                                    <span class="month-stat-chip">PREVAILING WIND: <strong class="wind-dir-tag">${windHdg}</strong> <span style="opacity:0.55;">@</span> <strong class="${monthWindCls}">${avgWindMs} m/s</strong></span>
                                 </div>
                             </div>
                         </td>
@@ -7623,13 +7667,22 @@
                     const rhoVal = (typeof f.rho_kgm3 === 'number') ? f.rho_kgm3.toFixed(4) : '1.2250';
                     const rhoPct = f.rho_pct ? `${f.rho_pct}%` : '100%';
                     const daStr = (typeof f.density_alt_m === 'number') ? `${f.density_alt_m.toFixed(0)}m / ${(f.density_alt_ft || Math.round(f.density_alt_m * 3.28084))}ft` : '--';
-                    const windStr = (typeof f.wind_spd_kt === 'number') ? `${String(f.wind_dir_deg || 0).padStart(3, '0')}° @ ${f.wind_spd_kt.toFixed(1)}kt` : '--';
+                    const windMsVal = (typeof f.wind_spd_ms === 'number') ? f.wind_spd_ms : ((typeof f.wind_spd_kt === 'number') ? (f.wind_spd_kt / 1.94384) : null);
+                    let windHtml = '--';
+                    if (windMsVal !== null) {
+                        const wDeg = Math.round(f.wind_dir_deg || 0) % 360;
+                        const wCard = cardinals[Math.round(wDeg / 22.5) % 16];
+                        const wSpdCls = windMsVal >= 8.0 ? 'wind-spd-high' : (windMsVal >= 4.0 ? 'wind-spd-mod' : 'wind-spd-calm');
+                        windHtml = `<span class="wind-dir-tag" title="${wDeg}° ${wCard}">${String(wDeg).padStart(3, '0')}°</span> <span style="opacity:0.55;">@</span> <span class="${wSpdCls}">${windMsVal.toFixed(1)} m/s</span>`;
+                    }
                     const hasCoord = (typeof f.lat === 'number' && typeof f.lng === 'number' && (f.lat !== 0.0 || f.lng !== 0.0));
                     const coordStr = hasCoord ? `${f.lat.toFixed(4)}°, ${f.lng.toFixed(4)}°` : 'No GNSS Fix';
                     const cleanDate = f.date_str ? f.date_str.replace(' UTC', '') : 'N/A';
                     const elevStr = (typeof f.elev_m === 'number') ? `${f.elev_m.toFixed(0)}m / ${(f.elev_ft || Math.round(f.elev_m * 3.28084))}ft` : '--';
                     const qnhStr = (typeof f.qnh_hpa === 'number') ? f.qnh_hpa.toFixed(1) : '1013.2';
                     const fcDisp = f.fc_name || 'MatekF405-TE';
+                    const isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light-clean';
+                    const fcColor = getFcBadgeColor(fcDisp, isDarkTheme);
                     const birdDisp = f.bird_name || 'Sharkee VTOL';
                     const weightDisp = f.weight || '';
                     const batteryDisp = f.battery || '';
@@ -7657,7 +7710,7 @@
                                 </span>
                             </td>
                             <td><span class="tag-date-time" title="${f.filename}">${cleanDate}</span></td>
-                            <td><span class="tag-fc-name">${fcDisp}</span></td>
+                            <td><span class="tag-fc-name" style="color: ${fcColor} !important;">${escapeHtml(fcDisp)}</span></td>
                             <td title="Home Elevation: ${f.elev_m || 0}m AMSL"><span class="cell-coords">${coordStr}</span></td>
                             <td><strong class="cell-elev">${elevStr}</strong></td>
                             <td><span class="tag-flt-time">${f.flt_str || '00m 00s'}</span></td>
@@ -7666,7 +7719,7 @@
                             <td><span class="cell-qnh">${qnhStr}</span></td>
                             <td><span class="cell-rho">${rhoVal}</span> <span class="cell-rho-pct">(${rhoPct})</span></td>
                             <td><strong class="cell-da">${daStr}</strong></td>
-                            <td><span class="cell-wind">${windStr}</span></td>
+                            <td><span class="cell-wind">${windHtml}</span></td>
                             <td class="atis-no-print" style="white-space: nowrap;">
                                 <button class="btn-table-debrief ${hasNotes ? 'debriefed' : ''}" onclick="event.stopPropagation(); openFlightNotesModal('${f.filepath.replace(/\\/g, '\\\\')}')" title="${hasNotes ? 'View & Edit Flight Notes (Saved)' : 'Add Flight Notes'}">${hasNotes ? 'NOTES' : 'NOTES'}</button>
                                 <button class="btn-table-debrief" onclick="event.stopPropagation(); openLogReportModal('${f.filepath.replace(/\\/g, '\\\\')}')" title="Open Parameter Report &amp; Diff vs. Previous Log (LaTeX PDF)">PARAMS</button>
@@ -8454,29 +8507,29 @@
 
             Plotly.newPlot('chart-atis-density-temp', [traceMinTemp, traceMaxTemp, traceMeanTemp], layout1, { responsive: true, displayModeBar: false });
 
-            // Chart 2: Monthly Prevailing Wind Speed & Direction
+            // Chart 2: Monthly Prevailing Wind Speed (m/s) & Direction
             const traceMeanWind = {
                 x: labels,
                 y: meanWinds,
-                name: 'Mean Wind (kt)',
+                name: 'Mean Wind (m/s)',
                 type: 'scatter',
                 mode: 'lines+markers',
                 line: { color: isDark ? '#60a5fa' : '#2563eb', width: 2.2 },
                 marker: { size: 5.5, color: isDark ? '#93c5fd' : '#1d4ed8' },
                 customdata: monthly.map(m => [m.cardStr, m.count, m.maxWind, m.ym]),
-                hovertemplate: '<b>%{x}</b> (%{customdata[1]} flights)<br>Mean Wind: <b>%{y:.1f} kt</b> (Peak: %{customdata[2]:.1f} kt)<extra></extra>'
+                hovertemplate: '<b>%{x}</b> (%{customdata[1]} flights)<br>Mean Wind: <b>%{y:.1f} m/s</b> (Peak: %{customdata[2]:.1f} m/s)<extra></extra>'
             };
 
             const tracePeakWind = {
                 x: labels,
                 y: maxWinds,
-                name: 'Peak Gust (kt)',
+                name: 'Peak Gust (m/s)',
                 type: 'scatter',
                 mode: 'lines+markers',
                 line: { color: isDark ? 'rgba(148, 163, 184, 0.48)' : 'rgba(100, 116, 139, 0.48)', width: 1.5, dash: 'dot' },
                 marker: { size: 4, color: isDark ? '#94a3b8' : '#64748b' },
                 customdata: monthly.map(m => [m.cardStr, m.count, m.maxWind, m.ym]),
-                hovertemplate: '<b>%{x}</b><br>Peak Wind: <b>%{y:.1f} kt</b><extra></extra>'
+                hovertemplate: '<b>%{x}</b><br>Peak Wind: <b>%{y:.1f} m/s</b><extra></extra>'
             };
 
             const traceDir = {
@@ -8508,7 +8561,7 @@
                     tickfont: { size: 9, family: 'Inter, -apple-system, sans-serif', color: fontColor }
                 },
                 yaxis: {
-                    title: 'Wind Speed (kt)',
+                    title: 'Wind Speed (m/s)',
                     titlefont: { size: 9.5, color: isDark ? '#93c5fd' : '#2563eb' },
                     tickfont: { size: 9, color: isDark ? '#93c5fd' : '#2563eb' },
                     showgrid: true,
@@ -11963,8 +12016,8 @@
             renderParametersModalTable(val, sub);
         }
 
-        function exportParametersFile(format) {
-            const paramKeys = Object.keys(currentFlightParameters).sort();
+        async function exportParametersFile(format) {
+            const paramKeys = Object.keys(currentFlightParameters || {}).sort();
             if (paramKeys.length === 0) {
                 alert("No parameters available to export.");
                 return;
@@ -11973,7 +12026,7 @@
             let content = '';
             let filename = '';
             const logName = (currentFlightData && currentFlightData.metadata && currentFlightData.metadata.filename)
-                ? currentFlightData.metadata.filename.replace('.bin', '')
+                ? currentFlightData.metadata.filename.replace(/\.bin$/i, '')
                 : 'flight_parameters';
 
             if (format === 'param') {
@@ -11990,12 +12043,33 @@
                 filename = `${logName}_params.csv`;
             }
 
-            const blob = new Blob([content], { type: 'text/plain' });
+            const ext = (format === 'param') ? 'param' : 'csv';
+            try {
+                const res = await fetch('/api/save_text_file', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filename, ext, content })
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.success || data.cancelled) return;
+                }
+            } catch (e) {
+                console.warn('Native save fallback to browser download:', e);
+            }
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
             a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
             a.click();
+            setTimeout(() => {
+                a.remove();
+                URL.revokeObjectURL(url);
+            }, 1000);
         }
 
         // --- ARDUPILOT FLIGHT LOG ORGANIZER CLIENT ---

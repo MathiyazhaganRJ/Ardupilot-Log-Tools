@@ -27,12 +27,13 @@ def main():
             initial_dir = args[2] if len(args) > 2 else ""
             initial_file = args[3] if len(args) > 3 else "Flight_Report.pdf"
             ext = (args[4] if len(args) > 4 else "pdf").lower().lstrip(".")
-            if ext == "tex":
-                filetypes = [("LaTeX Document", "*.tex"), ("All Files", "*.*")]
-                defext = ".tex"
-            else:
-                filetypes = [("PDF Document", "*.pdf"), ("All Files", "*.*")]
-                defext = ".pdf"
+            ext_map = {
+                "tex": ([("LaTeX Document", "*.tex"), ("All Files", "*.*")], ".tex"),
+                "param": ([("ArduPilot Parameter File", "*.param"), ("All Files", "*.*")], ".param"),
+                "csv": ([("CSV Spreadsheet", "*.csv"), ("All Files", "*.*")], ".csv"),
+                "pdf": ([("PDF Document", "*.pdf"), ("All Files", "*.*")], ".pdf"),
+            }
+            filetypes, defext = ext_map.get(ext, ([("All Files", "*.*")], f".{ext}" if ext else ""))
             out_path = filedialog.asksaveasfilename(
                 master=root,
                 title=title,
