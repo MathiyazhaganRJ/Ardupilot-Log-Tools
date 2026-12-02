@@ -2395,46 +2395,27 @@
             background: rgba(13, 17, 23, 0.94);
             backdrop-filter: blur(10px);
             border: 1px solid #2b3445;
-            border-radius: 10px;
-            padding: 20px 26px;
-            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+            border-radius: 8px;
+            padding: 12px 32px 12px 18px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
             text-align: center;
-            max-width: 440px;
-            width: 90%;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-        #empty-log-banner .elb-title {
-            font-size: 14px;
-            font-weight: 700;
-            color: #f8fafc;
-            letter-spacing: 0.2px;
-        }
-        #empty-log-banner .elb-sub {
-            font-size: 11.5px;
-            color: #94a3b8;
-            line-height: 1.45;
-        }
-        #empty-log-banner .elb-actions {
-            display: flex;
-            flex-wrap: wrap;
+            max-width: 90%;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            margin-top: 4px;
-            width: 100%;
+        }
+        #empty-log-banner .elb-sub {
+            font-size: 12px;
+            font-weight: 500;
+            color: #e2e8f0;
+            line-height: 1.4;
         }
         [data-theme="light-clean"] #empty-log-banner {
             background: rgba(255, 255, 255, 0.97);
             border-color: #cbd5e1;
-            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16);
-        }
-        [data-theme="light-clean"] #empty-log-banner .elb-title {
-            color: #0f172a;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
         }
         [data-theme="light-clean"] #empty-log-banner .elb-sub {
-            color: #475569;
+            color: #0f172a;
         }
         body.atis-mode-active #empty-log-banner {
             display: none !important;
@@ -6751,13 +6732,8 @@
             <div id="lower-viewports-wrapper" class="fullscreen" style="flex: 1; position: relative; width: 100%; max-width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden;">
                 <!-- Fresh Install Empty-State Prompt -->
                 <div id="empty-log-banner">
-                    <button type="button" class="avionics-close-dot" style="position: absolute !important; top: 10px; right: 10px;" onclick="hideNoLogEmptyState()" title="Dismiss">&times;</button>
-                    <div class="elb-title">No Flight Log Loaded</div>
-                    <div class="elb-sub">No log loaded &mdash; click <strong>IMPORT LOG</strong> or drop a <code>.bin</code> file anywhere on this window.</div>
-                    <div class="elb-actions">
-                        <button type="button" class="aero-btn-primary" style="height: 30px; padding: 0 14px;" onclick="triggerFilePicker()">IMPORT .BIN LOG</button>
-                        <button type="button" class="uav-pill-action-btn" style="height: 30px; padding: 0 12px;" onclick="setViewMode('atis')">OPEN LOGBOOK</button>
-                    </div>
+                    <button type="button" class="avionics-close-dot" style="position: absolute !important; top: 50%; right: 9px; transform: translateY(-50%);" onclick="hideNoLogEmptyState()" title="Dismiss">&times;</button>
+                    <div class="elb-sub">No log loaded - Click <strong>IMPORT LOG</strong> or drop a <code>.bin</code> file</div>
                 </div>
                 <!-- 3D Flight Visualizer View (3D Terrain + PFD Horizon + NAV Compass + Atmosphere Panel) -->
                 <div id="sitl-pane" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
