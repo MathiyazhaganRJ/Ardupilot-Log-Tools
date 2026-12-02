@@ -3409,15 +3409,157 @@
         }
 
         [data-theme="light-clean"] .legend-density-normal {
-            background: #dcfce7 !important;
-            color: #15803d !important;
+            background: #ecfdf5 !important;
+            color: #00a840 !important;
             border: 1px solid #86efac !important;
         }
 
         [data-theme="light-clean"] .legend-density-hot {
-            background: #ffedd5 !important;
-            color: #c2410c !important;
-            border: 1px solid #fed7aa !important;
+            background: #fff7ed !important;
+            color: #eb5a00 !important;
+            border: 1px solid #fdba74 !important;
+        }
+
+        /* Vehicle Parameters Register Modal (Dark + Light Modes) */
+        #params-modal .modal-box {
+            width: 860px;
+            max-width: 95vw;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            padding: 18px 22px;
+            background: #0f1013;
+            border: 1px solid #282a32;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95);
+        }
+        #params-modal .pm-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            color: #f8fafc;
+        }
+        #params-modal .pm-desc {
+            font-size: 11px;
+            color: #94a3b8;
+            margin: 0 0 12px 0;
+        }
+        #params-modal #params-modal-subsystem {
+            flex: 0 0 185px;
+            width: 185px;
+            min-width: 170px;
+            height: 32px;
+            box-sizing: border-box;
+            padding: 0 10px;
+            background: #090a0c;
+            color: #ffffff;
+            border: 1px solid #24262c;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+        #params-modal .pm-thead {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 6px 8px;
+            border-bottom: 1px solid #24262c;
+            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+        }
+        #params-modal .pm-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 5px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        #params-modal .pm-row:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+        #params-modal .pm-name {
+            flex: 2;
+            color: #f8fafc;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #params-modal .pm-val {
+            flex: 1;
+            text-align: right;
+            padding-right: 20px;
+            color: #fbbf24;
+            font-weight: 700;
+        }
+        #params-modal .pm-sub {
+            flex: 1;
+            color: #94a3b8;
+            font-size: 10px;
+        }
+        #params-modal .pm-match {
+            color: #4ade80;
+            font-weight: 700;
+            background: rgba(34, 197, 94, 0.18);
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        #params-modal .pm-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            font-size: 10.5px;
+            color: #94a3b8;
+        }
+        [data-theme="light-clean"] #params-modal .modal-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+        }
+        [data-theme="light-clean"] #params-modal .pm-title {
+            color: #0f172a;
+        }
+        [data-theme="light-clean"] #params-modal .pm-desc {
+            color: #475569;
+        }
+        [data-theme="light-clean"] #params-modal #params-modal-subsystem {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        [data-theme="light-clean"] #params-modal .pm-thead {
+            background: #f8fafc;
+            color: #475569;
+            border-bottom: 1px solid #cbd5e1;
+            border-top: 1px solid #e2e8f0;
+        }
+        [data-theme="light-clean"] #params-modal #params-modal-table-body {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        [data-theme="light-clean"] #params-modal .pm-row {
+            border-bottom: 1px solid #f1f5f9;
+        }
+        [data-theme="light-clean"] #params-modal .pm-row:hover {
+            background: #f0f7ff;
+        }
+        [data-theme="light-clean"] #params-modal .pm-name {
+            color: #0f172a;
+        }
+        [data-theme="light-clean"] #params-modal .pm-val {
+            color: #eb5a00;
+        }
+        [data-theme="light-clean"] #params-modal .pm-sub {
+            color: #475569;
+        }
+        [data-theme="light-clean"] #params-modal .pm-match {
+            color: #00a840;
+            background: rgba(0, 168, 64, 0.14);
+        }
+        [data-theme="light-clean"] #params-modal .pm-footer {
+            color: #475569;
         }
 
         .atis-table-wrapper {
@@ -4498,19 +4640,34 @@
             cursor: pointer;
         }
         #modal-log-report #btn-export-latex-pdf {
-            background: #111827;
-            border: 1px solid #475569;
-            color: #ffffff;
-            font-weight: 700;
+            background: #16a34a !important;
+            border: 1px solid #22c55e !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            border-radius: 12px !important;
+            height: 28px !important;
+            padding: 0 14px !important;
+            white-space: nowrap !important;
+            width: auto !important;
+            box-shadow: none !important;
         }
         #modal-log-report #btn-export-latex-pdf:hover {
-            background: #1f2937;
-            border-color: #cbd5e1;
+            background: #15803d !important;
+            border-color: #4ade80 !important;
+            color: #ffffff !important;
+        }
+        #modal-log-report #btn-export-latex-pdf:disabled {
+            opacity: 0.72 !important;
+            cursor: wait !important;
         }
         [data-theme="light-clean"] #modal-log-report #btn-export-latex-pdf {
-            background: #0f172a;
-            border-color: #0f172a;
-            color: #ffffff;
+            background: #16a34a !important;
+            border: 1px solid #15803d !important;
+            color: #ffffff !important;
+        }
+        [data-theme="light-clean"] #modal-log-report #btn-export-latex-pdf:hover {
+            background: #15803d !important;
+            border-color: #166534 !important;
         }
         .lp-paper {
             background: #ffffff;
@@ -6310,8 +6467,8 @@
                                 <span class="table-badge" id="table-flight-counter">INDEXING...</span>
                             </div>
                             <div class="table-card-legend atis-no-print">
-                                <span class="legend-chip legend-density-normal">Nominal Air (ρ ≥ 1.18 kg/m³)</span>
-                                <span class="legend-chip legend-density-hot">Hot & High (ρ < 1.15 kg/m³)</span>
+                                <span class="legend-chip legend-density-normal" id="legend-param-env" title="Mean Density Altitude and Mean Groundspeed across visible flights">AVG DA: -- · MEAN GS: --</span>
+                                <span class="legend-chip legend-density-hot" id="legend-param-range" title="Ambient OAT envelope and Peak Wind Gust across visible flights">OAT: -- · PEAK WIND: --</span>
                             </div>
                         </div>
 
@@ -7604,9 +7761,33 @@
                 );
             }
 
+            const legendEnvEl = document.getElementById('legend-param-env');
+            const legendRangeEl = document.getElementById('legend-param-range');
             if (list.length === 0) {
+                if (legendEnvEl) legendEnvEl.textContent = 'AVG DA: -- · MEAN GS: --';
+                if (legendRangeEl) legendRangeEl.textContent = 'OAT: -- · PEAK WIND: --';
                 tableBody.innerHTML = '<tr><td colspan="16" style="text-align:center; padding: 25px; color:#94a3b8;">No matching flight logs found in database.</td></tr>';
                 return;
+            }
+            const daVals = list.map(f => f.density_alt_m).filter(v => typeof v === 'number' && !isNaN(v));
+            const gsVals = list.map(f => f.mean_gs_ms).filter(v => typeof v === 'number' && v > 0 && !isNaN(v));
+            const oatVals = list.map(f => f.oat_mean_c).filter(v => typeof v === 'number' && !isNaN(v));
+            const gustVals = list.map(f => (typeof f.wind_max_ms === 'number') ? f.wind_max_ms : ((typeof f.wind_spd_ms === 'number') ? f.wind_spd_ms : null)).filter(v => v !== null && !isNaN(v));
+            if (legendEnvEl) {
+                const avgDaStr = daVals.length ? `${Math.round(daVals.reduce((a, b) => a + b, 0) / daVals.length)}m` : '--';
+                const avgGsStr = gsVals.length ? `${(gsVals.reduce((a, b) => a + b, 0) / gsVals.length).toFixed(1)} m/s` : '--';
+                legendEnvEl.textContent = `AVG DA: ${avgDaStr} · MEAN GS: ${avgGsStr}`;
+            }
+            if (legendRangeEl) {
+                let oatSpanStr = '--';
+                if (oatVals.length) {
+                    const mn = Math.min(...oatVals);
+                    const mx = Math.max(...oatVals);
+                    const fmt = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}°C`;
+                    oatSpanStr = `${fmt(mn)}..${fmt(mx)}`;
+                }
+                const peakWindStr = gustVals.length ? `${Math.max(...gustVals).toFixed(1)} m/s` : '--';
+                legendRangeEl.textContent = `OAT: ${oatSpanStr} · PEAK WIND: ${peakWindStr}`;
             }
 
             // Group flights by Year-Month
@@ -10852,18 +11033,18 @@
         // ---------------------------------------------------------------------------
 
         function toggleReplayPlayback() {
-            if (!currentTrajectory || currentTrajectory.length === 0) return;
+            if ((!currentTrajectory || currentTrajectory.length === 0) && !(flightMaxTime > 0)) return;
             isReplaying = !isReplaying;
             const btn = document.getElementById('btn-play-pause');
             const icon = document.getElementById('play-icon');
             if (isReplaying) {
                 if (btn) btn.classList.add('playing');
-                if (icon) icon.textContent = "Pause";
+                if (icon) icon.textContent = "PAUSE";
                 lastReplayTimestamp = performance.now();
                 requestAnimationFrame(replayAnimationLoop);
             } else {
                 if (btn) btn.classList.remove('playing');
-                if (icon) icon.textContent = "Play";
+                if (icon) icon.textContent = "PLAY";
             }
         }
 
@@ -10965,39 +11146,58 @@
         }
 
         window.addEventListener('keydown', (e) => {
-            // Guard 1: Never intercept keystrokes if the user is typing in ANY input, textarea, select, or contenteditable element
-            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) {
-                return;
-            }
-
-            // Guard 2: Never intercept keystrokes if ANY modal dialog is currently visible/open
-            const openModal = document.querySelector('.modal-overlay[style*="display: flex"], .modal-overlay[style*="display: block"], .modal-overlay:not([style*="display: none"]):not([style*="display:none"])');
-            if (openModal) {
-                // Allow Escape key to close the active modal dialog gracefully
+            // Guard 1: Never intercept keystrokes if typing in a text input, textarea, select, or contenteditable element
+            const target = e.target;
+            const tag = (target && target.tagName) ? target.tagName.toUpperCase() : '';
+            const inpType = (tag === 'INPUT' && target.type) ? String(target.type).toLowerCase() : '';
+            const isFormText = (tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && inpType !== 'range') || (target && target.isContentEditable));
+            if (isFormText) {
                 if (e.key === 'Escape') {
-                    if (document.getElementById('modal-log-report')?.style.display !== 'none') {
-                        closeLogReportModal();
-                    } else if (document.getElementById('modal-flight-notes')?.style.display !== 'none') {
-                        closeFlightNotesModal();
-                    } else if (document.getElementById('modal-flight-specs')?.style.display !== 'none') {
-                        closeSpecsModal();
-                    } else if (document.getElementById('modal-bird-name')?.style.display !== 'none') {
-                        closeBirdNameModal();
-                    } else if (document.getElementById('expression-modal')?.style.display !== 'none') {
-                        closeExpressionModal();
-                    } else if (document.getElementById('params-modal')?.style.display !== 'none') {
-                        closeParametersModal();
-                    } else if (document.getElementById('organizer-modal')?.style.display !== 'none') {
-                        closeOrganizerModal();
-                    }
+                    const isModalVis = (id) => {
+                        const el = document.getElementById(id);
+                        return el && getComputedStyle(el).display !== 'none';
+                    };
+                    if (isModalVis('modal-log-report')) closeLogReportModal();
+                    else if (isModalVis('modal-flight-notes')) closeFlightNotesModal();
+                    else if (isModalVis('modal-flight-specs')) closeSpecsModal();
+                    else if (isModalVis('modal-bird-name')) closeBirdNameModal();
+                    else if (isModalVis('expression-modal')) closeExpressionModal();
+                    else if (isModalVis('params-modal')) closeParametersModal();
+                    else if (isModalVis('organizer-modal')) closeOrganizerModal();
                 }
                 return;
             }
 
-            // Global Replay timeline shortcuts (ONLY active when outside all modals and text fields)
-            if (e.code === 'Space') {
+            // Guard 2: Check actual computed display visibility of any modal or blocking loading overlay
+            const isElemVisible = (el) => {
+                if (!el) return false;
+                const cs = getComputedStyle(el);
+                return cs.display !== 'none' && cs.visibility !== 'hidden';
+            };
+            const openModal = Array.from(document.querySelectorAll('.modal-overlay')).find(isElemVisible);
+            if (openModal) {
+                if (e.key === 'Escape') {
+                    if (openModal.id === 'modal-log-report') closeLogReportModal();
+                    else if (openModal.id === 'modal-flight-notes') closeFlightNotesModal();
+                    else if (openModal.id === 'modal-flight-specs') closeSpecsModal();
+                    else if (openModal.id === 'modal-bird-name') closeBirdNameModal();
+                    else if (openModal.id === 'expression-modal') closeExpressionModal();
+                    else if (openModal.id === 'params-modal') closeParametersModal();
+                    else if (openModal.id === 'organizer-modal') closeOrganizerModal();
+                }
+                return;
+            }
+
+            // Guard 3: Do not intercept Space when browsing the Historical Logbook table
+            if (document.body.classList.contains('atis-mode-active')) {
+                return;
+            }
+
+            // Global Replay timeline shortcuts in Plot / 3D Spatial Twin / 2D Tactical Map views
+            if (e.code === 'Space' || e.key === ' ') {
                 e.preventDefault();
+                e.stopPropagation();
+                if (e.repeat) return;
                 toggleReplayPlayback();
             } else if (e.code === 'ArrowLeft') {
                 e.preventDefault();
@@ -11006,7 +11206,7 @@
                 e.preventDefault();
                 stepReplayTime(2);
             }
-        });
+        }, true);
 
         // ---------------------------------------------------------------------------
         // Three.js 3D Sharkee Aircraft Model & Trajectory Engine
@@ -12028,18 +12228,19 @@
                 const val = currentFlightParameters[pName];
                 const sub = getParameterSubsystem(pName);
                 const row = document.createElement('div');
-                row.style.cssText = "display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; border-bottom: 1px solid rgba(255,255,255,0.03);";
+                row.className = 'pm-row';
 
                 let pLabel = pName;
                 if (q) {
-                    const regex = new RegExp(`(${q})`, 'gi');
-                    pLabel = pName.replace(regex, '<span style="color:#4ade80; font-weight:700; background:rgba(34,197,94,0.18); padding:0 2px; border-radius:2px;">$1</span>');
+                    const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp(`(${escapedQ})`, 'gi');
+                    pLabel = pName.replace(regex, '<span class="pm-match">$1</span>');
                 }
 
                 row.innerHTML = `
-                    <span style="flex: 2; color: #f8fafc; font-weight: 600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${pName}">${pLabel}</span>
-                    <span style="flex: 1; text-align: right; padding-right: 20px; color: #fbbf24; font-weight: 700;">${val}</span>
-                    <span style="flex: 1; color: #94a3b8; font-size: 10px;">${sub}</span>
+                    <span class="pm-name" title="${pName}">${pLabel}</span>
+                    <span class="pm-val">${val}</span>
+                    <span class="pm-sub">${sub}</span>
                     <div style="width: 80px; text-align: right;">
                         <button type="button" class="uav-param-copy-btn" onclick="copyParamValue('${pName}', '${val}')">COPY</button>
                     </div>
@@ -12966,12 +13167,12 @@
 
     <!-- Vehicle Parameters Register Modal Dialog -->
     <div id="params-modal" class="modal-overlay" onclick="if(event.target===this) closeParametersModal()">
-        <div class="modal-box" style="width: 860px; max-width: 95vw; max-height: 85vh; display: flex; flex-direction: column; border: 1px solid #282a32; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95); padding: 18px 22px; background: #0f1013;">
-            <div class="modal-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; color: #f8fafc;">
+        <div class="modal-box">
+            <div class="modal-title pm-title">
                 <span>ARDUPILOT VEHICLE PARAMETERS REGISTER (PARM)</span>
                 <button type="button" class="avionics-close-dot" onclick="closeParametersModal()" title="Close">&times;</button>
             </div>
-            <p style="font-size: 11px; color: #94a3b8; margin: 0 0 12px 0;">
+            <p class="pm-desc">
                 All vehicle configuration parameters extracted from the flight controller dataflash log.
             </p>
 
@@ -12979,7 +13180,7 @@
             <div style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: nowrap;">
                 <input type="text" id="params-modal-search" class="modal-input" placeholder="Search parameters (e.g. BATT_, WP_SPEED, TECS, PTCH)..." style="margin-bottom: 0; flex: 1 1 auto; min-width: 180px; height: 32px; box-sizing: border-box;" oninput="onParamsModalSearchInput(this.value)">
                 
-                <select id="params-modal-subsystem" class="uav-axis-select" style="flex: 0 0 185px; width: 185px; min-width: 170px; height: 32px; box-sizing: border-box; padding: 0 10px; background: #090a0c; color: #ffffff; border: 1px solid #24262c; border-radius: 4px; font-size: 11px;" onchange="onParamsModalSubsystemChange(this.value)">
+                <select id="params-modal-subsystem" class="uav-axis-select" onchange="onParamsModalSubsystemChange(this.value)">
                     <option value="all">All Subsystems</option>
                     <option value="BATT">Battery & Power (BATT_)</option>
                     <option value="ARSPD">Airspeed Sensors (ARSPD_)</option>
@@ -13001,7 +13202,7 @@
             </div>
 
             <!-- Table Header -->
-            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; padding: 4px 8px; border-bottom: 1px solid #24262c; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;">
+            <div class="pm-thead">
                 <span style="flex: 2;">Parameter Name</span>
                 <span style="flex: 1; text-align: right; padding-right: 20px;">Value</span>
                 <span style="flex: 1;">Subsystem</span>
@@ -13013,7 +13214,7 @@
                 <!-- Populated dynamically -->
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 10.5px; color: #94a3b8;">
+            <div class="pm-footer">
                 <div id="params-modal-counter">0 parameters loaded</div>
                 <button type="button" class="uav-pill-action-btn" onclick="closeParametersModal()" style="padding: 5px 14px; font-size: 11px;">Close</button>
             </div>
