@@ -2384,6 +2384,61 @@
         body.atis-mode-active #messages-drawer {
             display: none !important;
         }
+        /* Fresh Startup Empty-State Prompt (when zero .bin logs exist) */
+        #empty-log-banner {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 35;
+            background: rgba(13, 17, 23, 0.94);
+            backdrop-filter: blur(10px);
+            border: 1px solid #2b3445;
+            border-radius: 10px;
+            padding: 20px 26px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+            text-align: center;
+            max-width: 440px;
+            width: 90%;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        #empty-log-banner .elb-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: 0.2px;
+        }
+        #empty-log-banner .elb-sub {
+            font-size: 11.5px;
+            color: #94a3b8;
+            line-height: 1.45;
+        }
+        #empty-log-banner .elb-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 4px;
+            width: 100%;
+        }
+        [data-theme="light-clean"] #empty-log-banner {
+            background: rgba(255, 255, 255, 0.97);
+            border-color: #cbd5e1;
+            box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16);
+        }
+        [data-theme="light-clean"] #empty-log-banner .elb-title {
+            color: #0f172a;
+        }
+        [data-theme="light-clean"] #empty-log-banner .elb-sub {
+            color: #475569;
+        }
+        body.atis-mode-active #empty-log-banner {
+            display: none !important;
+        }
     
         /* Aeronautical / macOS Theme Layout Selector */
         .aero-theme-picker {
@@ -6694,6 +6749,16 @@
             </div>
 
             <div id="lower-viewports-wrapper" class="fullscreen" style="flex: 1; position: relative; width: 100%; max-width: 100%; height: 100%; min-height: 0; min-width: 0; overflow: hidden;">
+                <!-- Fresh Install Empty-State Prompt -->
+                <div id="empty-log-banner">
+                    <button type="button" class="avionics-close-dot" style="position: absolute !important; top: 10px; right: 10px;" onclick="hideNoLogEmptyState()" title="Dismiss">&times;</button>
+                    <div class="elb-title">No Flight Log Loaded</div>
+                    <div class="elb-sub">No log loaded &mdash; click <strong>IMPORT LOG</strong> or drop a <code>.bin</code> file anywhere on this window.</div>
+                    <div class="elb-actions">
+                        <button type="button" class="aero-btn-primary" style="height: 30px; padding: 0 14px;" onclick="triggerFilePicker()">IMPORT .BIN LOG</button>
+                        <button type="button" class="uav-pill-action-btn" style="height: 30px; padding: 0 12px;" onclick="setViewMode('atis')">OPEN LOGBOOK</button>
+                    </div>
+                </div>
                 <!-- 3D Flight Visualizer View (3D Terrain + PFD Horizon + NAV Compass + Atmosphere Panel) -->
                 <div id="sitl-pane" style="width: 100%; height: 100%; position: absolute; top: 0; left: 0; right: 0; bottom: 0;">
                     <iframe id="sitl-viewer-frame" src="sharkee_hud.html?v=20261121_SPATIAL_TWIN_v18" style="width: 100%; height: 100%; border: none; display: block;" onload="onSitlIframeLoaded()"></iframe>
@@ -9696,18 +9761,44 @@
             fetchLogsList(savedFolder);
         }
 
+        function showNoLogEmptyState() {
+            const ticker = document.getElementById('live-msg-ticker');
+            if (ticker) ticker.style.display = 'none';
+            const nameEl = document.getElementById('loaded-log-name');
+            const sideEl = document.getElementById('uav-current-file-label');
+            const metaDate = document.getElementById('meta-date');
+            const metaBoard = document.getElementById('meta-board');
+            const metaDur = document.getElementById('meta-dur');
+            const metaFlt = document.getElementById('meta-flight-time');
+            const banner = document.getElementById('empty-log-banner');
+            if (nameEl) nameEl.textContent = 'No log loaded';
+            if (sideEl) sideEl.textContent = 'No log loaded';
+            if (metaDate) metaDate.textContent = 'DATE: ---';
+            if (metaBoard) metaBoard.textContent = 'BOARD: ---';
+            if (metaDur) metaDur.textContent = 'MET: ---';
+            if (metaFlt) metaFlt.textContent = 'FLT: ---';
+            if (banner) banner.style.display = 'flex';
+        }
+
+        function hideNoLogEmptyState() {
+            const ticker = document.getElementById('live-msg-ticker');
+            if (ticker && currentFlightData) ticker.style.display = 'flex';
+            const banner = document.getElementById('empty-log-banner');
+            if (banner) banner.style.display = 'none';
+        }
+
         function applyParsedFlightData(data) {
             if (!data || !data.success) {
                 alert("Error parsing log: " + (data ? data.error : "Unknown error"));
                 return;
             }
-
             if (!data.telemetry || data.telemetry.length === 0) {
                 alert("Notice: This file contains no valid flight telemetry or GPS trajectory coordinates.");
                 return;
             }
 
             currentFlightData = data;
+            hideNoLogEmptyState();
             currentTrajectory = data.telemetry || [];
 
             // Precompute cumulative distance along flight trajectory for Trip Average Efficiency
@@ -9927,6 +10018,11 @@
                 }
                 updateLogLoadingProgress(75, "Reading telemetry...", "Processing");
                 const data = await res.json();
+                if (data && data.empty) {
+                    showNoLogEmptyState();
+                    hideLogLoadingProgress(true);
+                    return;
+                }
                 if (!data.success && data.error) {
                     throw new Error(data.error);
                 }

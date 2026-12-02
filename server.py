@@ -196,13 +196,17 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
 
         # 2. API: Load and Parse Flight Log Telemetry
         elif path == '/api/load':
-            target_path = query.get('path', [None])[0]
+            requested_path = query.get('path', [None])[0]
+            target_path = requested_path
             if not target_path or not os.path.exists(target_path):
+                if requested_path:
+                    self._send_json({'success': False, 'error': 'Log file not found'})
+                    return
                 logs = parser.discover_flight_logs()
                 target_path = logs[0]['path'] if logs else None
 
             if not target_path or not os.path.exists(target_path):
-                self._send_json({'success': False, 'error': 'No log file found'})
+                self._send_json({'success': True, 'empty': True, 'message': 'No log loaded'})
                 return
 
             if target_path in LOG_WIRE_CACHE:
