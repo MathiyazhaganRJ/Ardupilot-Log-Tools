@@ -1,14 +1,14 @@
 import sys
 import os
-import ctypes
-
-try:
-    user32 = ctypes.windll.user32
-    hDefault = user32.OpenDesktopW("Default", 0, False, 0x01FF)
-    if hDefault:
-        user32.SetThreadDesktop(hDefault)
-except Exception:
-    pass
+if sys.platform == "win32":
+    import ctypes
+    try:
+        user32 = ctypes.windll.user32
+        hDefault = user32.OpenDesktopW("Default", 0, False, 0x01FF)
+        if hDefault:
+            user32.SetThreadDesktop(hDefault)
+    except Exception:
+        pass
 
 import tkinter as tk
 from tkinter import filedialog
@@ -37,7 +37,7 @@ def main():
             out_path = filedialog.asksaveasfilename(
                 master=root,
                 title=title,
-                initialdir=initial_dir or os.path.expanduser("~\\Downloads"),
+                initialdir=initial_dir or os.path.join(os.path.expanduser("~"), "Downloads"),
                 initialfile=initial_file,
                 defaultextension=defext,
                 filetypes=filetypes,

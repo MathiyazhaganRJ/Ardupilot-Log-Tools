@@ -44,9 +44,20 @@ def encode_json_pair(data):
     gz_bytes = gzip.compress(raw_bytes, compresslevel=4) if len(raw_bytes) > 1024 else None
     return raw_bytes, gz_bytes
 
-# Local Tile & DEM Cache Directories (integrated with SITL cache if present)
-LOCAL_TILE_CACHE = os.environ.get("SITL_TILE_CACHE", r"C:\Users\KARSHAK_Tamal\Desktop\Git\ArdupilotSITL\tile_cache\My_Home_Airfield")
-SITL_DEM_CACHE = os.environ.get("SITL_DEM_CACHE", r"C:\Users\KARSHAK_Tamal\Desktop\Git\ArdupilotSITL\tile_cache\dem")
+# Local Tile & DEM Cache Directories (integrated with sibling SITL cache if present)
+_SIBLING_SITL_DIR = os.path.join(os.path.dirname(BASE_DIR), "ArdupilotSITL")
+_DEFAULT_TILE_CACHE = (
+    os.path.join(_SIBLING_SITL_DIR, "tile_cache", "My_Home_Airfield")
+    if os.path.exists(os.path.join(_SIBLING_SITL_DIR, "tile_cache", "My_Home_Airfield"))
+    else os.path.join(BASE_DIR, "tile_cache", "tiles")
+)
+_DEFAULT_DEM_CACHE = (
+    os.path.join(_SIBLING_SITL_DIR, "tile_cache", "dem")
+    if os.path.exists(os.path.join(_SIBLING_SITL_DIR, "tile_cache", "dem"))
+    else os.path.join(BASE_DIR, "tile_cache", "dem")
+)
+LOCAL_TILE_CACHE = os.environ.get("SITL_TILE_CACHE", _DEFAULT_TILE_CACHE)
+SITL_DEM_CACHE = os.environ.get("SITL_DEM_CACHE", _DEFAULT_DEM_CACHE)
 TOOLS_DEM_CACHE = os.path.join(BASE_DIR, 'tile_cache', 'dem')
 os.makedirs(TOOLS_DEM_CACHE, exist_ok=True)
 
@@ -973,9 +984,9 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
 
 
 def release_port(port):
-    """Kills any stale process occupying the port on Windows."""
+    """Terminates any stale process occupying the target port on Windows, macOS, or Linux."""
+    import subprocess
     if sys.platform == 'win32':
-        import subprocess
         try:
             out = subprocess.check_output(f'netstat -ano | findstr :{port}', shell=True).decode('utf-8')
             for line in out.strip().split('\n'):
@@ -986,6 +997,18 @@ def release_port(port):
                         print(f"Terminating old process on port {port} (PID {pid})...")
                         os.system(f'taskkill /F /PID {pid} >nul 2>&1')
                         time.sleep(0.5)
+        except Exception:
+            pass
+    else:
+        try:
+            import signal
+            out = subprocess.check_output(["lsof", "-ti", f":{port}"], stderr=subprocess.DEVNULL).decode('utf-8')
+            for line in out.strip().splitlines():
+                pid = int(line.strip())
+                if pid != os.getpid() and pid > 0:
+                    print(f"Terminating old process on port {port} (PID {pid})...")
+                    os.kill(pid, signal.SIGTERM)
+                    time.sleep(0.3)
         except Exception:
             pass
 

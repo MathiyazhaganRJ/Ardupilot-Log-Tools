@@ -477,14 +477,24 @@ def pick_save_file_native(title="Save Parameter Report", initial_dir="", initial
 
 def open_folder_in_explorer(folder_path):
     """
-    Opens target file or directory in Windows File Explorer.
-    If it's a file, selects and highlights it; if it's a directory, opens it.
+    Opens target file or directory in the OS native file manager
+    (Explorer on Windows, Finder on macOS, default file manager on Linux).
     """
     clean_path = os.path.normpath(folder_path)
-    if os.path.isfile(clean_path):
-        subprocess.Popen(f'explorer /select,"{clean_path}"')
+    if not os.path.exists(clean_path):
+        return False
+    if sys.platform == "win32":
+        if os.path.isfile(clean_path):
+            subprocess.Popen(["explorer", f"/select,{clean_path}"])
+        else:
+            subprocess.Popen(["explorer", clean_path])
         return True
-    elif os.path.isdir(clean_path):
-        subprocess.Popen(f'explorer "{clean_path}"')
+    if sys.platform == "darwin":
+        if os.path.isfile(clean_path):
+            subprocess.Popen(["open", "-R", clean_path])
+        else:
+            subprocess.Popen(["open", clean_path])
         return True
-    return False
+    target_dir = os.path.dirname(clean_path) if os.path.isfile(clean_path) else clean_path
+    subprocess.Popen(["xdg-open", target_dir])
+    return True
