@@ -4752,6 +4752,330 @@
             border-color: #cbd5e1 !important;
             color: #0369a1 !important;
         }
+        /* Streamlined Post-Flight Debrief Modal */
+        .debrief-modal-box {
+            width: 680px;
+            max-width: 94vw;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        .debrief-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 18px;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+        }
+        .debrief-header-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .debrief-badge {
+            background: rgba(56, 189, 248, 0.14);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+        .debrief-title-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .debrief-substrip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding: 8px 18px;
+            background: #0b1220;
+            border-bottom: 1px solid #1e293b;
+            font-size: 11px;
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+        }
+        .debrief-substrip strong {
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+        .debrief-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .debrief-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .debrief-outcome-group {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .debrief-outcome-pill {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+        .debrief-outcome-pill:hover {
+            border-color: #64748b;
+            color: #ffffff;
+        }
+        .debrief-outcome-pill .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #64748b;
+        }
+        .debrief-outcome-pill.active[data-outcome="Nominal"] {
+            background: rgba(34, 197, 94, 0.16);
+            border-color: #22c55e;
+            color: #4ade80;
+        }
+        .debrief-outcome-pill.active[data-outcome="Nominal"] .dot { background: #22c55e; }
+        .debrief-outcome-pill.active[data-outcome="Minor Snag"] {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: #f59e0b;
+            color: #fbbf24;
+        }
+        .debrief-outcome-pill.active[data-outcome="Minor Snag"] .dot { background: #f59e0b; }
+        .debrief-outcome-pill.active[data-outcome="Abort / RTH"] {
+            background: rgba(249, 115, 22, 0.18);
+            border-color: #f97316;
+            color: #fb923c;
+        }
+        .debrief-outcome-pill.active[data-outcome="Abort / RTH"] .dot { background: #f97316; }
+        .debrief-outcome-pill.active[data-outcome="Incident"] {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: #ef4444;
+            color: #f87171;
+        }
+        .debrief-outcome-pill.active[data-outcome="Incident"] .dot { background: #ef4444; }
+        .debrief-tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .debrief-tag-chip {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .debrief-tag-chip:hover { border-color: #475569; color: #e2e8f0; }
+        .debrief-tag-chip.active {
+            background: rgba(56, 189, 248, 0.16);
+            border-color: #38bdf8;
+            color: #38bdf8;
+            font-weight: 600;
+        }
+        .debrief-event-composer {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .debrief-input {
+            background: #0b1220;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-size: 12px;
+            outline: none;
+            font-family: inherit;
+        }
+        .debrief-input:focus { border-color: #38bdf8; }
+        .debrief-time-input {
+            width: 72px;
+            text-align: center;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+        }
+        .debrief-btn-sm {
+            padding: 7px 10px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .debrief-btn-sm:hover { border-color: #38bdf8; color: #ffffff; }
+        .debrief-events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .debrief-event-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+        .debrief-event-time {
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #38bdf8;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 2px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .debrief-event-note {
+            flex: 1;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+        .debrief-event-del {
+            background: transparent;
+            border: none;
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+        .debrief-event-del:hover { color: #f87171; }
+        .debrief-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            background: #0b1220;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 12.5px;
+            line-height: 1.5;
+            min-height: 105px;
+            resize: vertical;
+            outline: none;
+            font-family: inherit;
+        }
+        .debrief-textarea:focus { border-color: #38bdf8; }
+        .debrief-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 18px;
+            background: #1e293b;
+            border-top: 1px solid #334155;
+        }
+        .debrief-status {
+            font-size: 11px;
+            color: #94a3b8;
+            font-family: 'JetBrains Mono', ui-monospace, 'Consolas', monospace;
+        }
+        .debrief-btn-primary {
+            padding: 7px 16px;
+            border-radius: 6px;
+            border: 1px solid #0284c7;
+            background: #0ea5e9;
+            color: #ffffff;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .debrief-btn-primary:hover { background: #0284c7; }
+        .debrief-btn-secondary {
+            padding: 7px 12px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .debrief-btn-secondary:hover { border-color: #94a3b8; color: #ffffff; }
+
+        [data-theme="light-clean"] .debrief-modal-box {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16) !important;
+        }
+        [data-theme="light-clean"] .debrief-header,
+        [data-theme="light-clean"] .debrief-footer {
+            background: #f8fafc !important;
+            border-color: #e2e8f0 !important;
+        }
+        [data-theme="light-clean"] .debrief-substrip {
+            background: #f1f5f9 !important;
+            border-color: #e2e8f0 !important;
+            color: #475569 !important;
+        }
+        [data-theme="light-clean"] .debrief-substrip strong,
+        [data-theme="light-clean"] .debrief-title-text { color: #0f172a !important; }
+        [data-theme="light-clean"] .debrief-label { color: #475569 !important; }
+        [data-theme="light-clean"] .debrief-outcome-pill,
+        [data-theme="light-clean"] .debrief-tag-chip,
+        [data-theme="light-clean"] .debrief-btn-sm,
+        [data-theme="light-clean"] .debrief-event-row {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        [data-theme="light-clean"] .debrief-input,
+        [data-theme="light-clean"] .debrief-textarea {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="light-clean"] .debrief-event-note { color: #0f172a !important; }
+        [data-theme="light-clean"] .debrief-btn-secondary {
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
 
         /* ------------------------------------------------------------- */
         /* Academic LaTeX White Paper Styling                             */
@@ -8638,54 +8962,179 @@
             `;
         }
 
-        function openFlightNotesModal(filepath) {
-            if (!atisGlobalData || !atisGlobalData.flights) return;
-            const flight = atisGlobalData.flights.find(f => f.filepath === filepath || f.filename === filepath.split('\\').pop());
-            if (!flight) return;
-            activeNotesFlight = flight;
+        let activeDebriefPath = '';
+        let activeDebriefOutcome = 'Nominal';
+        let activeDebriefTags = [];
+        let activeDebriefEvents = [];
+
+        function selectDebriefOutcome(outcome) {
+            activeDebriefOutcome = outcome || 'Nominal';
+            document.querySelectorAll('#debrief-outcome-group .debrief-outcome-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.outcome === activeDebriefOutcome);
+            });
+        }
+
+        function toggleDebriefTag(btn) {
+            const tag = btn.dataset.tag;
+            if (!tag) return;
+            const idx = activeDebriefTags.indexOf(tag);
+            if (idx >= 0) {
+                activeDebriefTags.splice(idx, 1);
+                btn.classList.remove('active');
+            } else {
+                activeDebriefTags.push(tag);
+                btn.classList.add('active');
+            }
+        }
+
+        function renderDebriefTagsUI() {
+            document.querySelectorAll('#debrief-tags-wrap .debrief-tag-chip').forEach(btn => {
+                btn.classList.toggle('active', activeDebriefTags.includes(btn.dataset.tag));
+            });
+        }
+
+        function formatSecondsMMSS(secVal) {
+            const total = Math.max(0, Math.floor(Number(secVal) || 0));
+            const m = String(Math.floor(total / 60)).padStart(2, '0');
+            const s = String(total % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function grabDebriefPlayheadTime() {
+            const timeInput = document.getElementById('debrief-event-time');
+            if (!timeInput) return;
+            const tSec = (typeof currentTimeCursor === 'number' && isFinite(currentTimeCursor)) ? currentTimeCursor : 0;
+            timeInput.value = formatSecondsMMSS(tSec);
+            const noteInput = document.getElementById('debrief-event-text');
+            if (noteInput) noteInput.focus();
+        }
+
+        function renderDebriefEventsList() {
+            const listEl = document.getElementById('debrief-events-list');
+            if (!listEl) return;
+            if (!activeDebriefEvents.length) {
+                listEl.innerHTML = '';
+                return;
+            }
+            listEl.innerHTML = activeDebriefEvents.map((ev, idx) => `
+                <div class="debrief-event-row">
+                    <span class="debrief-event-time">${escapeHtml(ev.time || '--:--')}</span>
+                    <span class="debrief-event-note">${escapeHtml(ev.note || '')}</span>
+                    <button type="button" class="debrief-event-del" onclick="removeDebriefEvent(${idx})" title="Remove event">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function addDebriefEvent() {
+            const timeEl = document.getElementById('debrief-event-time');
+            const textEl = document.getElementById('debrief-event-text');
+            const note = (textEl?.value || '').trim();
+            if (!note) {
+                if (textEl) textEl.focus();
+                return;
+            }
+            const tStr = (timeEl?.value || '').trim() || formatSecondsMMSS(typeof currentTimeCursor === 'number' ? currentTimeCursor : 0);
+            activeDebriefEvents.push({ time: tStr, note: note });
+            if (timeEl) timeEl.value = '';
+            if (textEl) textEl.value = '';
+            renderDebriefEventsList();
+            if (textEl) textEl.focus();
+        }
+
+        function removeDebriefEvent(idx) {
+            if (idx >= 0 && idx < activeDebriefEvents.length) {
+                activeDebriefEvents.splice(idx, 1);
+                renderDebriefEventsList();
+            }
+        }
+
+        function applyNotesObjToDebriefModal(notes) {
+            const n = notes || {};
+            selectDebriefOutcome(n.flight_outcome || 'Nominal');
+            activeDebriefTags = Array.isArray(n.tags) ? [...n.tags] : [];
+            renderDebriefTagsUI();
+            activeDebriefEvents = Array.isArray(n.events) ? n.events.map(e => ({ time: e.time || '--:--', note: e.note || '' })) : [];
+            renderDebriefEventsList();
+
+            let remarks = n.notes_text || n.flight_narrative || '';
+            if (n.pilot_observations) {
+                remarks = remarks ? `${remarks}
+${n.pilot_observations}` : n.pilot_observations;
+            }
+            const ta = document.getElementById('modal-notes-text');
+            if (ta) ta.value = remarks;
+
+            const actionEl = document.getElementById('debrief-action-items');
+            if (actionEl) actionEl.value = n.action_items || n.modifications_required || '';
+
+            const timeEl = document.getElementById('debrief-event-time');
+            const evTextEl = document.getElementById('debrief-event-text');
+            if (timeEl) timeEl.value = '';
+            if (evTextEl) evTextEl.value = '';
+
+            const statusEl = document.getElementById('modal-notes-status');
+            if (statusEl) {
+                statusEl.textContent = n.updated_at
+                    ? `Last saved: ${n.updated_at.replace('T', ' ').substring(0, 19)} UTC`
+                    : 'No debrief recorded yet.';
+            }
+        }
+
+        async function openFlightNotesModal(filepath) {
+            const fallbackPath = (typeof activeReportLogPath === 'string' && activeReportLogPath)
+                ? activeReportLogPath
+                : (currentFlightData && currentFlightData.metadata ? currentFlightData.metadata.path : '');
+            const targetPath = filepath || fallbackPath;
+            if (!targetPath) {
+                alert('Please load or select a flight log first.');
+                return;
+            }
+            activeDebriefPath = targetPath;
+
+            const targetBase = targetPath.replace(/\\/g, '/').split('/').pop();
+            let flight = (atisGlobalData && Array.isArray(atisGlobalData.flights))
+                ? atisGlobalData.flights.find(f => f.filepath === targetPath || f.filename === targetBase)
+                : null;
+            activeNotesFlight = flight || null;
 
             const modal = document.getElementById('modal-flight-notes');
             if (!modal) return;
 
-            // Populate Flight Summary Info
-            const birdName = flight.bird_name || 'Sharkee VTOL';
-            const fcName = flight.fc_name || 'MatekF405-TE';
-            const cleanDate = flight.date_str ? flight.date_str.replace(' UTC', '') : 'N/A';
+            const loadedMeta = (currentFlightData && currentFlightData.metadata &&
+                (currentFlightData.metadata.path === targetPath || currentFlightData.metadata.filename === targetBase))
+                ? currentFlightData.metadata
+                : null;
 
-            document.getElementById('notes-banner-callsign').textContent = flight.flight_num ? `FLIGHT #${flight.flight_num}` : (flight.atis_callsign || 'FLIGHT');
-            document.getElementById('notes-banner-logname').textContent = flight.filename || '--';
+            const birdName = (flight && flight.bird_name) || (loadedMeta && loadedMeta.vehicle) || 'Aircraft';
+            const cleanDate = (flight && flight.date_str)
+                ? `${flight.date_str.replace(' UTC', '')} (${flight.flt_str || '--'})`
+                : (loadedMeta && loadedMeta.duration ? `Airborne: ${loadedMeta.duration}` : '--');
+            const battOverride = typeof getViewerBatteryOverrideForPath === 'function' ? getViewerBatteryOverrideForPath(targetPath) : '';
+            const battDisplay = battOverride ? `${battOverride} mAh` : ((flight && flight.battery) || '--');
+
+            document.getElementById('notes-banner-callsign').textContent = (flight && flight.flight_num) ? `FLIGHT #${flight.flight_num}` : 'DEBRIEF';
+            document.getElementById('notes-banner-logname').textContent = (flight && flight.filename) || targetBase || '--';
             document.getElementById('notes-banner-bird').textContent = birdName;
-            document.getElementById('notes-banner-fc').textContent = fcName;
-            document.getElementById('notes-banner-time').textContent = `${cleanDate} (Airborne: ${flight.flt_str || '--'})`;
-            const noteWeightEl = document.getElementById('notes-banner-weight');
+            document.getElementById('notes-banner-time').textContent = cleanDate;
             const noteBatEl = document.getElementById('notes-banner-battery');
-            if (noteWeightEl) noteWeightEl.textContent = flight.weight || '--';
-            if (noteBatEl) noteBatEl.textContent = flight.battery || '--';
+            if (noteBatEl) noteBatEl.textContent = battDisplay;
 
-            // Render Meteorological Table in Modal
-            renderModalTelemetryTable(flight);
-
-            // Populate Notepad Text Field (Backwards compatible with old fields)
-            const notes = flight.notes || {};
-            let currentNotesText = notes.notes_text || '';
-            if (!currentNotesText && (notes.flight_narrative || notes.pilot_observations || notes.modifications_required || notes.battery_info)) {
-                const parts = [];
-                if (notes.flight_narrative) parts.push(`What happened:\n${notes.flight_narrative}`);
-                if (notes.pilot_observations) parts.push(`What noted:\n${notes.pilot_observations}`);
-                if (notes.modifications_required) parts.push(`What has to be changed:\n${notes.modifications_required}`);
-                if (notes.battery_pack || notes.battery_info) parts.push(`Battery used:\n${notes.battery_pack || notes.battery_info}`);
-                currentNotesText = parts.join('\n\n');
-            }
-            document.getElementById('modal-notes-text').value = currentNotesText;
-
-            const statusEl = document.getElementById('modal-notes-status');
-            if (notes.updated_at) {
-                statusEl.textContent = `Last saved: ${notes.updated_at.replace('T', ' ').substring(0, 19)} UTC`;
-            } else {
-                statusEl.textContent = 'No notes recorded yet.';
-            }
-
+            applyNotesObjToDebriefModal(flight ? (flight.notes || {}) : {});
             modal.style.display = 'flex';
+
+            if (!flight || !flight.notes) {
+                const currentFolder = localStorage.getItem('sharkee_atis_folder') || '';
+                try {
+                    const q = new URLSearchParams({ path: targetPath });
+                    if (currentFolder) q.set('folder', currentFolder);
+                    const res = await fetch('/api/flight_notes?' + q.toString());
+                    const data = await res.json();
+                    if (data && data.success && data.notes && activeDebriefPath === targetPath) {
+                        applyNotesObjToDebriefModal(data.notes);
+                    }
+                } catch (e) {}
+            }
+
             setTimeout(() => {
                 const ta = document.getElementById('modal-notes-text');
                 if (ta) ta.focus();
@@ -8696,49 +9145,66 @@
             const modal = document.getElementById('modal-flight-notes');
             if (modal) modal.style.display = 'none';
             activeNotesFlight = null;
+            activeDebriefPath = '';
         }
 
         function getFormDataAsNotes() {
-            const textVal = document.getElementById('modal-notes-text').value.trim();
+            const pendingText = (document.getElementById('debrief-event-text')?.value || '').trim();
+            if (pendingText) addDebriefEvent();
+            const textVal = (document.getElementById('modal-notes-text')?.value || '').trim();
+            const actionVal = (document.getElementById('debrief-action-items')?.value || '').trim();
             return {
+                flight_outcome: activeDebriefOutcome || 'Nominal',
+                tags: [...activeDebriefTags],
+                events: activeDebriefEvents.map(e => ({ time: e.time, note: e.note })),
                 notes_text: textVal,
+                action_items: actionVal,
                 updated_at: activeNotesFlight && activeNotesFlight.notes ? activeNotesFlight.notes.updated_at : null
             };
         }
 
         async function saveFlightNotesFromModal() {
-            if (!activeNotesFlight) return;
+            const targetPath = activeDebriefPath || (activeNotesFlight && activeNotesFlight.filepath) || '';
+            if (!targetPath) return false;
             const notes = getFormDataAsNotes();
             const currentFolder = localStorage.getItem('sharkee_atis_folder') || '';
             const statusEl = document.getElementById('modal-notes-status');
-            if (statusEl) statusEl.textContent = 'Saving notes...';
+            if (statusEl) statusEl.textContent = 'Saving debrief...';
 
             try {
                 const res = await fetch('/api/save_flight_notes', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        path: activeNotesFlight.filepath,
+                        path: targetPath,
                         notes: notes,
                         folder: currentFolder
                     })
                 });
                 const data = await res.json();
                 if (!data.success) {
-                    throw new Error(data.error || 'Failed to save flight notes');
+                    throw new Error(data.error || 'Failed to save flight debrief');
                 }
-
-                // Update flight in memory
-                activeNotesFlight.notes = data.notes;
+                if (activeNotesFlight) activeNotesFlight.notes = data.notes;
                 if (statusEl) {
                     statusEl.textContent = `Saved at: ${data.notes.updated_at ? data.notes.updated_at.replace('T', ' ').substring(0, 19) : 'Just now'} UTC`;
                 }
-
-                // Re-render table
-                renderAtisTable();
+                if (typeof renderAtisTable === 'function' && atisGlobalData) renderAtisTable();
+                return true;
             } catch (err) {
                 if (statusEl) statusEl.textContent = `Error: ${err.message}`;
-                alert('Failed to save flight notes: ' + err.message);
+                alert('Failed to save flight debrief: ' + err.message);
+                return false;
+            }
+        }
+
+        async function saveAndOpenDebriefReport() {
+            const targetPath = activeDebriefPath || (activeNotesFlight && activeNotesFlight.filepath) || '';
+            const ok = await saveFlightNotesFromModal();
+            if (ok && targetPath) {
+                closeFlightNotesModal();
+                if (typeof switchLogReportMode === 'function') activeReportMode = 'pilot';
+                openLogReportModal(targetPath);
             }
         }
 
@@ -13978,72 +14444,74 @@
         </div>
     </div>
 
-    <!-- Modal: Flight Notes (Black & White Notepad Style) -->
+    <!-- Modal: Streamlined Post-Flight Debrief -->
     <div id="modal-flight-notes" class="modal-overlay atis-no-print" onclick="if(event.target===this) closeFlightNotesModal()" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
-        <div class="notepad-modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" style="width: 820px; max-width: 95vw; height: 88vh; max-height: 840px; display: flex; flex-direction: column; background: #ffffff !important; color: #000000 !important; border: 2px solid #000000 !important; border-radius: 4px; box-shadow: 0 15px 50px rgba(0, 0, 0, 0.85); overflow: hidden; font-family: 'Consolas', 'Courier New', monospace, sans-serif;">
-            
-            <!-- Notepad Title Bar -->
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 9px 16px; border-bottom: 1.5pt solid #000000; background: #f8fafc;">
-                <div style="font-size: 13px; font-weight: bold; letter-spacing: 0.5px; color: #000000; display: flex; align-items: center; gap: 8px;">
-                    <span style="display: inline-block; width: 8px; height: 8px; background: #000000; border-radius: 50%;"></span>
-                    <span>FLIGHT NOTES &mdash; <span id="notes-banner-logname" style="font-weight: normal;">--</span></span>
-                    <span id="notes-banner-callsign" style="border: 1px solid #000000; padding: 1px 6px; font-size: 9.5px; font-weight: bold; background: #ffffff; color: #000000;">ALPHA</span>
+        <div class="debrief-modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
+            <div class="debrief-header">
+                <div class="debrief-header-main">
+                    <span id="notes-banner-callsign" class="debrief-badge">FLIGHT</span>
+                    <span class="debrief-title-text">POST-FLIGHT DEBRIEF &mdash; <span id="notes-banner-logname" style="font-weight: 500;">--</span></span>
                 </div>
-                <button type="button" onclick="closeFlightNotesModal()" style="background: #ffffff; border: 1px solid #000000; border-radius: 2px; width: 22px; height: 22px; cursor: pointer; font-size: 14px; font-weight: bold; display: flex; align-items: center; justify-content: center; line-height: 1; color: #000000;" title="Close">&times;</button>
+                <button type="button" class="avionics-close-dot" onclick="closeFlightNotesModal()" title="Close (Esc)">&times;</button>
             </div>
 
-            <!-- Flight Telemetry Summary Header -->
-            <div style="background: #ffffff; border-bottom: 1pt solid #000000; padding: 8px 16px; font-size: 11px; line-height: 1.5; color: #000000; font-family: 'Consolas', 'Courier New', monospace;">
-                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-                    <div><strong>BIRD / AIRFRAME:</strong> <span id="notes-banner-bird">--</span></div>
-                    <div><strong>FLIGHT CONTROLLER:</strong> <span id="notes-banner-fc">--</span></div>
-                    <div><strong>DATE &amp; TIME:</strong> <span id="notes-banner-time">--</span></div>
+            <div class="debrief-substrip">
+                <div><strong>Airframe:</strong> <span id="notes-banner-bird">--</span></div>
+                <div><strong>Date:</strong> <span id="notes-banner-time">--</span></div>
+                <div><strong>Battery:</strong> <span id="notes-banner-battery">--</span></div>
+            </div>
+
+            <div class="debrief-body">
+                <div>
+                    <div class="debrief-label"><span>Flight Outcome</span></div>
+                    <div class="debrief-outcome-group" id="debrief-outcome-group">
+                        <button type="button" class="debrief-outcome-pill active" data-outcome="Nominal" onclick="selectDebriefOutcome('Nominal')"><span class="dot"></span>Nominal</button>
+                        <button type="button" class="debrief-outcome-pill" data-outcome="Minor Snag" onclick="selectDebriefOutcome('Minor Snag')"><span class="dot"></span>Minor Snag</button>
+                        <button type="button" class="debrief-outcome-pill" data-outcome="Abort / RTH" onclick="selectDebriefOutcome('Abort / RTH')"><span class="dot"></span>Abort / RTH</button>
+                        <button type="button" class="debrief-outcome-pill" data-outcome="Incident" onclick="selectDebriefOutcome('Incident')"><span class="dot"></span>Incident</button>
+                    </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 4px; padding-top: 4px; border-top: 0.5pt dashed #cccccc;">
-                    <div><strong>FLYING WEIGHT (AUW):</strong> <span id="notes-banner-weight" style="font-weight: bold;">--</span></div>
-                    <div><strong>BATTERY TYPE:</strong> <span id="notes-banner-battery" style="font-weight: bold;">--</span></div>
+
+                <div>
+                    <div class="debrief-label"><span>Quick Tags</span></div>
+                    <div class="debrief-tags-wrap" id="debrief-tags-wrap">
+                        <button type="button" class="debrief-tag-chip" data-tag="Trim / CG" onclick="toggleDebriefTag(this)">Trim / CG</button>
+                        <button type="button" class="debrief-tag-chip" data-tag="Vibration" onclick="toggleDebriefTag(this)">Vibration</button>
+                        <button type="button" class="debrief-tag-chip" data-tag="Battery / Power" onclick="toggleDebriefTag(this)">Battery / Power</button>
+                        <button type="button" class="debrief-tag-chip" data-tag="Airspeed / Pitot" onclick="toggleDebriefTag(this)">Airspeed / Pitot</button>
+                        <button type="button" class="debrief-tag-chip" data-tag="Control / Tune" onclick="toggleDebriefTag(this)">Control / Tune</button>
+                        <button type="button" class="debrief-tag-chip" data-tag="Landing / Takeoff" onclick="toggleDebriefTag(this)">Landing / Takeoff</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="debrief-label"><span>Flight Events</span><span style="font-weight:400; text-transform:none; letter-spacing:0;">Optional timestamped moments</span></div>
+                    <div class="debrief-event-composer">
+                        <input type="text" id="debrief-event-time" class="debrief-input debrief-time-input" placeholder="MM:SS" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefEvent();}">
+                        <button type="button" class="debrief-btn-sm" onclick="grabDebriefPlayheadTime()" title="Use current log playhead time">NOW</button>
+                        <input type="text" id="debrief-event-text" class="debrief-input" style="flex:1;" placeholder="e.g. Left roll tendency in FBWA, pitot icing..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefEvent();}">
+                        <button type="button" class="debrief-btn-sm" onclick="addDebriefEvent()">+ ADD</button>
+                    </div>
+                    <div id="debrief-events-list" class="debrief-events-list"></div>
+                </div>
+
+                <div>
+                    <div class="debrief-label"><span>Pilot Remarks</span></div>
+                    <textarea id="modal-notes-text" class="debrief-textarea" rows="5" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" onkeypress="event.stopPropagation()" placeholder="Handling feel, weather notes, flight observations..."></textarea>
+                </div>
+
+                <div>
+                    <div class="debrief-label"><span>Action Before Next Flight</span></div>
+                    <input type="text" id="debrief-action-items" class="debrief-input" style="width:100%; box-sizing:border-box;" placeholder="Optional: e.g. Re-trim elevon +2 deg, check BEC temp...">
                 </div>
             </div>
 
-            <!-- Notepad Document Body -->
-            <div style="flex: 1; overflow-y: auto; padding: 16px 20px; background: #ffffff;">
-                
-                <!-- 1.0 Meteorological Boundary & Telemetry Regime Table -->
-                <div style="font-size: 11.5px; font-weight: bold; color: #000000; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">
-                    1.0 METEOROLOGICAL BOUNDARY &amp; TELEMETRY REGIME
-                </div>
-                <table class="latex-table" style="background: #ffffff !important; color: #000000 !important; margin-bottom: 18px; width: 100%; border-collapse: collapse;">
-                    <thead>
-                        <tr>
-                            <th style="color: #000000 !important; background: #ffffff !important; border-top: 1.5pt solid #000000 !important; border-bottom: 1pt solid #000000 !important; padding: 5px 8px; text-align: left; font-weight: bold;">Aeronautical Metric</th>
-                            <th style="color: #000000 !important; background: #ffffff !important; border-top: 1.5pt solid #000000 !important; border-bottom: 1pt solid #000000 !important; padding: 5px 8px; text-align: left; font-weight: bold;">Metric SI Units</th>
-                            <th style="color: #000000 !important; background: #ffffff !important; border-top: 1.5pt solid #000000 !important; border-bottom: 1pt solid #000000 !important; padding: 5px 8px; text-align: left; font-weight: bold;">Aviation / Imperial Units</th>
-                        </tr>
-                    </thead>
-                    <tbody id="modal-telemetry-rows" style="color: #000000 !important; background: #ffffff !important;">
-                        <!-- Populated dynamically -->
-                    </tbody>
-                </table>
-
-                <!-- 2.0 Flight Notes Notepad Textarea -->
-                <div style="font-size: 11.5px; font-weight: bold; color: #000000; text-transform: uppercase; margin-top: 18px; margin-bottom: 6px; letter-spacing: 0.5px;">
-                    2.0 FLIGHT NOTES
-                </div>
-                <textarea id="modal-notes-text" class="notepad-textarea" rows="11" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" onkeypress="event.stopPropagation()" placeholder="Write your flight notes here (what happened, pilot observations, what has to be changed, battery used, etc.)..." style="width: 100%; box-sizing: border-box; background: #ffffff !important; color: #000000 !important; border: 1.5pt solid #000000 !important; border-radius: 2px; padding: 12px; font-family: 'Consolas', 'Courier New', monospace; font-size: 12.5px; line-height: 1.55; min-height: 220px; resize: vertical; outline: none;"></textarea>
-            </div>
-
-            <!-- Notepad Footer -->
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 1.5pt solid #000000; background: #f8fafc;">
-                <div id="modal-notes-status" style="font-size: 10.5px; color: #444444; font-family: 'Consolas', 'Courier New', monospace;">
-                    Ready
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <button type="button" onclick="closeFlightNotesModal()" style="padding: 6px 16px; font-size: 11px; font-family: 'Consolas', 'Courier New', monospace; font-weight: bold; background: #ffffff; border: 1px solid #666666; color: #000000; border-radius: 2px; cursor: pointer;">CLOSE</button>
-                    <button type="button" onclick="printFlightWhitePaper()" style="padding: 6px 16px; font-size: 11px; font-family: 'Consolas', 'Courier New', monospace; font-weight: bold; background: #ffffff; border: 1.5pt solid #000000; color: #000000; border-radius: 2px; cursor: pointer; display: flex; align-items: center; gap: 6px;" title="Print or export formal A4 report">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-                        EXPORT A4 PDF
-                    </button>
-                    <button type="button" onclick="saveFlightNotesFromModal()" style="padding: 6px 20px; font-size: 11px; font-family: 'Consolas', 'Courier New', monospace; font-weight: bold; background: #000000; border: 1.5pt solid #000000; color: #ffffff; border-radius: 2px; cursor: pointer; letter-spacing: 0.5px;">SAVE NOTES</button>
+            <div class="debrief-footer">
+                <div id="modal-notes-status" class="debrief-status">Ready</div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="debrief-btn-secondary" onclick="closeFlightNotesModal()">CLOSE</button>
+                    <button type="button" class="debrief-btn-secondary" onclick="saveAndOpenDebriefReport()" title="Save debrief and view in Pilot Report">SAVE &amp; VIEW REPORT</button>
+                    <button type="button" class="debrief-btn-primary" onclick="saveFlightNotesFromModal()">SAVE DEBRIEF</button>
                 </div>
             </div>
         </div>
@@ -14178,6 +14646,7 @@
             <div class="lr-footer">
                 <div id="log-report-status">Ready</div>
                 <div class="lr-footer-actions">
+                    <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="openFlightNotesModal(activeReportLogPath)" title="Add or edit Post-Flight Debrief &amp; Pilot Notes">EDIT DEBRIEF</button>
                     <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="closeLogReportModal()">CLOSE</button>
                     <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="downloadLogReport('tex')" title="Save editable LaTeX .tex source">EXPORT .TEX</button>
                     <button type="button" class="uav-pill-action-btn lr-footer-btn" onclick="printLogReportPreview()" title="Print A4 preview directly">PRINT A4</button>

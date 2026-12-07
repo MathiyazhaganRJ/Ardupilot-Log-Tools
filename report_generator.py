@@ -1426,14 +1426,36 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     # Post-Flight Debrief / Pilot Notes section
     notes_dict = meta_eff.get("notes") if isinstance(meta_eff.get("notes"), dict) else {}
     notes_lines = []
-    raw_note_fields = [
-        ("Flight Outcome", notes_dict.get("flight_outcome")),
-        ("Pilot Notes", notes_dict.get("notes_text") or notes_dict.get("flight_narrative")),
-        ("Observations", notes_dict.get("pilot_observations")),
-        ("Battery Pack", notes_dict.get("battery_info") or notes_dict.get("battery_pack")),
-        ("Modifications", notes_dict.get("modifications_required")),
-    ]
     has_any_note = False
+
+    outcome_val = str(notes_dict.get("flight_outcome") or "").strip()
+    tags_list = [str(t).strip() for t in (notes_dict.get("tags") or []) if str(t).strip()]
+    if outcome_val or tags_list:
+        has_any_note = True
+        outcome_str = outcome_val if outcome_val else "Recorded"
+        if tags_list:
+            outcome_str += " | Tags: " + ", ".join(tags_list)
+        notes_lines.append([(None, f"{'Flight Outcome'.ljust(15)}: {outcome_str}")])
+
+    events_list = notes_dict.get("events") if isinstance(notes_dict.get("events"), list) else []
+    if events_list:
+        has_any_note = True
+        for idx_ev, ev in enumerate(events_list):
+            if not isinstance(ev, dict):
+                continue
+            ev_t = str(ev.get("time") or "--:--").strip()
+            ev_txt = str(ev.get("note") or "").strip()
+            if not ev_txt:
+                continue
+            lbl_ev = "Flight Events".ljust(15) if idx_ev == 0 else " " * 15
+            notes_lines.append([(None, f"{lbl_ev}: [{ev_t}] {ev_txt}")])
+
+    raw_note_fields = [
+        ("Pilot Remarks", notes_dict.get("notes_text") or notes_dict.get("flight_narrative")),
+        ("Observations", notes_dict.get("pilot_observations")),
+        ("Action Items", notes_dict.get("action_items") or notes_dict.get("modifications_required")),
+        ("Battery Pack", notes_dict.get("battery_info") or notes_dict.get("battery_pack")),
+    ]
     for lbl_n, val_n in raw_note_fields:
         if val_n and str(val_n).strip():
             has_any_note = True
@@ -1509,8 +1531,8 @@ def render_latex_source(report_data):
     header_tag = f"{fw_family} {mode_lbl} ({board_short} {fw_ver})".strip()
     header_tag = _latex_escape_prose(header_tag)
     doc_title = _latex_escape_prose(f"{fw_family} {mode_lbl}")
-    fv_font_cmd = r"  fontsize=\fontsize{9.0}{11.4}\selectfont," if is_pilot else r"  fontsize=\fontsize{10.0}{13.2}\selectfont,"
-    sec_space_cmd = r"\titlespacing*{\section}{0pt}{8pt}{3pt}" if is_pilot else r"\titlespacing*{\section}{0pt}{14pt}{5pt}"
+    fv_font_cmd = r"  fontsize=\fontsize{8.5}{10.5}\selectfont," if is_pilot else r"  fontsize=\fontsize{10.0}{13.2}\selectfont,"
+    sec_space_cmd = r"\titlespacing*{\section}{0pt}{6pt}{2pt}" if is_pilot else r"\titlespacing*{\section}{0pt}{14pt}{5pt}"
 
     parts = [
         r"\documentclass[11pt,a4paper]{article}",
@@ -1519,7 +1541,7 @@ def render_latex_source(report_data):
         r"\usepackage{lmodern}",
         r"\usepackage[scale=0.86,medium]{plex-mono}",
         r"\usepackage{amsmath}",
-        r"\usepackage[a4paper,top=12mm,bottom=12mm,left=14mm,right=14mm,includeheadfoot,headsep=5mm,footskip=7mm]{geometry}" if is_pilot else r"\usepackage[a4paper,top=14mm,bottom=14mm,left=15mm,right=15mm,includeheadfoot,headsep=6mm,footskip=8mm]{geometry}",
+        r"\usepackage[a4paper,top=10mm,bottom=10mm,left=13mm,right=13mm,includeheadfoot,headsep=4mm,footskip=6mm]{geometry}" if is_pilot else r"\usepackage[a4paper,top=14mm,bottom=14mm,left=15mm,right=15mm,includeheadfoot,headsep=6mm,footskip=8mm]{geometry}",
         r"\usepackage{fancyvrb}",
         r"\usepackage{titlesec}",
         r"\usepackage{fancyhdr}",
