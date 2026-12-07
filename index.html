@@ -8663,7 +8663,7 @@
                     const birdDisp = f.bird_name || 'Sharkee VTOL';
                     const weightDisp = f.weight || '';
                     const batteryDisp = f.battery || '';
-                    const hasNotes = !!(f.notes && (f.notes.notes_text || f.notes.flight_narrative || f.notes.pilot_observations || f.notes.battery_pack || f.notes.battery_info || f.notes.modifications_required));
+                    const hasNotes = !!(f.notes && ((Array.isArray(f.notes.events) && f.notes.events.length) || f.notes.action_items || f.notes.notes_text || f.notes.flight_narrative || f.notes.pilot_observations || f.notes.battery_pack || f.notes.battery_info || f.notes.modifications_required));
 
                     html += `
                         <tr class="${isActive ? 'active-row' : ''}" data-filename="${f.filename}" onclick="onAtisRowClicked('${f.filename}')">
@@ -8963,35 +8963,7 @@
         }
 
         let activeDebriefPath = '';
-        let activeDebriefOutcome = 'Nominal';
-        let activeDebriefTags = [];
         let activeDebriefEvents = [];
-
-        function selectDebriefOutcome(outcome) {
-            activeDebriefOutcome = outcome || 'Nominal';
-            document.querySelectorAll('#debrief-outcome-group .debrief-outcome-pill').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.outcome === activeDebriefOutcome);
-            });
-        }
-
-        function toggleDebriefTag(btn) {
-            const tag = btn.dataset.tag;
-            if (!tag) return;
-            const idx = activeDebriefTags.indexOf(tag);
-            if (idx >= 0) {
-                activeDebriefTags.splice(idx, 1);
-                btn.classList.remove('active');
-            } else {
-                activeDebriefTags.push(tag);
-                btn.classList.add('active');
-            }
-        }
-
-        function renderDebriefTagsUI() {
-            document.querySelectorAll('#debrief-tags-wrap .debrief-tag-chip').forEach(btn => {
-                btn.classList.toggle('active', activeDebriefTags.includes(btn.dataset.tag));
-            });
-        }
 
         function formatSecondsMMSS(secVal) {
             const total = Math.max(0, Math.floor(Number(secVal) || 0));
@@ -9050,19 +9022,8 @@
 
         function applyNotesObjToDebriefModal(notes) {
             const n = notes || {};
-            selectDebriefOutcome(n.flight_outcome || 'Nominal');
-            activeDebriefTags = Array.isArray(n.tags) ? [...n.tags] : [];
-            renderDebriefTagsUI();
             activeDebriefEvents = Array.isArray(n.events) ? n.events.map(e => ({ time: e.time || '--:--', note: e.note || '' })) : [];
             renderDebriefEventsList();
-
-            let remarks = n.notes_text || n.flight_narrative || '';
-            if (n.pilot_observations) {
-                remarks = remarks ? `${remarks}
-${n.pilot_observations}` : n.pilot_observations;
-            }
-            const ta = document.getElementById('modal-notes-text');
-            if (ta) ta.value = remarks;
 
             const actionEl = document.getElementById('debrief-action-items');
             if (actionEl) actionEl.value = n.action_items || n.modifications_required || '';
@@ -9076,7 +9037,7 @@ ${n.pilot_observations}` : n.pilot_observations;
             if (statusEl) {
                 statusEl.textContent = n.updated_at
                     ? `Last saved: ${n.updated_at.replace('T', ' ').substring(0, 19)} UTC`
-                    : 'No debrief recorded yet.';
+                    : 'No events or actions recorded yet.';
             }
         }
 
@@ -9136,8 +9097,8 @@ ${n.pilot_observations}` : n.pilot_observations;
             }
 
             setTimeout(() => {
-                const ta = document.getElementById('modal-notes-text');
-                if (ta) ta.focus();
+                const evIn = document.getElementById('debrief-event-text');
+                if (evIn) evIn.focus();
             }, 60);
         }
 
@@ -9151,13 +9112,9 @@ ${n.pilot_observations}` : n.pilot_observations;
         function getFormDataAsNotes() {
             const pendingText = (document.getElementById('debrief-event-text')?.value || '').trim();
             if (pendingText) addDebriefEvent();
-            const textVal = (document.getElementById('modal-notes-text')?.value || '').trim();
             const actionVal = (document.getElementById('debrief-action-items')?.value || '').trim();
             return {
-                flight_outcome: activeDebriefOutcome || 'Nominal',
-                tags: [...activeDebriefTags],
                 events: activeDebriefEvents.map(e => ({ time: e.time, note: e.note })),
-                notes_text: textVal,
                 action_items: actionVal,
                 updated_at: activeNotesFlight && activeNotesFlight.notes ? activeNotesFlight.notes.updated_at : null
             };
@@ -14463,29 +14420,7 @@ ${n.pilot_observations}` : n.pilot_observations;
 
             <div class="debrief-body">
                 <div>
-                    <div class="debrief-label"><span>Flight Outcome</span></div>
-                    <div class="debrief-outcome-group" id="debrief-outcome-group">
-                        <button type="button" class="debrief-outcome-pill active" data-outcome="Nominal" onclick="selectDebriefOutcome('Nominal')"><span class="dot"></span>Nominal</button>
-                        <button type="button" class="debrief-outcome-pill" data-outcome="Minor Snag" onclick="selectDebriefOutcome('Minor Snag')"><span class="dot"></span>Minor Snag</button>
-                        <button type="button" class="debrief-outcome-pill" data-outcome="Abort / RTH" onclick="selectDebriefOutcome('Abort / RTH')"><span class="dot"></span>Abort / RTH</button>
-                        <button type="button" class="debrief-outcome-pill" data-outcome="Incident" onclick="selectDebriefOutcome('Incident')"><span class="dot"></span>Incident</button>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="debrief-label"><span>Quick Tags</span></div>
-                    <div class="debrief-tags-wrap" id="debrief-tags-wrap">
-                        <button type="button" class="debrief-tag-chip" data-tag="Trim / CG" onclick="toggleDebriefTag(this)">Trim / CG</button>
-                        <button type="button" class="debrief-tag-chip" data-tag="Vibration" onclick="toggleDebriefTag(this)">Vibration</button>
-                        <button type="button" class="debrief-tag-chip" data-tag="Battery / Power" onclick="toggleDebriefTag(this)">Battery / Power</button>
-                        <button type="button" class="debrief-tag-chip" data-tag="Airspeed / Pitot" onclick="toggleDebriefTag(this)">Airspeed / Pitot</button>
-                        <button type="button" class="debrief-tag-chip" data-tag="Control / Tune" onclick="toggleDebriefTag(this)">Control / Tune</button>
-                        <button type="button" class="debrief-tag-chip" data-tag="Landing / Takeoff" onclick="toggleDebriefTag(this)">Landing / Takeoff</button>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="debrief-label"><span>Flight Events</span><span style="font-weight:400; text-transform:none; letter-spacing:0;">Optional timestamped moments</span></div>
+                    <div class="debrief-label"><span>Flight Events</span><span style="font-weight:400; text-transform:none; letter-spacing:0;">Timestamp + event note</span></div>
                     <div class="debrief-event-composer">
                         <input type="text" id="debrief-event-time" class="debrief-input debrief-time-input" placeholder="MM:SS" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefEvent();}">
                         <button type="button" class="debrief-btn-sm" onclick="grabDebriefPlayheadTime()" title="Use current log playhead time">NOW</button>
@@ -14496,13 +14431,8 @@ ${n.pilot_observations}` : n.pilot_observations;
                 </div>
 
                 <div>
-                    <div class="debrief-label"><span>Pilot Remarks</span></div>
-                    <textarea id="modal-notes-text" class="debrief-textarea" rows="5" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" onkeypress="event.stopPropagation()" placeholder="Handling feel, weather notes, flight observations..."></textarea>
-                </div>
-
-                <div>
                     <div class="debrief-label"><span>Action Before Next Flight</span></div>
-                    <input type="text" id="debrief-action-items" class="debrief-input" style="width:100%; box-sizing:border-box;" placeholder="Optional: e.g. Re-trim elevon +2 deg, check BEC temp...">
+                    <textarea id="debrief-action-items" class="debrief-textarea" rows="3" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" onkeypress="event.stopPropagation()" placeholder="e.g. Re-trim elevon +2 deg, check BEC temp..."></textarea>
                 </div>
             </div>
 
