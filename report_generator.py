@@ -1440,15 +1440,23 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     events_list = notes_dict.get("events") if isinstance(notes_dict.get("events"), list) else []
     if events_list:
         has_any_note = True
-        for idx_ev, ev in enumerate(events_list):
-            if not isinstance(ev, dict):
+        ev_idx_shown = 0
+        for ev in events_list:
+            if isinstance(ev, str):
+                ev_t, ev_txt = "", ev.strip()
+            elif isinstance(ev, dict):
+                ev_t = str(ev.get("time") or "").strip()
+                if ev_t == "--:--":
+                    ev_t = ""
+                ev_txt = str(ev.get("note") or "").strip()
+            else:
                 continue
-            ev_t = str(ev.get("time") or "--:--").strip()
-            ev_txt = str(ev.get("note") or "").strip()
             if not ev_txt:
                 continue
-            lbl_ev = "Flight Events".ljust(15) if idx_ev == 0 else " " * 15
-            notes_lines.append([(None, f"{lbl_ev}: [{ev_t}] {ev_txt}")])
+            lbl_ev = "Flight Events".ljust(15) if ev_idx_shown == 0 else " " * 15
+            prefix = f"[{ev_t}] " if ev_t else "- "
+            notes_lines.append([(None, f"{lbl_ev}: {prefix}{ev_txt}")])
+            ev_idx_shown += 1
 
     raw_note_fields = [
         ("Pilot Remarks", notes_dict.get("notes_text") or notes_dict.get("flight_narrative")),

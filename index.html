@@ -8965,22 +8965,6 @@
         let activeDebriefPath = '';
         let activeDebriefEvents = [];
 
-        function formatSecondsMMSS(secVal) {
-            const total = Math.max(0, Math.floor(Number(secVal) || 0));
-            const m = String(Math.floor(total / 60)).padStart(2, '0');
-            const s = String(total % 60).padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
-        function grabDebriefPlayheadTime() {
-            const timeInput = document.getElementById('debrief-event-time');
-            if (!timeInput) return;
-            const tSec = (typeof currentTimeCursor === 'number' && isFinite(currentTimeCursor)) ? currentTimeCursor : 0;
-            timeInput.value = formatSecondsMMSS(tSec);
-            const noteInput = document.getElementById('debrief-event-text');
-            if (noteInput) noteInput.focus();
-        }
-
         function renderDebriefEventsList() {
             const listEl = document.getElementById('debrief-events-list');
             if (!listEl) return;
@@ -8990,7 +8974,7 @@
             }
             listEl.innerHTML = activeDebriefEvents.map((ev, idx) => `
                 <div class="debrief-event-row">
-                    <span class="debrief-event-time">${escapeHtml(ev.time || '--:--')}</span>
+                    <span class="debrief-event-time">&bull;</span>
                     <span class="debrief-event-note">${escapeHtml(ev.note || '')}</span>
                     <button type="button" class="debrief-event-del" onclick="removeDebriefEvent(${idx})" title="Remove event">&times;</button>
                 </div>
@@ -8998,16 +8982,13 @@
         }
 
         function addDebriefEvent() {
-            const timeEl = document.getElementById('debrief-event-time');
             const textEl = document.getElementById('debrief-event-text');
             const note = (textEl?.value || '').trim();
             if (!note) {
                 if (textEl) textEl.focus();
                 return;
             }
-            const tStr = (timeEl?.value || '').trim() || formatSecondsMMSS(typeof currentTimeCursor === 'number' ? currentTimeCursor : 0);
-            activeDebriefEvents.push({ time: tStr, note: note });
-            if (timeEl) timeEl.value = '';
+            activeDebriefEvents.push({ note: note });
             if (textEl) textEl.value = '';
             renderDebriefEventsList();
             if (textEl) textEl.focus();
@@ -9022,15 +9003,15 @@
 
         function applyNotesObjToDebriefModal(notes) {
             const n = notes || {};
-            activeDebriefEvents = Array.isArray(n.events) ? n.events.map(e => ({ time: e.time || '--:--', note: e.note || '' })) : [];
+            activeDebriefEvents = Array.isArray(n.events)
+                ? n.events.map(e => (typeof e === 'string' ? { note: e } : { note: e.note || '' })).filter(e => e.note)
+                : [];
             renderDebriefEventsList();
 
             const actionEl = document.getElementById('debrief-action-items');
             if (actionEl) actionEl.value = n.action_items || n.modifications_required || '';
 
-            const timeEl = document.getElementById('debrief-event-time');
             const evTextEl = document.getElementById('debrief-event-text');
-            if (timeEl) timeEl.value = '';
             if (evTextEl) evTextEl.value = '';
 
             const statusEl = document.getElementById('modal-notes-status');
@@ -9114,7 +9095,7 @@
             if (pendingText) addDebriefEvent();
             const actionVal = (document.getElementById('debrief-action-items')?.value || '').trim();
             return {
-                events: activeDebriefEvents.map(e => ({ time: e.time, note: e.note })),
+                events: activeDebriefEvents.map(e => ({ note: e.note })),
                 action_items: actionVal,
                 updated_at: activeNotesFlight && activeNotesFlight.notes ? activeNotesFlight.notes.updated_at : null
             };
@@ -14420,11 +14401,9 @@
 
             <div class="debrief-body">
                 <div>
-                    <div class="debrief-label"><span>Flight Events</span><span style="font-weight:400; text-transform:none; letter-spacing:0;">Timestamp + event note</span></div>
+                    <div class="debrief-label"><span>Flight Events</span></div>
                     <div class="debrief-event-composer">
-                        <input type="text" id="debrief-event-time" class="debrief-input debrief-time-input" placeholder="MM:SS" onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefEvent();}">
-                        <button type="button" class="debrief-btn-sm" onclick="grabDebriefPlayheadTime()" title="Use current log playhead time">NOW</button>
-                        <input type="text" id="debrief-event-text" class="debrief-input" style="flex:1;" placeholder="e.g. Left roll tendency in FBWA, pitot icing..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefEvent();}">
+                        <input type="text" id="debrief-event-text" class="debrief-input" style="flex:1;" placeholder="e.g. Slight left roll tendency in FBWA, smooth landing..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefEvent();}">
                         <button type="button" class="debrief-btn-sm" onclick="addDebriefEvent()">+ ADD</button>
                     </div>
                     <div id="debrief-events-list" class="debrief-events-list"></div>
