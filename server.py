@@ -241,28 +241,48 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                     z = parts[2]
                     x = parts[3]
                     y = parts[4].split('.')[0]
+                    req_prov = (query.get('provider', ['esri'])[0] or 'esri').strip().lower()
+                    if req_prov not in ('esri', 'google', 'google_hybrid'):
+                        req_prov = 'esri'
+                    req_mode = (query.get('mode', ['auto'])[0] or 'auto').strip().lower()
+                    req_preset = (query.get('preset', ['default'])[0] or 'default').strip()
 
-                    # Check local SITL tile cache first (high-speed offline)
+                    # Check local SITL tile cache for the requested provider first
                     tile_bytes = None
-                    if os.path.exists(LOCAL_TILE_CACHE):
-                        for prov in ['google', 'esri', 'google_hybrid']:
-                            candidate = os.path.join(LOCAL_TILE_CACHE, f"{z}_{x}_{y}_{prov}.jpg")
-                            if os.path.exists(candidate):
-                                with open(candidate, 'rb') as f:
-                                    tile_bytes = f.read()
+                    if req_mode != 'direct' and os.path.exists(LOCAL_TILE_CACHE):
+                        search_provs = [req_prov]
+                        if req_mode == 'offline':
+                            search_provs.extend(p for p in ('google', 'esri', 'google_hybrid') if p != req_prov)
+                        for prov in search_provs:
+                            candidates = [os.path.join(LOCAL_TILE_CACHE, f"{z}_{x}_{y}_{prov}.jpg")]
+                            if req_preset and req_preset != 'default':
+                                safe_preset = os.path.basename(req_preset)
+                                candidates.insert(0, os.path.join(LOCAL_TILE_CACHE, safe_preset, f"{z}_{x}_{y}_{prov}.jpg"))
+                            for candidate in candidates:
+                                if os.path.exists(candidate):
+                                    with open(candidate, 'rb') as f:
+                                        tile_bytes = f.read()
+                                    break
+                            if tile_bytes:
                                 break
 
-                    # Fast fallback if online
-                    if not tile_bytes:
+                    # Fetch online for the requested provider when not cached (unless offline-only)
+                    if not tile_bytes and req_mode != 'offline':
                         try:
-                            online_url = f"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                            mt_idx = (int(x) + int(y)) % 4
+                            if req_prov == 'google':
+                                online_url = f"https://mt{mt_idx}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}"
+                            elif req_prov == 'google_hybrid':
+                                online_url = f"https://mt{mt_idx}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}"
+                            else:
+                                online_url = f"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                             req = urllib.request.Request(online_url, headers={'User-Agent': 'Mozilla/5.0'})
                             with urllib.request.urlopen(req, timeout=4.0) as resp:
                                 if resp.status == 200:
                                     tile_bytes = resp.read()
-                                    if os.path.exists(LOCAL_TILE_CACHE):
+                                    if os.path.exists(LOCAL_TILE_CACHE) and req_mode != 'direct':
                                         try:
-                                            with open(os.path.join(LOCAL_TILE_CACHE, f"{z}_{x}_{y}_esri.jpg"), 'wb') as tf:
+                                            with open(os.path.join(LOCAL_TILE_CACHE, f"{z}_{x}_{y}_{req_prov}.jpg"), 'wb') as tf:
                                                 tf.write(tile_bytes)
                                         except Exception:
                                             pass

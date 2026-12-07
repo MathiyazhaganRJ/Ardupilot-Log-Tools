@@ -7611,10 +7611,24 @@
         }
 
         function changeMapLayer(layerKey) {
-            if (!mapInstance) return;
-            Object.values(mapLayers).forEach(layer => mapInstance.removeLayer(layer));
-            if (mapLayers[layerKey]) {
-                mapInstance.addLayer(mapLayers[layerKey]);
+            if (mapInstance) {
+                Object.values(mapLayers).forEach(layer => mapInstance.removeLayer(layer));
+                if (mapLayers[layerKey]) {
+                    mapInstance.addLayer(mapLayers[layerKey]);
+                }
+            }
+            if (layerKey === 'esri' || layerKey === 'google' || layerKey === 'google_hybrid') {
+                try { localStorage.setItem('pilot_map_provider', layerKey); } catch (e) {}
+                const sitlIframe = document.getElementById('sitl-viewer-frame');
+                if (sitlIframe && sitlIframe.contentWindow && sitlIframe.contentWindow.document) {
+                    try {
+                        const selProv = sitlIframe.contentWindow.document.getElementById('sel-map-provider');
+                        if (selProv && selProv.value !== layerKey) {
+                            selProv.value = layerKey;
+                            if (typeof selProv.onchange === 'function') selProv.onchange({ target: selProv });
+                        }
+                    } catch (e) {}
+                }
             }
         }
 
