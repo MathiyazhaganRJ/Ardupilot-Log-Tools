@@ -863,7 +863,8 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     # Payload line
     payload_toks = [(None, "Payload   : ")]
     p_items = []
-    for pn in ("MNT1_TYPE", "CAM1_TYPE", "RNGFND1_TYPE"):
+    payload_chk = ("RNGFND1_TYPE",) if mode == "pilot" else ("MNT1_TYPE", "CAM1_TYPE", "RNGFND1_TYPE")
+    for pn in payload_chk:
         if pn in curr["params"] and _pval(curr, pn) != 0:
             used_params.add(pn)
             p_items.append((pn, f"={_fmt_num(_pval(curr, pn))}"))
@@ -873,7 +874,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
                 payload_toks.append((None, ", "))
             payload_toks.append(it)
     else:
-        payload_toks.append((None, "None configured (MNT1/CAM1/RNGFND1=0)"))
+        payload_toks.append((None, "None configured (RNGFND1=0)" if mode == "pilot" else "None configured (MNT1/CAM1/RNGFND1=0)"))
     sec1_lines.append(payload_toks)
 
     # GPS / RC line
@@ -1049,28 +1050,29 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
             role = "USB Console / MAVLink2"
         sec3_lines.append([(f"SERIAL{idx}", f"  | {pv_str}     | {bv_str} | {role}")])
 
-    sec3_lines.append([(None, "")])
-    sec3_lines.append([(None, "--- Mount, Camera, Logging & Telemetry Stream Rates ---")])
-    misc_io_names = [
-        "MNT1_TYPE", "MNT1_RC_RATE", "CAM1_TYPE", "CAM1_OPTIONS",
-        "LOG_BACKEND_TYPE", "LOG_DISARMED", "LOG_BITMASK", "RSSI_TYPE", "RSSI_ANA_PIN",
-    ]
-    misc_io_present = [p for p in misc_io_names if p in curr["params"] and (_is_non_def(curr, p) or p in ("LOG_BACKEND_TYPE", "LOG_DISARMED", "MNT1_TYPE", "CAM1_TYPE", "RSSI_TYPE"))]
-    sec3_lines.extend(_format_kv_grid(curr, misc_io_present, cols=3, label_width=17, val_width=10, mark_used=used_params))
+    if mode != "pilot":
+        sec3_lines.append([(None, "")])
+        sec3_lines.append([(None, "--- Mount, Camera, Logging & Telemetry Stream Rates ---")])
+        misc_io_names = [
+            "MNT1_TYPE", "MNT1_RC_RATE", "CAM1_TYPE", "CAM1_OPTIONS",
+            "LOG_BACKEND_TYPE", "LOG_DISARMED", "LOG_BITMASK", "RSSI_TYPE", "RSSI_ANA_PIN",
+        ]
+        misc_io_present = [p for p in misc_io_names if p in curr["params"] and (_is_non_def(curr, p) or p in ("LOG_BACKEND_TYPE", "LOG_DISARMED", "MNT1_TYPE", "CAM1_TYPE", "RSSI_TYPE"))]
+        sec3_lines.extend(_format_kv_grid(curr, misc_io_present, cols=3, label_width=17, val_width=10, mark_used=used_params))
 
-    stream_names = sorted(
-        k for k in curr["params"]
-        if (k.startswith("MAV1_") or k.startswith("MAV2_") or k.startswith("SR0_") or k.startswith("SR1_") or k.startswith("SR2_"))
-        and _is_non_def(curr, k)
-    )
-    if stream_names:
-        sec3_lines.extend(_format_kv_grid(curr, stream_names, cols=3, label_width=17, val_width=8, mark_used=used_params))
+        stream_names = sorted(
+            k for k in curr["params"]
+            if (k.startswith("MAV1_") or k.startswith("MAV2_") or k.startswith("SR0_") or k.startswith("SR1_") or k.startswith("SR2_"))
+            and _is_non_def(curr, k)
+        )
+        if stream_names:
+            sec3_lines.extend(_format_kv_grid(curr, stream_names, cols=3, label_width=17, val_width=8, mark_used=used_params))
 
     sections.append({
         "num": 3,
         "id": "sec-serial",
-        "title": "SERIAL PORTS, MAVLINK STREAMS, PAYLOAD & LOGGING",
-        "subtitle": "UART protocol mapping, payload interfaces, DataFlash logging, and telemetry stream rates.",
+        "title": "SERIAL PORTS" if mode == "pilot" else "SERIAL PORTS, MAVLINK STREAMS, PAYLOAD & LOGGING",
+        "subtitle": "UART protocol mapping and baud rates." if mode == "pilot" else "UART protocol mapping, payload interfaces, DataFlash logging, and telemetry stream rates.",
         "lines": sec3_lines,
     })
 
