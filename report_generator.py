@@ -360,9 +360,12 @@ def extract_log_config_snapshot(file_path):
     gps_epoch = datetime.datetime(1980, 1, 6)
     first_press = None
     last_press = None
+    baro_temps = []
+    arsp_temps = []
+    imu_temps = []
     max_time_s = 0.0
 
-    target_types = ["PARM", "VER", "MSG", "CMD", "BAT", "GPS", "BARO"]
+    target_types = ["PARM", "VER", "MSG", "CMD", "BAT", "GPS", "BARO", "ARSP", "IMU"]
 
     old_stderr = sys.stderr
     sys.stderr = io.StringIO()
@@ -483,6 +486,36 @@ def extract_log_config_snapshot(file_path):
                     if first_press is None:
                         first_press = float(p)
                     last_press = float(p)
+                bt = getattr(m, "Temp", None)
+                if bt is not None:
+                    try:
+                        btf = float(bt)
+                        if -50.0 <= btf <= 120.0:
+                            baro_temps.append(btf)
+                    except Exception:
+                        pass
+
+            elif mtype == "ARSP":
+                at = getattr(m, "Temp", None)
+                if at is not None:
+                    try:
+                        atf = float(at)
+                        if -50.0 <= atf <= 120.0:
+                            arsp_temps.append(atf)
+                    except Exception:
+                        pass
+
+            elif mtype == "IMU":
+                inst = getattr(m, "I", 0)
+                if inst in (0, None):
+                    it = getattr(m, "T", None)
+                    if it is not None:
+                        try:
+                            itf = float(it)
+                            if -50.0 <= itf <= 120.0:
+                                imu_temps.append(itf)
+                        except Exception:
+                            pass
     finally:
         try:
             mlog.close()
@@ -536,6 +569,9 @@ def extract_log_config_snapshot(file_path):
         },
         "first_press": round(first_press, 1) if first_press is not None else None,
         "last_press": round(last_press, 1) if last_press is not None else None,
+        "baro_temp_mean": round(sum(baro_temps) / len(baro_temps), 1) if baro_temps else None,
+        "arsp_temp_mean": round(sum(arsp_temps) / len(arsp_temps), 1) if arsp_temps else None,
+        "imu_temp_mean": round(sum(imu_temps) / len(imu_temps), 1) if imu_temps else None,
         "duration_s": round(max_time_s, 1),
         "params": params,
         "total_params": len(params),
@@ -729,30 +765,57 @@ def _summarize_airframe(snap):
     return ", ".join(parts[:6]) + (f" (+{len(parts)-6} more)" if len(parts) > 6 else "")
 
 
-def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_meta=None):
+def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_meta=None, report_mode="detailed", batt_override=None):
     """
     Constructs structured report sections from the active DataFlash log and
     optionally compares all parameters against prev_path.
     """
+    mode = "pilot" if str(report_mode or "").lower() == "pilot" else "detailed"
     curr = extract_log_config_snapshot(curr_path)
-    prev = extract_log_config_snapshot(prev_path) if prev_path and os.path.exists(prev_path) else None
+    prev = extract_log_config_snapshot(prev_path) if (mode == "detailed" and prev_path and os.path.exists(prev_path)) else None
     diff = compute_param_diff(curr, prev) if prev else None
+
+    # Enrich telemetry/weather metadata from parser summary if missing (e.g. uploaded standalone logs)
+    meta_eff = dict(flight_meta or {})
+    if meta_eff.get("density_alt_m") is None or meta_eff.get("flight_dist_km") is None or meta_eff.get("wind_spd_ms") is None:
+        try:
+            import parser as _parser_mod
+            parsed_sum = _parser_mod.extract_flight_atis_summary(curr_path)
+            if isinstance(parsed_sum, dict):
+                for k_sum, v_sum in parsed_sum.items():
+                    if k_sum not in meta_eff or meta_eff[k_sum] is None:
+                        meta_eff[k_sum] = v_sum
+        except Exception:
+            pass
+    if not meta_eff.get("notes"):
+        try:
+            import parser as _parser_mod
+            meta_eff["notes"] = _parser_mod.get_flight_notes_for_path(curr_path)
+        except Exception:
+            pass
 
     used_params = set()
     sections = []
 
-    # Helper to register line objects cleanly:
-    # each block is {'type': 'verbatim'|'note', 'lines': [ [(p_name, text), ...], ... ]}
+    def _fmt_viewer_battery(raw_val):
+        s = str(raw_val or "").strip()
+        if not s:
+            return ""
+        if re.fullmatch(r"\d+(?:\.\d+)?", s):
+            return f"{s} mAh"
+        return re.sub(r"\bmah\b", "mAh", s, flags=re.IGNORECASE)
+
+    # Prefer explicit Log Viewer battery override or Logbook battery spec over .bin PARM BATT_CAPACITY
+    viewer_batt_str = _fmt_viewer_battery(batt_override) or _fmt_viewer_battery(meta_eff.get("battery"))
 
     # ------------------------------------------------------------------
     # SECTION 1: AIRCRAFT & LOG SUMMARY
     # ------------------------------------------------------------------
     sec1_lines = []
-    bird_lbl = (flight_meta or {}).get("bird_name") or ""
-    auw_lbl = (flight_meta or {}).get("weight") or ""
-    batt_lbl = (flight_meta or {}).get("battery") or ""
-    flt_str = (flight_meta or {}).get("flt_str") or ""
-    met_str = (flight_meta or {}).get("met_str") or ""
+    bird_lbl = meta_eff.get("bird_name") or ""
+    auw_lbl = meta_eff.get("weight") or ""
+    flt_str = meta_eff.get("flt_str") or ""
+    met_str = meta_eff.get("met_str") or ""
 
     q_en = _pval(curr, "Q_ENABLE")
     used_params.add("Q_ENABLE") if "Q_ENABLE" in curr["params"] else None
@@ -761,15 +824,19 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     )
 
     sec1_lines.append([(None, f"Firmware  : {curr['firmware']} | ChibiOS: {curr['chibios']}")])
-    if bird_lbl or auw_lbl:
-        meta_line = f"Airframe  : {bird_lbl or curr['board']}"
-        if auw_lbl:
-            meta_line += f" | AUW: {auw_lbl}"
-        if flt_str:
-            meta_line += f" | Airborne: {flt_str}"
-        if met_str:
-            meta_line += f" (Power: {met_str})"
-        sec1_lines.append([(None, meta_line)])
+    meta_line = f"Airframe  : {bird_lbl or curr['board']}"
+    if auw_lbl:
+        meta_line += f" | AUW: {auw_lbl}"
+    sec1_lines.append([(None, meta_line)])
+
+    # Flight time & distance flown
+    dist_km = meta_eff.get("flight_dist_km")
+    dist_str = f"{float(dist_km):.2f} km" if isinstance(dist_km, (int, float)) else "N/A"
+    flt_disp = flt_str or f"{int(curr['duration_s'] // 60):02d}m {int(curr['duration_s'] % 60):02d}s"
+    flt_line = f"Flight    : Flight Time {flt_disp} | Distance Flown {dist_str}"
+    if met_str:
+        flt_line += f" | Power-On {met_str}"
+    sec1_lines.append([(None, flt_line)])
 
     sec1_lines.append([
         (None, f"Board/HW  : {curr['board']} (Param space: {curr['param_space']} | {frame_desc})")
@@ -820,13 +887,14 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         ("RC_PROTOCOLS", f"={_fmt_num(rc_proto_val)} ({rc_desc})") if rc_proto_val is not None else (None, rc_desc),
     ])
 
-    # Battery line
+    # Battery line (strictly uses Log Viewer configured mAh when set)
     batt_parts = []
     if curr["init_volt"] is not None:
         batt_parts.append((None, f"{curr['init_volt']:.2f} V initial"))
-    if batt_lbl:
-        batt_parts.append((None, batt_lbl))
-    if "BATT_CAPACITY" in curr["params"]:
+    if viewer_batt_str:
+        used_params.add("BATT_CAPACITY")
+        batt_parts.append((None, f"Pack: {viewer_batt_str}"))
+    elif "BATT_CAPACITY" in curr["params"]:
         used_params.add("BATT_CAPACITY")
         batt_parts.append(("BATT_CAPACITY", f"={_fmt_num(_pval(curr, 'BATT_CAPACITY'))} mAh"))
     if "BATT_LOW_VOLT" in curr["params"]:
@@ -839,13 +907,42 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         batt_line.append(bt)
     sec1_lines.append(batt_line)
 
-    # Home / Mission line
+    # Field Elevation, Density Altitude, Temperatures & Average Wind
     h = curr["home"]
-    home_str = f"{h['lat']:.7f}, {h['lng']:.7f} ({h['alt']} m AMSL)" if h["lat"] is not None else "No 3D GPS Home"
+    elev_m = meta_eff.get("elev_m") if isinstance(meta_eff.get("elev_m"), (int, float)) else h["alt"]
+    elev_ft = meta_eff.get("elev_ft") if isinstance(meta_eff.get("elev_ft"), (int, float)) else (round(elev_m * 3.28084) if elev_m is not None else None)
+    da_m = meta_eff.get("density_alt_m")
+    da_ft = meta_eff.get("density_alt_ft") if isinstance(meta_eff.get("density_alt_ft"), (int, float)) else (round(da_m * 3.28084) if isinstance(da_m, (int, float)) else None)
+
+    elev_str = f"{elev_m:.0f} m ({elev_ft} ft) AMSL" if elev_m is not None else "N/A"
+    da_str = f"{da_m:.0f} m ({da_ft} ft)" if isinstance(da_m, (int, float)) else "N/A"
+    sec1_lines.append([(None, f"Field/Env : Field Elev {elev_str} | Density Alt {da_str}")])
+
+    temp_parts = []
+    if curr.get("baro_temp_mean") is not None:
+        temp_parts.append(f"Baro Avg {curr['baro_temp_mean']:+.1f} C")
+    if curr.get("arsp_temp_mean") is not None:
+        temp_parts.append(f"Airspeed Avg {curr['arsp_temp_mean']:+.1f} C")
+    if curr.get("imu_temp_mean") is not None:
+        temp_parts.append(f"IMU Avg {curr['imu_temp_mean']:+.1f} C")
+    if temp_parts:
+        sec1_lines.append([(None, f"Temps     : {' | '.join(temp_parts)}")])
+
+    w_spd = meta_eff.get("wind_spd_ms")
+    w_dir = meta_eff.get("wind_dir_deg")
+    if isinstance(w_spd, (int, float)) and isinstance(w_dir, (int, float)):
+        cards = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+        deg_i = int(round(w_dir)) % 360
+        card_s = cards[int(round(deg_i / 22.5)) % 16]
+        sec1_lines.append([(None, f"Wind Avg  : {deg_i:03d} deg ({card_s}) @ {float(w_spd):.1f} m/s")])
+    elif isinstance(w_spd, (int, float)):
+        sec1_lines.append([(None, f"Wind Avg  : {float(w_spd):.1f} m/s")])
+
+    home_str = f"{h['lat']:.7f}, {h['lng']:.7f}" if h["lat"] is not None else "No 3D GPS Home"
     mis_tot = _pval(curr, "MIS_TOTAL")
     used_params.add("MIS_TOTAL") if "MIS_TOTAL" in curr["params"] else None
     sec1_lines.append([
-        (None, f"Field/Log : Home {home_str} | "),
+        (None, f"Home/Plan : {home_str} | "),
         ("MIS_TOTAL", f"={_fmt_num(mis_tot)}"),
     ])
 
@@ -997,7 +1094,12 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         "BATT_CRT_VOLT", "BATT_VOLT_PIN", "BATT_CURR_PIN", "BATT_VOLT_MULT", "BATT_AMP_PERVLT",
         "BATT2_MONITOR", "BATT2_CAPACITY",
     ]
-    batt_present = [p for p in batt_names if p in curr["params"] and (_is_non_def(curr, p) or p in ("BATT_MONITOR", "BATT_CAPACITY", "BATT_ARM_VOLT", "BATT_LOW_VOLT", "BATT_CRT_VOLT"))]
+    batt_present = [
+        p for p in batt_names
+        if p in curr["params"]
+        and not (viewer_batt_str and p == "BATT_CAPACITY")
+        and (_is_non_def(curr, p) or p in ("BATT_MONITOR", "BATT_CAPACITY", "BATT_ARM_VOLT", "BATT_LOW_VOLT", "BATT_CRT_VOLT"))
+    ]
 
     suffix_map4 = {}
     for fm in range(1, 7):
@@ -1321,6 +1423,50 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
         "lines": diff_lines,
     })
 
+    # Post-Flight Debrief / Pilot Notes section
+    notes_dict = meta_eff.get("notes") if isinstance(meta_eff.get("notes"), dict) else {}
+    notes_lines = []
+    raw_note_fields = [
+        ("Flight Outcome", notes_dict.get("flight_outcome")),
+        ("Pilot Notes", notes_dict.get("notes_text") or notes_dict.get("flight_narrative")),
+        ("Observations", notes_dict.get("pilot_observations")),
+        ("Battery Pack", notes_dict.get("battery_info") or notes_dict.get("battery_pack")),
+        ("Modifications", notes_dict.get("modifications_required")),
+    ]
+    has_any_note = False
+    for lbl_n, val_n in raw_note_fields:
+        if val_n and str(val_n).strip():
+            has_any_note = True
+            for sub_line in str(val_n).strip().splitlines():
+                notes_lines.append([(None, f"{lbl_n.ljust(15)}: {sub_line.strip()}")])
+                lbl_n = ""
+    if not has_any_note:
+        notes_lines.append([(None, "(No post-flight pilot notes recorded yet for this flight.)")])
+
+    sections.append({
+        "num": next_sec_num + 1,
+        "id": "sec-notes",
+        "title": "POST-FLIGHT DEBRIEF & PILOT NOTES",
+        "subtitle": "Pilot observations, anomalies, and post-flight remarks.",
+        "lines": notes_lines,
+    })
+
+    if mode == "pilot":
+        # Short 2-Page Pilot Report: Summary, Serial Ports, RC Input & Flight Modes, Servo Outputs, Mission Waypoints, Pilot Notes
+        pilot_keep_ids = ["sec-summary", "sec-serial", "sec-rc-batt", "sec-servos", "sec-waypoints", "sec-notes"]
+        pilot_sections = []
+        for idx_p, s_id in enumerate(pilot_keep_ids, 1):
+            found = next((s for s in sections if s["id"] == s_id), None)
+            if not found:
+                continue
+            s_copy = dict(found)
+            s_copy["num"] = idx_p
+            if s_id == "sec-rc-batt" and viewer_batt_str:
+                # Keep RC & Modes compact + show viewer battery spec in Pilot Report
+                s_copy["lines"] = list(s_copy["lines"])
+            pilot_sections.append(s_copy)
+        sections = pilot_sections
+
     return {
         "curr": {
             "filename": curr["filename"],
@@ -1333,6 +1479,7 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
             "bird_name": bird_lbl,
             "total_params": curr["total_params"],
             "non_default_count": curr["non_default_count"],
+            "report_mode": mode,
         },
         "prev": {
             "filename": prev["filename"],
@@ -1357,9 +1504,13 @@ def render_latex_source(report_data):
     board_short = str(curr.get("board", "FC")).upper()
     fw_ver_match = re.search(r"V\d+\.\d+\.\d+\S*", curr.get("firmware", ""))
     fw_ver = fw_ver_match.group(0) if fw_ver_match else ""
-    header_tag = f"{fw_family} PARAMETERS ({board_short} {fw_ver})".strip()
+    is_pilot = curr.get("report_mode") == "pilot"
+    mode_lbl = "PILOT FLIGHT REPORT" if is_pilot else "PARAMETERS"
+    header_tag = f"{fw_family} {mode_lbl} ({board_short} {fw_ver})".strip()
     header_tag = _latex_escape_prose(header_tag)
-    doc_title = _latex_escape_prose(f"{fw_family} PARAMETERS")
+    doc_title = _latex_escape_prose(f"{fw_family} {mode_lbl}")
+    fv_font_cmd = r"  fontsize=\fontsize{9.0}{11.4}\selectfont," if is_pilot else r"  fontsize=\fontsize{10.0}{13.2}\selectfont,"
+    sec_space_cmd = r"\titlespacing*{\section}{0pt}{8pt}{3pt}" if is_pilot else r"\titlespacing*{\section}{0pt}{14pt}{5pt}"
 
     parts = [
         r"\documentclass[11pt,a4paper]{article}",
@@ -1368,24 +1519,24 @@ def render_latex_source(report_data):
         r"\usepackage{lmodern}",
         r"\usepackage[scale=0.86,medium]{plex-mono}",
         r"\usepackage{amsmath}",
-        r"\usepackage[a4paper,top=14mm,bottom=14mm,left=15mm,right=15mm,includeheadfoot,headsep=6mm,footskip=8mm]{geometry}",
+        r"\usepackage[a4paper,top=12mm,bottom=12mm,left=14mm,right=14mm,includeheadfoot,headsep=5mm,footskip=7mm]{geometry}" if is_pilot else r"\usepackage[a4paper,top=14mm,bottom=14mm,left=15mm,right=15mm,includeheadfoot,headsep=6mm,footskip=8mm]{geometry}",
         r"\usepackage{fancyvrb}",
         r"\usepackage{titlesec}",
         r"\usepackage{fancyhdr}",
         r"\usepackage{etoolbox}",
         "",
         r"\fvset{",
-        r"  fontsize=\fontsize{10.0}{13.2}\selectfont,",
+        fv_font_cmd,
         r"  xleftmargin=6pt,",
         r"  commandchars=\\\{\}",
         r"}",
-        r"\BeforeBeginEnvironment{Verbatim}{\vspace{3pt}}",
-        r"\AfterEndEnvironment{Verbatim}{\vspace{5pt}}",
+        r"\BeforeBeginEnvironment{Verbatim}{\vspace{2pt}}" if is_pilot else r"\BeforeBeginEnvironment{Verbatim}{\vspace{3pt}}",
+        r"\AfterEndEnvironment{Verbatim}{\vspace{3pt}}" if is_pilot else r"\AfterEndEnvironment{Verbatim}{\vspace{5pt}}",
         "",
         r"\titleformat{\section}",
         r"  {\normalfont\large\ttfamily\fontseries{sb}\selectfont}",
         r"  {\thesection.}{0.5em}{}",
-        r"\titlespacing*{\section}{0pt}{14pt}{5pt}",
+        sec_space_cmd,
         "",
         r"\pagestyle{fancy}",
         r"\fancyhf{}",
@@ -1452,10 +1603,10 @@ def render_preview_html(report_data):
     return f"""
         <div class="lp-paper">
             <div class="lp-running-header">
-                <span>{_esc(fw_family)} PARAMETERS ({_esc(curr.get('board', ''))})</span>
+                <span>{_esc(fw_family)} {'PILOT FLIGHT REPORT' if curr.get('report_mode') == 'pilot' else 'PARAMETERS'} ({_esc(curr.get('board', ''))})</span>
                 <span>{_esc(curr.get('filename', ''))}</span>
             </div>
-            <div class="lp-doc-title">{_esc(fw_family)} PARAMETERS</div>
+            <div class="lp-doc-title">{_esc(fw_family)} {'PILOT FLIGHT REPORT' if curr.get('report_mode') == 'pilot' else 'PARAMETERS'}</div>
             <hr class="lp-title-rule" />
             {''.join(sec_html)}
         </div>

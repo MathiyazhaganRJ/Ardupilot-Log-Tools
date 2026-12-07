@@ -5154,6 +5154,51 @@
         [data-theme="light-clean"] #modal-log-report #log-report-status {
             color: #475569;
         }
+        .lr-mode-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: #141822;
+            border: 1px solid #2a3242;
+            border-radius: 6px;
+            padding: 2px;
+            gap: 2px;
+            margin-left: auto;
+            margin-right: 12px;
+        }
+        .lr-mode-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            transition: all 0.14s ease;
+            white-space: nowrap;
+        }
+        .lr-mode-btn:hover {
+            color: #f8fafc;
+        }
+        .lr-mode-btn.active {
+            background: #16a34a;
+            color: #ffffff;
+        }
+        [data-theme="light-clean"] .lr-mode-switcher {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+        [data-theme="light-clean"] .lr-mode-btn {
+            color: #475569;
+        }
+        [data-theme="light-clean"] .lr-mode-btn:hover {
+            color: #0f172a;
+        }
+        [data-theme="light-clean"] .lr-mode-btn.active {
+            background: #16a34a;
+            color: #ffffff;
+        }
 
         /* ------------------------------------------------------------- */
         /* A4 Print Specification (@media print)                         */
@@ -14094,14 +14139,18 @@
         <div class="modal-box" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()">
             <div class="lr-header">
                 <div class="lr-title">
-                    <span>DATAFLASH PARAMETER REPORT &amp; BASELINE DIFF</span>
+                    <span id="log-report-modal-heading">PILOT FLIGHT REPORT (2-PAGE)</span>
                     <span id="log-report-header-file" style="font-size: 10.5px; color: #94a3b8; font-weight: 500; margin-left: 6px;"></span>
+                </div>
+                <div class="lr-mode-switcher" id="lr-mode-switcher">
+                    <button type="button" id="btn-report-mode-pilot" class="lr-mode-btn active" onclick="switchLogReportMode('pilot')">PILOT REPORT (2-PAGE)</button>
+                    <button type="button" id="btn-report-mode-detailed" class="lr-mode-btn" onclick="switchLogReportMode('detailed')">DETAILED REPORT (FULL)</button>
                 </div>
                 <button type="button" class="avionics-close-dot" onclick="closeLogReportModal()" title="Close (Esc)">&times;</button>
             </div>
 
             <div class="lr-toolbar">
-                <div class="lr-baseline-wrap">
+                <div class="lr-baseline-wrap" id="lr-baseline-wrap" style="display: none;">
                     <label for="log-report-baseline-select" class="lr-baseline-label">Compare Against:</label>
                     <select id="log-report-baseline-select" onchange="onLogReportBaselineChange(this.value)">
                         <option value="auto">Loading baseline logs...</option>
@@ -14142,6 +14191,70 @@
         let activeReportLogPath = '';
         let activeReportPrevPath = 'auto';
         let activeReportPreviewHtml = '';
+        let activeReportMode = 'pilot';
+
+        function getViewerBatteryOverrideForPath(targetPath) {
+            const fn = (targetPath || '').replace(/\\/g, '/').split('/').pop();
+            if (fn) {
+                try {
+                    const stored = localStorage.getItem('override_batt_cap_' + fn);
+                    if (stored && parseInt(stored, 10) > 0) return String(parseInt(stored, 10));
+                } catch(e) {}
+            }
+            const loadedName = (document.getElementById('loaded-log-name')?.textContent || '').trim();
+            if (fn && loadedName === fn && typeof activeBatteryCapacityMah === 'number' && activeBatteryCapacityMah > 0) {
+                return String(Math.round(activeBatteryCapacityMah));
+            }
+            return '';
+        }
+
+        function updateLogReportToolbarForMode(mode) {
+            const isPilot = mode === 'pilot';
+            const btnPilot = document.getElementById('btn-report-mode-pilot');
+            const btnDet = document.getElementById('btn-report-mode-detailed');
+            const heading = document.getElementById('log-report-modal-heading');
+            const baseWrap = document.getElementById('lr-baseline-wrap');
+            const jumpBar = document.getElementById('log-report-jump-bar');
+            if (btnPilot) btnPilot.classList.toggle('active', isPilot);
+            if (btnDet) btnDet.classList.toggle('active', !isPilot);
+            if (heading) heading.textContent = isPilot ? 'PILOT FLIGHT REPORT (2-PAGE)' : 'DETAILED DATAFLASH REPORT & BASELINE DIFF';
+            if (baseWrap) baseWrap.style.display = isPilot ? 'none' : 'flex';
+            if (jumpBar) {
+                if (isPilot) {
+                    jumpBar.innerHTML = `
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-summary')">Summary</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-serial')">Serial</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-rc-batt')">RC &amp; Modes</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-servos')">Servos</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-waypoints')">Waypoints</button>
+                        <button type="button" class="lr-jump-pill diff-pill" onclick="scrollToReportSection('sec-notes')">Pilot Notes</button>
+                    `;
+                } else {
+                    jumpBar.innerHTML = `
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-summary')">Summary</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-sensors')">Sensors</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-serial')">Serial</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-rc-batt')">RC/Batt</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-servos')">Servos</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-tuning')">Tuning</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-ekf3')">EKF3</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-waypoints')">Waypoints</button>
+                        <button type="button" class="lr-jump-pill" onclick="scrollToReportSection('sec-notes')">Pilot Notes</button>
+                        <button type="button" class="lr-jump-pill diff-pill" onclick="scrollToReportSection('sec-diff')">Diff vs Prev</button>
+                    `;
+                }
+            }
+        }
+
+        function switchLogReportMode(mode) {
+            const nextMode = (mode === 'detailed') ? 'detailed' : 'pilot';
+            if (activeReportMode === nextMode) return;
+            activeReportMode = nextMode;
+            updateLogReportToolbarForMode(activeReportMode);
+            if (activeReportLogPath) {
+                fetchAndRenderLogReport(activeReportLogPath, activeReportPrevPath || 'auto', activeReportMode === 'detailed');
+            }
+        }
 
         function openLogReportModal(targetPath) {
             const pathToUse = targetPath || (currentFlightData && currentFlightData.metadata ? currentFlightData.metadata.path : '');
@@ -14164,6 +14277,7 @@
                 bodyEl.innerHTML = `<div style="text-align:center; padding: 60px 20px; color: #94a3b8; font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-size: 12px;">Extracting DataFlash PARM, CMD, and computing parameter diff...</div>`;
             }
             if (statusEl) statusEl.textContent = 'Generating report...';
+            updateLogReportToolbarForMode(activeReportMode);
             if (modal) modal.style.display = 'flex';
 
             fetchAndRenderLogReport(pathToUse, 'auto', true);
@@ -14190,8 +14304,10 @@
             const folderVal = (folderInput && folderInput.value) ? folderInput.value.trim() : '';
 
             try {
-                let url = `/api/log_report_data?path=${encodeURIComponent(targetPath)}&prev_path=${encodeURIComponent(prevPath || 'auto')}`;
+                const battMah = getViewerBatteryOverrideForPath(targetPath);
+                let url = `/api/log_report_data?path=${encodeURIComponent(targetPath)}&prev_path=${encodeURIComponent(prevPath || 'auto')}&mode=${encodeURIComponent(activeReportMode)}`;
                 if (folderVal) url += `&folder=${encodeURIComponent(folderVal)}`;
+                if (battMah) url += `&batt_mah=${encodeURIComponent(battMah)}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 if (!data.success) {
@@ -14254,8 +14370,10 @@
             const folderInput = document.getElementById('sidebar-atis-folder-input') || document.getElementById('atis-folder-input');
             const folderVal = (folderInput && folderInput.value) ? folderInput.value.trim() : '';
 
-            let saveUrl = `/api/log_report_save?path=${encodeURIComponent(activeReportLogPath)}&prev_path=${encodeURIComponent(activeReportPrevPath || 'none')}&format=${encodeURIComponent(format || 'pdf')}`;
+            const battMah = getViewerBatteryOverrideForPath(activeReportLogPath);
+            let saveUrl = `/api/log_report_save?path=${encodeURIComponent(activeReportLogPath)}&prev_path=${encodeURIComponent(activeReportPrevPath || 'none')}&format=${encodeURIComponent(format || 'pdf')}&mode=${encodeURIComponent(activeReportMode)}`;
             if (folderVal) saveUrl += `&folder=${encodeURIComponent(folderVal)}`;
+            if (battMah) saveUrl += `&batt_mah=${encodeURIComponent(battMah)}`;
 
             if (format === 'pdf' && pdfBtn) {
                 pdfBtn.disabled = true;

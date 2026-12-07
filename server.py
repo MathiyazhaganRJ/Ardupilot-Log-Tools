@@ -485,6 +485,8 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
             target_path = query.get('path', [None])[0]
             prev_param = query.get('prev_path', [None])[0]
             folder = query.get('folder', [None])[0]
+            report_mode = (query.get('mode', ['detailed'])[0] or 'detailed').lower()
+            batt_mah = query.get('batt_mah', [None])[0]
             if not target_path or not os.path.exists(target_path):
                 self._send_json({'success': False, 'error': 'Missing or invalid flight log path'})
                 return
@@ -504,6 +506,8 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                     prev_path=selected_prev,
                     flight_meta=curr_meta,
                     prev_meta=prev_meta,
+                    report_mode=report_mode,
+                    batt_override=batt_mah,
                 )
                 preview_html = report_generator.render_preview_html(report_data)
                 self._send_json({
@@ -526,6 +530,8 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
             prev_param = query.get('prev_path', [None])[0]
             folder = query.get('folder', [None])[0]
             fmt = (query.get('format', ['pdf'])[0] or 'pdf').lower()
+            report_mode = (query.get('mode', ['detailed'])[0] or 'detailed').lower()
+            batt_mah = query.get('batt_mah', [None])[0]
             if not target_path or not os.path.exists(target_path):
                 self.send_error(404, "Missing or invalid flight log path")
                 return
@@ -545,16 +551,19 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                     prev_path=selected_prev,
                     flight_meta=curr_meta,
                     prev_meta=prev_meta,
+                    report_mode=report_mode,
+                    batt_override=batt_mah,
                 )
                 tex_src = report_generator.render_latex_source(report_data)
                 stem = os.path.splitext(os.path.basename(target_path))[0]
                 safe_stem = "".join(c if c.isalnum() or c in ('-', '_', ' ') else '_' for c in stem).strip() or "Flight_Log"
+                file_suffix = "Pilot_Report" if report_mode == "pilot" else "Parameters"
 
                 if fmt == 'tex':
                     payload = tex_src.encode('utf-8')
                     self.send_response(200)
                     self.send_header('Content-Type', 'text/plain; charset=utf-8')
-                    self.send_header('Content-Disposition', f'attachment; filename="{safe_stem}_Parameters.tex"')
+                    self.send_header('Content-Disposition', f'attachment; filename="{safe_stem}_{file_suffix}.tex"')
                     self.send_header('Content-Length', str(len(payload)))
                     self.end_headers()
                     self.wfile.write(payload)
@@ -562,7 +571,7 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                     pdf_bytes = report_generator.compile_latex_pdf(tex_src)
                     self.send_response(200)
                     self.send_header('Content-Type', 'application/pdf')
-                    self.send_header('Content-Disposition', f'attachment; filename="{safe_stem}_Parameters.pdf"')
+                    self.send_header('Content-Disposition', f'attachment; filename="{safe_stem}_{file_suffix}.pdf"')
                     self.send_header('Content-Length', str(len(pdf_bytes)))
                     self.end_headers()
                     self.wfile.write(pdf_bytes)
@@ -578,6 +587,8 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
             prev_param = query.get('prev_path', [None])[0]
             folder = query.get('folder', [None])[0]
             fmt = (query.get('format', ['pdf'])[0] or 'pdf').lower()
+            report_mode = (query.get('mode', ['detailed'])[0] or 'detailed').lower()
+            batt_mah = query.get('batt_mah', [None])[0]
             if not target_path or not os.path.exists(target_path):
                 self._send_json({'success': False, 'error': 'Missing or invalid flight log path'})
                 return
@@ -597,6 +608,8 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
                     prev_path=selected_prev,
                     flight_meta=curr_meta,
                     prev_meta=prev_meta,
+                    report_mode=report_mode,
+                    batt_override=batt_mah,
                 )
                 tex_src = report_generator.render_latex_source(report_data)
                 stem = os.path.splitext(os.path.basename(target_path))[0]
@@ -607,7 +620,8 @@ class LogViewerHandler(SimpleHTTPRequestHandler):
 
                 downloads_dir = os.path.join(os.path.expanduser("~"), "Downloads")
                 default_dir = downloads_dir if os.path.isdir(downloads_dir) else os.path.dirname(os.path.abspath(target_path))
-                default_name = f"{safe_stem}_Parameters.{ext}"
+                file_suffix = "Pilot_Report" if report_mode == "pilot" else "Parameters"
+                default_name = f"{safe_stem}_{file_suffix}.{ext}"
                 save_dest = organizer.pick_save_file_native(
                     title=f"Save Parameter Report (.{ext.upper()})",
                     initial_dir=default_dir,
