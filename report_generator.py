@@ -1458,10 +1458,25 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
             notes_lines.append([(None, f"{lbl_ev}: {prefix}{ev_txt}")])
             ev_idx_shown += 1
 
+    act_raw = notes_dict.get("action_items") or notes_dict.get("modifications_required")
+    if isinstance(act_raw, list):
+        act_idx = 0
+        for act in act_raw:
+            act_txt = str(act or "").strip()
+            if not act_txt:
+                continue
+            has_any_note = True
+            lbl_act = "Action Items".ljust(15) if act_idx == 0 else " " * 15
+            notes_lines.append([(None, f"{lbl_act}: - {act_txt}")])
+            act_idx += 1
+        act_raw_legacy = None
+    else:
+        act_raw_legacy = act_raw
+
     raw_note_fields = [
         ("Pilot Remarks", notes_dict.get("notes_text") or notes_dict.get("flight_narrative")),
         ("Observations", notes_dict.get("pilot_observations")),
-        ("Action Items", notes_dict.get("action_items") or notes_dict.get("modifications_required")),
+        ("Action Items", act_raw_legacy),
         ("Battery Pack", notes_dict.get("battery_info") or notes_dict.get("battery_pack")),
     ]
     for lbl_n, val_n in raw_note_fields:

@@ -8663,7 +8663,8 @@
                     const birdDisp = f.bird_name || 'Sharkee VTOL';
                     const weightDisp = f.weight || '';
                     const batteryDisp = f.battery || '';
-                    const hasNotes = !!(f.notes && ((Array.isArray(f.notes.events) && f.notes.events.length) || f.notes.action_items || f.notes.notes_text || f.notes.flight_narrative || f.notes.pilot_observations || f.notes.battery_pack || f.notes.battery_info || f.notes.modifications_required));
+                    const hasActionItems = f.notes && (Array.isArray(f.notes.action_items) ? f.notes.action_items.length > 0 : !!f.notes.action_items);
+                    const hasNotes = !!(f.notes && ((Array.isArray(f.notes.events) && f.notes.events.length) || hasActionItems || f.notes.notes_text || f.notes.flight_narrative || f.notes.pilot_observations || f.notes.battery_pack || f.notes.battery_info || f.notes.modifications_required));
 
                     html += `
                         <tr class="${isActive ? 'active-row' : ''}" data-filename="${f.filename}" onclick="onAtisRowClicked('${f.filename}')">
@@ -8964,21 +8965,30 @@
 
         let activeDebriefPath = '';
         let activeDebriefEvents = [];
+        let activeDebriefActions = [];
 
-        function renderDebriefEventsList() {
-            const listEl = document.getElementById('debrief-events-list');
+        function renderDebriefItemList(listId, items, removeFnName) {
+            const listEl = document.getElementById(listId);
             if (!listEl) return;
-            if (!activeDebriefEvents.length) {
+            if (!items.length) {
                 listEl.innerHTML = '';
                 return;
             }
-            listEl.innerHTML = activeDebriefEvents.map((ev, idx) => `
+            listEl.innerHTML = items.map((txt, idx) => `
                 <div class="debrief-event-row">
                     <span class="debrief-event-time">&bull;</span>
-                    <span class="debrief-event-note">${escapeHtml(ev.note || '')}</span>
-                    <button type="button" class="debrief-event-del" onclick="removeDebriefEvent(${idx})" title="Remove event">&times;</button>
+                    <span class="debrief-event-note">${escapeHtml(txt || '')}</span>
+                    <button type="button" class="debrief-event-del" onclick="${removeFnName}(${idx})" title="Remove item">&times;</button>
                 </div>
             `).join('');
+        }
+
+        function renderDebriefEventsList() {
+            renderDebriefItemList('debrief-events-list', activeDebriefEvents.map(e => e.note || ''), 'removeDebriefEvent');
+        }
+
+        function renderDebriefActionsList() {
+            renderDebriefItemList('debrief-actions-list', activeDebriefActions, 'removeDebriefAction');
         }
 
         function addDebriefEvent() {
@@ -8994,10 +9004,30 @@
             if (textEl) textEl.focus();
         }
 
+        function addDebriefAction() {
+            const textEl = document.getElementById('debrief-action-text');
+            const txt = (textEl?.value || '').trim();
+            if (!txt) {
+                if (textEl) textEl.focus();
+                return;
+            }
+            activeDebriefActions.push(txt);
+            if (textEl) textEl.value = '';
+            renderDebriefActionsList();
+            if (textEl) textEl.focus();
+        }
+
         function removeDebriefEvent(idx) {
             if (idx >= 0 && idx < activeDebriefEvents.length) {
                 activeDebriefEvents.splice(idx, 1);
                 renderDebriefEventsList();
+            }
+        }
+
+        function removeDebriefAction(idx) {
+            if (idx >= 0 && idx < activeDebriefActions.length) {
+                activeDebriefActions.splice(idx, 1);
+                renderDebriefActionsList();
             }
         }
 
@@ -9008,11 +9038,18 @@
                 : [];
             renderDebriefEventsList();
 
-            const actionEl = document.getElementById('debrief-action-items');
-            if (actionEl) actionEl.value = n.action_items || n.modifications_required || '';
+            const rawAct = n.action_items ?? n.modifications_required ?? [];
+            if (Array.isArray(rawAct)) {
+                activeDebriefActions = rawAct.map(a => String(a || '').trim()).filter(Boolean);
+            } else {
+                activeDebriefActions = String(rawAct || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            }
+            renderDebriefActionsList();
 
             const evTextEl = document.getElementById('debrief-event-text');
+            const actTextEl = document.getElementById('debrief-action-text');
             if (evTextEl) evTextEl.value = '';
+            if (actTextEl) actTextEl.value = '';
 
             const statusEl = document.getElementById('modal-notes-status');
             if (statusEl) {
@@ -9091,12 +9128,13 @@
         }
 
         function getFormDataAsNotes() {
-            const pendingText = (document.getElementById('debrief-event-text')?.value || '').trim();
-            if (pendingText) addDebriefEvent();
-            const actionVal = (document.getElementById('debrief-action-items')?.value || '').trim();
+            const pendingEvent = (document.getElementById('debrief-event-text')?.value || '').trim();
+            if (pendingEvent) addDebriefEvent();
+            const pendingAction = (document.getElementById('debrief-action-text')?.value || '').trim();
+            if (pendingAction) addDebriefAction();
             return {
                 events: activeDebriefEvents.map(e => ({ note: e.note })),
-                action_items: actionVal,
+                action_items: [...activeDebriefActions],
                 updated_at: activeNotesFlight && activeNotesFlight.notes ? activeNotesFlight.notes.updated_at : null
             };
         }
@@ -14411,7 +14449,11 @@
 
                 <div>
                     <div class="debrief-label"><span>Action Before Next Flight</span></div>
-                    <textarea id="debrief-action-items" class="debrief-textarea" rows="3" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()" onkeypress="event.stopPropagation()" placeholder="e.g. Re-trim elevon +2 deg, check BEC temp..."></textarea>
+                    <div class="debrief-event-composer">
+                        <input type="text" id="debrief-action-text" class="debrief-input" style="flex:1;" placeholder="e.g. Re-trim elevon +2 deg, check BEC temp..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addDebriefAction();}">
+                        <button type="button" class="debrief-btn-sm" onclick="addDebriefAction()">+ ADD</button>
+                    </div>
+                    <div id="debrief-actions-list" class="debrief-events-list"></div>
                 </div>
             </div>
 
