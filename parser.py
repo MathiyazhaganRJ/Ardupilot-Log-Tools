@@ -434,8 +434,9 @@ def parse_flight_telemetry(file_path, target_samples=8000):
             if b_temp is not None:
                 cur_baro_temp = b_temp
                 cur_temp = b_temp
-            if cur_crt == 0.0:
-                cur_crt = getattr(msg, 'CRt', cur_crt)
+            b_crt = getattr(msg, 'CRt', None)
+            if b_crt is not None:
+                cur_crt = float(b_crt)
             if cur_alt == 0.0:
                 b_alt = getattr(msg, 'Alt', None)
                 if b_alt is not None and abs(b_alt) > 0.001:
@@ -734,6 +735,23 @@ def parse_flight_telemetry(file_path, target_samples=8000):
                 alive_end = raw_records[-1]['time']
             flight_dur = max(0.0, alive_end - alive_start)
 
+    max_amsl_vals = [float(r['alt']) for r in raw_records if isinstance(r.get('alt'), (int, float))]
+    max_rel_vals = [float(r['rel_alt']) for r in raw_records if isinstance(r.get('rel_alt'), (int, float))]
+    max_amsl_m = round(max(max_amsl_vals), 1) if max_amsl_vals else round(home_elevation, 1)
+    max_rel_alt_m = round(max(max_rel_vals), 1) if max_rel_vals else 0.0
+
+    # If BARO.CRt was absent or stuck at 0 across the flight, derive smooth climb rate from altitude delta
+    if len(raw_records) > 2 and all(abs(r.get('crt', 0.0) or 0.0) < 1e-4 for r in raw_records):
+        win = min(5, max(1, len(raw_records) // 100))
+        for i in range(len(raw_records)):
+            i0 = max(0, i - win)
+            i1 = min(len(raw_records) - 1, i + win)
+            dt_v = (raw_records[i1].get('time', 0.0) or 0.0) - (raw_records[i0].get('time', 0.0) or 0.0)
+            a0 = raw_records[i0].get('rel_alt', raw_records[i0].get('alt', 0.0)) or 0.0
+            a1 = raw_records[i1].get('rel_alt', raw_records[i1].get('alt', 0.0)) or 0.0
+            if dt_v > 0.05:
+                raw_records[i]['crt'] = round((a1 - a0) / dt_v, 2)
+
     metadata = {
         'filename': os.path.basename(file_path),
         'path': file_path,
@@ -745,6 +763,8 @@ def parse_flight_telemetry(file_path, target_samples=8000):
         'airspeed_alive_start_s': round(alive_start, 1) if alive_start is not None else None,
         'airspeed_alive_end_s': round(alive_end, 1) if alive_end is not None else None,
         'field_elevation': round(home_elevation, 1),
+        'max_amsl_m': max_amsl_m,
+        'max_rel_alt_m': max_rel_alt_m,
         'total_samples': total_recs,
         'plotted_samples': len(downsampled)
     }

@@ -3863,6 +3863,77 @@
             border-color: rgba(0, 113, 227, 0.65);
             transform: translateY(-1px);
         }
+
+        /* Compact Flight Path Color Selector & Grading Legend HUD */
+        .path-color-hud {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 950;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 10px;
+            background: rgba(18, 22, 30, 0.86);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            color: #e2e8f0;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            pointer-events: auto;
+        }
+        body.light-theme .path-color-hud {
+            background: rgba(248, 250, 252, 0.92);
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+        .path-color-select {
+            background: rgba(15, 18, 24, 0.9);
+            color: #f8fafc;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+        }
+        body.light-theme .path-color-select {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        .path-color-legend {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 10px;
+        }
+        .path-grad-bar {
+            width: 110px;
+            height: 7px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .path-mode-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 9.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .path-mode-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
     </style>
     <script src="libs/three.min.js"></script>
     <script>if (typeof THREE === 'undefined') document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
@@ -4056,12 +4127,12 @@
 
     <!-- Floating Toolbar (Green Marked Active Tools) -->
     <div class="floating-toolbar">
-        <button class="toolbar-btn" id="btn-toggle-corv-mode" title="Toggle 2D Flat Satellite Map vs 3D Topography (Hotkey 'T' or 'V')">
+        <button class="toolbar-btn" id="btn-toggle-corv-mode" title="Toggle 2D Flat Satellite Map vs 3D Topography (Hotkey 'M')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m8 3 4 8 5-5 5 10H2L8 3z"></path>
             </svg>
         </button>
-        <button class="toolbar-btn" id="btn-toggle-ui" title="Toggle Flight Telemetry Panel (Hotkey 'U')">
+        <button class="toolbar-btn" id="btn-toggle-ui" title="Toggle Flight Telemetry Panel (Hotkey 'F')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -4078,7 +4149,7 @@
                 <line x1="18" y1="12" x2="22" y2="12"></line>
             </svg>
         </button>
-        <button class="toolbar-btn" id="btn-toggle-compass" title="Toggle Avionics Compass Rose">
+        <button class="toolbar-btn" id="btn-toggle-compass" title="Toggle Avionics Compass Rose (Hotkey 'C')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -4106,13 +4177,13 @@
                 <line x1="17" y1="9" x2="17" y2="15"></line>
             </svg>
         </button>
-        <button class="toolbar-btn" id="btn-toggle-graph" title="Toggle Atmosphere & Environmental Telemetry">
+        <button class="toolbar-btn" id="btn-toggle-graph" title="Toggle Atmosphere &amp; Environmental Telemetry (Hotkey 'A')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
             </svg>
         </button>
-        <button class="toolbar-btn" id="btn-toggle-eis" title="Toggle Engine & EIS Instrument (GI 275)" onclick="toggleEisWidget()">
+        <button class="toolbar-btn" id="btn-toggle-eis" title="Toggle Engine &amp; EIS Instrument (GI 275) (Hotkey 'E')" onclick="toggleEisWidget()">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="9"></circle>
                 <path d="M12 7v5l3 3"></path>
@@ -4120,12 +4191,31 @@
                 <path d="M16 12h1"></path>
             </svg>
         </button>
-        <button class="toolbar-btn" id="btn-toggle-messages" title="Toggle Autopilot Messages Log (Hotkey 'M')">
+        <button class="toolbar-btn" id="btn-toggle-messages" title="Toggle Autopilot Messages Log">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
             </svg>
             <span id="toolbar-msg-dot" class="toolbar-dot-badge" style="display:none;"></span>
         </button>
+        <button class="toolbar-btn" id="btn-close-all-tabs" title="Close All Opened Panels &amp; Tabs (Hotkey 'Q')" onclick="closeAllHudPanels()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Compact Flight Path Color Selector & Grading Map -->
+    <div id="path-color-hud" class="path-color-hud">
+        <select id="sel-path-color-mode" class="path-color-select" onchange="setFlightPathColorMode(this.value)" title="Color Flight Path By (Hotkey '4' to cycle)">
+            <option value="mode">Path: Flight Mode</option>
+            <option value="climb">Path: Climb Rate</option>
+            <option value="altitude">Path: Altitude</option>
+            <option value="speed">Path: Speed</option>
+            <option value="temp">Path: Temp</option>
+        </select>
+        <div id="path-color-legend" class="path-color-legend"></div>
     </div>
 
     <button id="btn-expand-panel" title="Expand Telemetry & Navigation Panel" style="display: none;">
@@ -8519,6 +8609,9 @@
             dots.forEach((dot, idx) => {
                 dot.classList.toggle('active', (idx + 1) === currentLxnavPage);
             });
+            if (typeof updateLxnavHUD === 'function') {
+                updateLxnavHUD();
+            }
         }
 
         function nextLxnavPage() {
@@ -8664,16 +8757,19 @@
 
             // Dial 2: Hawk Variometer (Solid Aviation Green Lift & Solid Aviation Red Sink)
             else if (currentLxnavPage === 2) {
+                const safeClimb = (typeof planeClimbRate === 'number' && isFinite(planeClimbRate)) ? planeClimbRate : 0.0;
+                const clampedClimb = Math.max(-15, Math.min(15, safeClimb));
                 const needleEl = document.getElementById('lxnav-vario-needle');
                 if (needleEl) {
                     // LXNAV Hawk dial calibrated to +/- 6 m/s scale (~30 deg per m/s)
-                    const needleAngle = Math.max(-175, Math.min(175, planeClimbRate * 30.0));
-                    needleEl.setAttribute('transform', `rotate(${needleAngle.toFixed(1)} 100 100)`);
+                    const needleAngle = Math.max(-175, Math.min(175, clampedClimb * 30.0));
+                    needleEl.removeAttribute('transform');
+                    needleEl.style.transformOrigin = '100px 100px';
                     needleEl.style.transform = `rotate(${needleAngle.toFixed(1)}deg)`;
                 }
-                const isClimbing = planeClimbRate >= 0;
+                const isClimbing = clampedClimb >= 0;
                 const climbColor = isClimbing ? '#30d158' : '#ff453a';
-                const climbStr = (isClimbing ? '+' : '') + planeClimbRate.toFixed(1);
+                const climbStr = (isClimbing ? '+' : '') + clampedClimb.toFixed(1);
 
                 const nettoEl = document.getElementById('lxnav-vario-netto');
                 if (nettoEl) {
@@ -8693,7 +8789,7 @@
                 if (varioWindEl) {
                     const wDir = hasPlaneWind ? planeWindDir : currentWindDir;
                     const wSpd = hasPlaneWind ? planeWindSpd : currentWindSpd;
-                    varioWindEl.textContent = Math.round(wDir) + '° / ' + Math.round(wSpd * 3.6) + 'km/h';
+                    varioWindEl.textContent = Math.round(wDir || 0) + '° / ' + Math.round((wSpd || 0) * 3.6) + 'km/h';
                 }
             }
         }
@@ -15988,26 +16084,100 @@
             }
         }
 
+        function closeAllHudPanels() {
+            const checkVis = (id) => {
+                const el = document.getElementById(id);
+                return el && el.style.display !== 'none' && window.getComputedStyle(el).display !== 'none';
+            };
+            const anyOpen = checkVis('ui-panel') || checkVis('lxnav-mfd-widget') || checkVis('compass-widget') ||
+                checkVis('actuators-panel') || checkVis('terrain-graph-container') || checkVis('weather-widget') ||
+                checkVis('eis-widget') || checkVis('fms-panel');
+
+            if (anyOpen) {
+                window._hudSavedPanelState = {
+                    ui: checkVis('ui-panel'),
+                    lxnav: checkVis('lxnav-mfd-widget'),
+                    compass: checkVis('compass-widget'),
+                    actuators: checkVis('actuators-panel'),
+                    env: checkVis('terrain-graph-container'),
+                    weather: checkVis('weather-widget'),
+                    eis: checkVis('eis-widget'),
+                    fms: checkVis('fms-panel')
+                };
+                if (window._hudSavedPanelState.ui && typeof toggleUiPanel === 'function') toggleUiPanel();
+                if (typeof toggleLxnavWidget === 'function') toggleLxnavWidget(false);
+                if (typeof toggleCompassWidget === 'function') toggleCompassWidget(false);
+                if (typeof toggleActuatorsPanel === 'function') toggleActuatorsPanel(false);
+                if (typeof toggleEnvPanel === 'function') toggleEnvPanel(false);
+                if (typeof toggleWeatherWidget === 'function') toggleWeatherWidget(false);
+                if (typeof toggleEisWidget === 'function') toggleEisWidget(false);
+                if (typeof toggleFmsPanel === 'function') toggleFmsPanel(false);
+                const btnAll = document.getElementById('btn-close-all-tabs');
+                if (btnAll) btnAll.classList.add('active');
+                if (typeof showTacticalAlert === 'function') showTacticalAlert('ALL PANELS CLOSED (Q TO RESTORE)', 1200);
+            } else if (window._hudSavedPanelState) {
+                const st = window._hudSavedPanelState;
+                if (st.ui && typeof toggleUiPanel === 'function') toggleUiPanel();
+                if (st.lxnav && typeof toggleLxnavWidget === 'function') toggleLxnavWidget(true);
+                if (st.compass && typeof toggleCompassWidget === 'function') toggleCompassWidget(true);
+                if (st.actuators && typeof toggleActuatorsPanel === 'function') toggleActuatorsPanel(true);
+                if (st.env && typeof toggleEnvPanel === 'function') toggleEnvPanel(true);
+                if (st.weather && typeof toggleWeatherWidget === 'function') toggleWeatherWidget(true);
+                if (st.eis && typeof toggleEisWidget === 'function') toggleEisWidget(true);
+                if (st.fms && typeof toggleFmsPanel === 'function') toggleFmsPanel(true);
+                const btnAll = document.getElementById('btn-close-all-tabs');
+                if (btnAll) btnAll.classList.remove('active');
+            }
+        }
+        window.closeAllHudPanels = closeAllHudPanels;
+
+        function handleHudShortcut(k) {
+            const key = String(k || '').toLowerCase();
+            if (key === 'c') { if (typeof toggleCompassWidget === 'function') toggleCompassWidget(); }
+            else if (key === 'e') { if (typeof toggleEisWidget === 'function') toggleEisWidget(); }
+            else if (key === 'h') { if (typeof toggleLxnavWidget === 'function') toggleLxnavWidget(); }
+            else if (key === 'w') { if (typeof toggleWaypoints === 'function') toggleWaypoints(); }
+            else if (key === 'm' || key === 'v' || key === 't') { if (typeof toggleTerrain3DMode === 'function') toggleTerrain3DMode(); }
+            else if (key === 'f') { if (typeof toggleUiPanel === 'function') toggleUiPanel(); }
+            else if (key === 'a') { if (typeof toggleEnvPanel === 'function') toggleEnvPanel(); }
+            else if (key === 'o') { if (typeof toggleActuatorsPanel === 'function') toggleActuatorsPanel(); }
+            else if (key === 'q') { closeAllHudPanels(); }
+            else if (key === '4') { if (typeof cycleFlightPathColorMode === 'function') cycleFlightPathColorMode(); }
+            else return false;
+            return true;
+        }
+        window.handleHudShortcut = handleHudShortcut;
+
         window.addEventListener('keydown', (e) => {
             if (e.key === 'F5' || (e.ctrlKey && (e.key === 'r' || e.key === 'R'))) {
                 window.location.reload();
                 return;
             }
-            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-            if (e.key === 'v' || e.key === 'V') {
-                // Toggle 2D Flat Satellite Map vs 3D Topography
-                toggleTerrain3DMode();
-            } else if (e.key === 'e' || e.key === 'E') {
-                toggleEisWidget();
-            } else if (e.key === 'c' || e.key === 'C') {
-                toggleCompassWidget();
-            } else if (e.key === 'm' || e.key === 'M') {
-                // Toggle Corv-GCS Tactical Wireframe vs Satellite Mode
-                terrainWireframeMode = !terrainWireframeMode;
-                if (typeof setTerrainWireframeMode === 'function') setTerrainWireframeMode(terrainWireframeMode);
-                const sel = document.getElementById('sel-terrain-style');
-                if (sel) sel.value = terrainWireframeMode ? 'wireframe' : 'satellite';
-            } else if (e.key === '+' || e.key === '=') {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+
+            if (e.code === 'Space' || e.key === ' ') {
+                e.preventDefault();
+                e.stopPropagation();
+                if (e.repeat) return;
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'SHORTCUT_KEY', key: ' ', code: 'Space' }, '*');
+                }
+                return;
+            }
+            const kl = String(e.key || '').toLowerCase();
+            if (['r', 'p', 'l', '1', '2', '3'].includes(kl)) {
+                e.preventDefault();
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'SHORTCUT_KEY', key: kl, code: e.code }, '*');
+                }
+                return;
+            }
+            if (handleHudShortcut(kl)) {
+                e.preventDefault();
+                return;
+            }
+            if (e.key === '+' || e.key === '=') {
                 if (cameraMode === 'corv_chase') {
                     corvChaseTargetDist = Math.max(6.0, corvChaseTargetDist * 0.82);
                 }
@@ -16015,9 +16185,6 @@
                 if (cameraMode === 'corv_chase') {
                     corvChaseTargetDist = Math.min(1200.0, corvChaseTargetDist * 1.22);
                 }
-            } else if (e.key === 't' || e.key === 'T') {
-                // Toggle 2D Flat Satellite Map vs 3D Topography
-                toggleTerrain3DMode();
             }
         });
 
@@ -16046,7 +16213,55 @@
         }
         window.calcLogSceneCoordinates = calcLogSceneCoordinates;
 
+        const PATH_COLOR_MODES = ['mode', 'climb', 'altitude', 'speed', 'temp'];
+        let activePathColorMode = localStorage.getItem('pilot_path_color_mode') || 'mode';
+        if (!PATH_COLOR_MODES.includes(activePathColorMode)) activePathColorMode = 'mode';
+
+        function _lerpColorStops(t, stops) {
+            const c = Math.max(0, Math.min(1, t));
+            for (let i = 0; i < stops.length - 1; i++) {
+                const s0 = stops[i], s1 = stops[i + 1];
+                if (c >= s0[0] && c <= s1[0]) {
+                    const f = (s1[0] === s0[0]) ? 0 : (c - s0[0]) / (s1[0] - s0[0]);
+                    const c0 = new THREE.Color(s0[1]);
+                    const c1 = new THREE.Color(s1[1]);
+                    return c0.lerp(c1, f);
+                }
+            }
+            return new THREE.Color(stops[stops.length - 1][1]);
+        }
+
+        function setFlightPathColorMode(mode, fromParent = false) {
+            activePathColorMode = PATH_COLOR_MODES.includes(mode) ? mode : 'mode';
+            try { localStorage.setItem('pilot_path_color_mode', activePathColorMode); } catch (e) {}
+            const sel = document.getElementById('sel-path-color-mode');
+            if (sel) sel.value = activePathColorMode;
+            if (Array.isArray(window._lastLogTrajForCorridor) && window._lastLogTrajForCorridor.length > 1) {
+                renderLogFlightCorridor(window._lastLogTrajForCorridor);
+            }
+            if (!fromParent && window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'PATH_COLOR_MODE', mode: activePathColorMode }, '*');
+            }
+        }
+        window.setFlightPathColorMode = setFlightPathColorMode;
+
+        function cycleFlightPathColorMode() {
+            const idx = PATH_COLOR_MODES.indexOf(activePathColorMode);
+            const next = PATH_COLOR_MODES[(idx + 1) % PATH_COLOR_MODES.length];
+            setFlightPathColorMode(next, false);
+            if (typeof showTacticalAlert === 'function') {
+                const labels = { mode: 'FLIGHT MODE', climb: 'CLIMB RATE', altitude: 'ALTITUDE', speed: 'SPEED', temp: 'TEMPERATURE' };
+                showTacticalAlert('PATH COLOR: ' + (labels[next] || next.toUpperCase()), 1300);
+            }
+        }
+        window.cycleFlightPathColorMode = cycleFlightPathColorMode;
+
         function renderLogFlightCorridor(traj) {
+            window._lastLogTrajForCorridor = traj;
+            const pathHudEl = document.getElementById('path-color-hud');
+            const selEl = document.getElementById('sel-path-color-mode');
+            if (selEl) selEl.value = activePathColorMode;
+            if (pathHudEl && traj && traj.length > 1) pathHudEl.style.display = 'flex';
             if (window.logCorridorGroup) {
                 scene.remove(window.logCorridorGroup);
                 window.logCorridorGroup.traverse(obj => {
@@ -16083,11 +16298,11 @@
 
             const rawPoints = [];
             const pointModes = [];
+            const pointRecords = [];
             for (let i = 0; i < traj.length; i++) {
                 const p = traj[i];
                 if (!p.lat || !p.lng || Math.abs(p.lat) < 0.001) continue;
                 const pos = calcLogSceneCoordinates(p.lat, p.lng, p.rel_alt, p.alt);
-
                 if (rawPoints.length > 0) {
                     const prev = rawPoints[rawPoints.length - 1];
                     const distSq = (pos.x - prev.x) * (pos.x - prev.x) + (pos.y - prev.y) * (pos.y - prev.y) + (pos.z - prev.z) * (pos.z - prev.z);
@@ -16095,6 +16310,7 @@
                 }
                 rawPoints.push(new THREE.Vector3(pos.x, pos.y, pos.z));
                 pointModes.push(p.mode || 'MANUAL');
+                pointRecords.push(p);
             }
             if (rawPoints.length < 2) return;
 
@@ -16122,14 +16338,73 @@
                 'QAUTOTUNE': new THREE.Color(0x00b4d8),
                 'QACRO': new THREE.Color(0xec4899)
             };
+            const MODE_HEX_STR = {
+                'MANUAL': '#ef4444', 'STABILIZE': '#f59e0b', 'TRAINING': '#f97316', 'ACRO': '#ec4899',
+                'FBWA': '#00d2ff', 'FBWB': '#2979ff', 'CRUISE': '#a855f7', 'AUTOTUNE': '#00b4d8',
+                'AUTO': '#30d158', 'RTL': '#f59e0b', 'LOITER': '#06b6d4', 'TAKEOFF': '#30d158',
+                'LAND': '#ff3344', 'GUIDED': '#3b82f6', 'QSTABILIZE': '#f59e0b', 'QHOVER': '#14b8a6',
+                'QLOITER': '#38bdf8', 'QLAND': '#eab308', 'QRTL': '#f97316', 'QAUTOTUNE': '#00b4d8', 'QACRO': '#ec4899'
+            };
             const defaultModeColor = new THREE.Color(0x30d158).convertSRGBToLinear();
 
-            // Build initial mode colors per raw point
+            const extractMetric = (rec) => {
+                if (activePathColorMode === 'climb') return (typeof rec.crt === 'number' && isFinite(rec.crt)) ? rec.crt : 0;
+                if (activePathColorMode === 'altitude') return (typeof rec.rel_alt === 'number') ? rec.rel_alt : (rec.alt || 0);
+                if (activePathColorMode === 'speed') return (typeof rec.tas === 'number' && rec.tas > 0.5) ? rec.tas : (rec.gs || 0);
+                if (activePathColorMode === 'temp') return (typeof rec.arsp_temp === 'number' && Math.abs(rec.arsp_temp) > 0.05) ? rec.arsp_temp : (rec.baro_temp ?? rec.temp ?? 25);
+                return 0;
+            };
+
+            let mMin = Infinity, mMax = -Infinity;
+            if (activePathColorMode !== 'mode') {
+                for (let i = 0; i < pointRecords.length; i++) {
+                    const v = extractMetric(pointRecords[i]);
+                    if (v < mMin) mMin = v;
+                    if (v > mMax) mMax = v;
+                }
+                if (activePathColorMode === 'climb') {
+                    const absLim = Math.max(2.0, Math.min(8.0, Math.max(Math.abs(mMin), Math.abs(mMax))));
+                    mMin = -absLim; mMax = absLim;
+                } else if (!isFinite(mMin) || mMax <= mMin) {
+                    mMin = 0; mMax = 1;
+                }
+            }
+
+            const CLIMB_STOPS = [[0.0, 0xef4444], [0.35, 0xf59e0b], [0.5, 0xe2e8f0], [0.68, 0x30d158], [1.0, 0x00e5ff]];
+            const HEAT_STOPS = [[0.0, 0x3b82f6], [0.28, 0x06b6d4], [0.55, 0x22c55e], [0.8, 0xf59e0b], [1.0, 0xef4444]];
+
+            // Update Compact Color Grading Legend UI
+            const legEl = document.getElementById('path-color-legend');
+            if (legEl) {
+                if (activePathColorMode === 'mode') {
+                    const seen = [];
+                    pointModes.forEach(m => { if (!seen.includes(m)) seen.push(m); });
+                    legEl.innerHTML = seen.slice(0, 6).map(m =>
+                        `<span class="path-mode-chip"><span class="path-mode-dot" style="background:${MODE_HEX_STR[m] || '#30d158'}"></span>${m}</span>`
+                    ).join('');
+                } else {
+                    const unit = activePathColorMode === 'climb' ? 'm/s' : (activePathColorMode === 'altitude' ? 'm' : (activePathColorMode === 'speed' ? 'm/s' : '°C'));
+                    const grad = activePathColorMode === 'climb'
+                        ? 'linear-gradient(90deg, #ef4444, #f59e0b, #e2e8f0, #30d158, #00e5ff)'
+                        : 'linear-gradient(90deg, #3b82f6, #06b6d4, #22c55e, #f59e0b, #ef4444)';
+                    const midVal = (mMin + mMax) * 0.5;
+                    legEl.innerHTML = `<span>${mMin.toFixed(1)}</span><span class="path-grad-bar" style="background:${grad}"></span><span>${midVal.toFixed(1)}</span><span>→ ${mMax.toFixed(1)} ${unit}</span>`;
+                }
+            }
+
+            // Build initial colors per raw point
             const rawColors = [];
             for (let i = 0; i < rawPoints.length; i++) {
-                const mode = pointModes[i] || 'MANUAL';
-                const col = MODE_THREE_COLORS[mode] || defaultModeColor;
-                rawColors.push(col.clone());
+                if (activePathColorMode === 'mode') {
+                    const mode = pointModes[i] || 'MANUAL';
+                    const col = MODE_THREE_COLORS[mode] || defaultModeColor;
+                    rawColors.push(col.clone());
+                } else {
+                    const v = extractMetric(pointRecords[i]);
+                    const t = (mMax > mMin) ? (v - mMin) / (mMax - mMin) : 0.5;
+                    const stops = (activePathColorMode === 'climb') ? CLIMB_STOPS : HEAT_STOPS;
+                    rawColors.push(_lerpColorStops(t, stops));
+                }
             }
 
             // Chaikin Quadratic B-Spline Subdivision (Curvature-Continuous Flight Track)
@@ -16325,7 +16600,8 @@
                 currentPlaneAltRel = (typeof pt.rel_alt === 'number') ? pt.rel_alt : (pt.alt - (homeAlt || 0));
                 const rawMsl = (typeof pt.alt === 'number') ? pt.alt : ((homeAlt || 0) + currentPlaneAltRel);
                 currentPlaneAltMSL = (homeAlt && homeAlt > 20.0 && rawMsl < (homeAlt - 150.0)) ? (homeAlt + currentPlaneAltRel) : rawMsl;
-                planeClimbRate = pt.crt || 0;
+                planeClimbRate = (typeof pt.crt === 'number' && isFinite(pt.crt)) ? pt.crt : 0;
+                if (typeof updateLxnavHUD === 'function') updateLxnavHUD();
 
                 // Throttled map update: Stream tiles around vehicle once every 1.5s
                 const now = Date.now();
@@ -17009,6 +17285,10 @@
                 const pt = event.data.telemetry;
                 if (!pt) return;
                 applyFlightLogTelemetry(pt, event.data.isJump || false);
+            } else if (event.data.type === 'PATH_COLOR_MODE') {
+                if (typeof setFlightPathColorMode === 'function') setFlightPathColorMode(event.data.mode, true);
+            } else if (event.data.type === 'SHORTCUT_KEY') {
+                if (typeof handleHudShortcut === 'function') handleHudShortcut(event.data.key);
             }
         });
 

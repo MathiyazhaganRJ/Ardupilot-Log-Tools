@@ -356,6 +356,7 @@ def extract_log_config_snapshot(file_path):
     home_lat = None
     home_lng = None
     home_alt = None
+    max_gps_alt = None
     gps_epoch_dt = None
     gps_epoch = datetime.datetime(1980, 1, 6)
     first_press = None
@@ -475,6 +476,8 @@ def extract_log_config_snapshot(file_path):
                         home_lat = lat
                         home_lng = lng
                         home_alt = alt
+                    if (abs(lat) > 0.001 or abs(lng) > 0.001) and (max_gps_alt is None or alt > max_gps_alt):
+                        max_gps_alt = alt
                     gwk = getattr(m, "GWk", 0)
                     gms = getattr(m, "GMS", 0)
                     if gps_epoch_dt is None and gwk > 1500:
@@ -566,6 +569,7 @@ def extract_log_config_snapshot(file_path):
             "lat": round(home_lat, 7) if home_lat is not None else None,
             "lng": round(home_lng, 7) if home_lng is not None else None,
             "alt": round(home_alt, 1) if home_alt is not None else None,
+            "max_amsl": round(max_gps_alt, 1) if max_gps_alt is not None else None,
         },
         "first_press": round(first_press, 1) if first_press is not None else None,
         "last_press": round(last_press, 1) if last_press is not None else None,
@@ -916,8 +920,10 @@ def build_report_structure(curr_path, prev_path=None, flight_meta=None, prev_met
     da_ft = meta_eff.get("density_alt_ft") if isinstance(meta_eff.get("density_alt_ft"), (int, float)) else (round(da_m * 3.28084) if isinstance(da_m, (int, float)) else None)
 
     elev_str = f"{elev_m:.0f} m ({elev_ft} ft) AMSL" if elev_m is not None else "N/A"
+    max_amsl_m = h.get("max_amsl")
+    max_amsl_part = f" | Max AMSL {max_amsl_m:.0f} m ({round(max_amsl_m * 3.28084)} ft)" if isinstance(max_amsl_m, (int, float)) else ""
     da_str = f"{da_m:.0f} m ({da_ft} ft)" if isinstance(da_m, (int, float)) else "N/A"
-    sec1_lines.append([(None, f"Field/Env : Field Elev {elev_str} | Density Alt {da_str}")])
+    sec1_lines.append([(None, f"Field/Env : Field Elev {elev_str}{max_amsl_part} | Density Alt {da_str}")])
 
     temp_parts = []
     if curr.get("baro_temp_mean") is not None:
