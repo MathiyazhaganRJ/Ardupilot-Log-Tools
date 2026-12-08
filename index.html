@@ -7843,8 +7843,11 @@
                     mMin = 0; mMax = 1;
                 }
 
-                // Group smoothed GPS points (~1200 pts max) into 14 quantized color-bucket segments so curves stay smooth and fast
-                const NUM_BINS = 14;
+                // Use ALL GPS points (zero vertex skipping) + Leaflet Canvas renderer so tracks are silky smooth & fast
+                if (!window._trackCanvasRenderer && typeof L !== 'undefined' && L.canvas) {
+                    window._trackCanvasRenderer = L.canvas({ padding: 0.5 });
+                }
+                const NUM_BINS = 16;
                 const stops = active2DPathColorMode === 'climb' ? CLIMB_RGB : HEAT_RGB;
                 const unit = active2DPathColorMode === 'climb' ? 'm/s' : (active2DPathColorMode === 'altitude' ? 'm' : (active2DPathColorMode === 'speed' ? 'm/s' : '°C'));
                 const binColors = [];
@@ -7852,14 +7855,20 @@
                     binColors.push(lerpHexStops(b / (NUM_BINS - 1), stops));
                 }
 
-                const step2d = Math.max(1, Math.floor(validRecords.length / 1200));
                 const segList = [];
                 let curSeg = null;
-                for (let idx = 0; idx < validRecords.length; idx += step2d) {
+                for (let idx = 0; idx < validRecords.length; idx++) {
                     const pt = validRecords[idx];
                     const latlng = [pt.lat, pt.lng];
+                    // Smooth +/-2 neighbor value for bin selection to prevent noisy segment chatter
+                    let vSmooth = 0, vC = 0;
+                    for (let j = Math.max(0, idx - 2); j <= Math.min(validRecords.length - 1, idx + 2); j++) {
+                        vSmooth += vals[j];
+                        vC++;
+                    }
                     const v = vals[idx];
-                    const t = Math.max(0, Math.min(1, (mMax > mMin) ? (v - mMin) / (mMax - mMin) : 0.5));
+                    const vs = vC > 0 ? (vSmooth / vC) : v;
+                    const t = Math.max(0, Math.min(1, (mMax > mMin) ? (vs - mMin) / (mMax - mMin) : 0.5));
                     const b = Math.round(t * (NUM_BINS - 1));
                     if (!curSeg || curSeg.bin !== b) {
                         if (curSeg && curSeg.pts.length > 0) curSeg.pts.push(latlng);
@@ -7874,9 +7883,9 @@
 
                 segList.forEach(seg => {
                     if (seg.pts.length >= 2) {
-                        const poly = L.polyline(seg.pts, {
-                            color: seg.color, weight: 4, opacity: 0.95, smoothFactor: 0.5
-                        }).addTo(mapInstance);
+                        const polyOpts = { color: seg.color, weight: 4, opacity: 0.95, smoothFactor: 0 };
+                        if (window._trackCanvasRenderer) polyOpts.renderer = window._trackCanvasRenderer;
+                        const poly = L.polyline(seg.pts, polyOpts).addTo(mapInstance);
                         poly.bindTooltip(`${(seg.vSum / seg.vCnt).toFixed(1)} ${unit}`, { sticky: true });
                         trackLayers.push(poly);
                     }
