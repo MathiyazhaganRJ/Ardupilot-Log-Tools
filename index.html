@@ -7793,8 +7793,24 @@
                 return 0;
             };
 
-            const CLIMB_RGB = [[0.0, [239, 68, 68]], [0.35, [245, 158, 11]], [0.5, [226, 232, 240]], [0.68, [48, 209, 88]], [1.0, [0, 229, 255]]];
-            const HEAT_RGB = [[0.0, [59, 130, 246]], [0.28, [6, 182, 212]], [0.55, [34, 197, 94]], [0.8, [245, 158, 11]], [1.0, [239, 68, 68]]];
+            const PATH_GRAD_2D = {
+                climb: {
+                    stops: [[0.0, [255, 23, 68]], [0.28, [255, 109, 0]], [0.5, [255, 214, 0]], [0.74, [0, 230, 118]], [1.0, [0, 229, 255]]],
+                    css: 'linear-gradient(90deg, #ff1744, #ff6d00, #ffd600, #00e676, #00e5ff)'
+                },
+                altitude: {
+                    stops: [[0.0, [79, 70, 229]], [0.26, [0, 229, 255]], [0.52, [34, 197, 94]], [0.78, [250, 204, 21]], [1.0, [255, 42, 109]]],
+                    css: 'linear-gradient(90deg, #4f46e5, #00e5ff, #22c55e, #facc15, #ff2a6d)'
+                },
+                speed: {
+                    stops: [[0.0, [124, 58, 237]], [0.26, [236, 72, 153]], [0.52, [249, 115, 22]], [0.78, [253, 224, 71]], [1.0, [0, 245, 212]]],
+                    css: 'linear-gradient(90deg, #7c3aed, #ec4899, #f97316, #fde047, #00f5d4)'
+                },
+                temp: {
+                    stops: [[0.0, [37, 99, 235]], [0.26, [147, 51, 234]], [0.52, [225, 29, 72]], [0.78, [249, 115, 22]], [1.0, [254, 240, 138]]],
+                    css: 'linear-gradient(90deg, #2563eb, #9333ea, #e11d48, #f97316, #fef08a)'
+                }
+            };
 
             const leg2d = document.getElementById('map-path-color-legend');
 
@@ -7851,7 +7867,8 @@
                     window._trackCanvasRenderer = L.canvas({ padding: 0.5 });
                 }
                 const NUM_BINS = 16;
-                const stops = active2DPathColorMode === 'climb' ? CLIMB_RGB : HEAT_RGB;
+                const gradSpec = PATH_GRAD_2D[active2DPathColorMode] || PATH_GRAD_2D.altitude;
+                const stops = gradSpec.stops;
                 const unit = active2DPathColorMode === 'climb' ? 'm/s' : (active2DPathColorMode === 'altitude' ? 'm' : (active2DPathColorMode === 'speed' ? 'm/s' : '°C'));
                 const binColors = [];
                 for (let b = 0; b < NUM_BINS; b++) {
@@ -7895,9 +7912,7 @@
                 });
                 if (leg2d) {
                     leg2d.style.display = 'inline-flex';
-                    const grad = active2DPathColorMode === 'climb'
-                        ? 'linear-gradient(90deg, #ef4444, #f59e0b, #e2e8f0, #30d158, #00e5ff)'
-                        : 'linear-gradient(90deg, #3b82f6, #06b6d4, #22c55e, #f59e0b, #ef4444)';
+                    const grad = gradSpec.css;
                     leg2d.innerHTML = `<span>${mMin.toFixed(1)}</span><span class="map-path-grad-bar" style="background:${grad}"></span><span>${mMax.toFixed(1)} ${unit}</span>`;
                 }
             }

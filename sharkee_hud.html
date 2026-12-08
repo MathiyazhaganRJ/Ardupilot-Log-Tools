@@ -16384,8 +16384,24 @@
                 }
             }
 
-            const CLIMB_STOPS = [[0.0, 0xef4444], [0.35, 0xf59e0b], [0.5, 0xe2e8f0], [0.68, 0x30d158], [1.0, 0x00e5ff]];
-            const HEAT_STOPS = [[0.0, 0x3b82f6], [0.28, 0x06b6d4], [0.55, 0x22c55e], [0.8, 0xf59e0b], [1.0, 0xef4444]];
+            const PATH_GRADIENTS = {
+                climb: {
+                    stops: [[0.0, 0xff1744], [0.28, 0xff6d00], [0.5, 0xffd600], [0.74, 0x00e676], [1.0, 0x00e5ff]],
+                    css: 'linear-gradient(90deg, #ff1744, #ff6d00, #ffd600, #00e676, #00e5ff)'
+                },
+                altitude: {
+                    stops: [[0.0, 0x4f46e5], [0.26, 0x00e5ff], [0.52, 0x22c55e], [0.78, 0xfacc15], [1.0, 0xff2a6d]],
+                    css: 'linear-gradient(90deg, #4f46e5, #00e5ff, #22c55e, #facc15, #ff2a6d)'
+                },
+                speed: {
+                    stops: [[0.0, 0x7c3aed], [0.26, 0xec4899], [0.52, 0xf97316], [0.78, 0xfde047], [1.0, 0x00f5d4]],
+                    css: 'linear-gradient(90deg, #7c3aed, #ec4899, #f97316, #fde047, #00f5d4)'
+                },
+                temp: {
+                    stops: [[0.0, 0x2563eb], [0.26, 0x9333ea], [0.52, 0xe11d48], [0.78, 0xf97316], [1.0, 0xfef08a]],
+                    css: 'linear-gradient(90deg, #2563eb, #9333ea, #e11d48, #f97316, #fef08a)'
+                }
+            };
 
             // Update Compact Color Grading Legend UI
             const legEl = document.getElementById('path-color-legend');
@@ -16398,9 +16414,7 @@
                     ).join('');
                 } else {
                     const unit = activePathColorMode === 'climb' ? 'm/s' : (activePathColorMode === 'altitude' ? 'm' : (activePathColorMode === 'speed' ? 'm/s' : '°C'));
-                    const grad = activePathColorMode === 'climb'
-                        ? 'linear-gradient(90deg, #ef4444, #f59e0b, #e2e8f0, #30d158, #00e5ff)'
-                        : 'linear-gradient(90deg, #3b82f6, #06b6d4, #22c55e, #f59e0b, #ef4444)';
+                    const grad = (PATH_GRADIENTS[activePathColorMode] || PATH_GRADIENTS.altitude).css;
                     const midVal = (mMin + mMax) * 0.5;
                     legEl.innerHTML = `<span>${mMin.toFixed(1)}</span><span class="path-grad-bar" style="background:${grad}"></span><span>${midVal.toFixed(1)}</span><span>→ ${mMax.toFixed(1)} ${unit}</span>`;
                 }
@@ -16408,6 +16422,7 @@
 
             // Build initial colors per raw point
             const rawColors = [];
+            const activeStops = (PATH_GRADIENTS[activePathColorMode] || PATH_GRADIENTS.altitude).stops;
             for (let i = 0; i < rawPoints.length; i++) {
                 if (activePathColorMode === 'mode') {
                     const mode = pointModes[i] || 'MANUAL';
@@ -16416,8 +16431,7 @@
                 } else {
                     const v = extractMetric(i);
                     const t = (mMax > mMin) ? (v - mMin) / (mMax - mMin) : 0.5;
-                    const stops = (activePathColorMode === 'climb') ? CLIMB_STOPS : HEAT_STOPS;
-                    rawColors.push(_lerpColorStops(t, stops));
+                    rawColors.push(_lerpColorStops(t, activeStops));
                 }
             }
 
