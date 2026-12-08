@@ -16508,31 +16508,7 @@
             flightLine.frustumCulled = false;
             window.logCorridorGroup.add(flightLine);
 
-            // 3. Periodic vertical drop pins colored by active flight mode
-            const dropStep = Math.max(25, Math.floor(rawPoints.length / 50));
-            for (let i = 0; i < rawPoints.length; i += dropStep) {
-                const pt = rawPoints[i];
-                const m = pointModes[i] || 'MANUAL';
-                const c = MODE_THREE_COLORS[m] || defaultModeColor;
 
-                const dropGeo = new THREE.BufferGeometry().setFromPoints([
-                    pt,
-                    new THREE.Vector3(pt.x, 0.1, pt.z)
-                ]);
-                const dropMat = new THREE.LineDashedMaterial({
-                    color: c,
-                    dashSize: 3,
-                    gapSize: 2,
-                    transparent: true,
-                    opacity: 0.45,
-                    depthTest: false
-                });
-                const dropLine = new THREE.Line(dropGeo, dropMat);
-                dropLine.computeLineDistances();
-                dropLine.renderOrder = 8980;
-                dropLine.frustumCulled = false;
-                window.logCorridorGroup.add(dropLine);
-            }
 
             // 4. Takeoff / Home marker
             const homeGeo = new THREE.RingGeometry(2, 6, 32);
