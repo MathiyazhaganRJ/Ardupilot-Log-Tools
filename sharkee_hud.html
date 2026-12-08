@@ -10660,28 +10660,9 @@
         }
 
         window.addEventListener('keydown', (e) => {
-            if (false) {
-                if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-                toggleSixPackPanel();
-            }
-            // Ignore when typing in input boxes
             if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
             if (e.key === 'd' || e.key === 'D') {
                 toggleDeadReckoningSim();
-            } else if (e.key === 'w' || e.key === 'W') {
-                toggleWaypoints();
-            } else if (e.key === 't' || e.key === 'T') {
-                toggleFlightTrack();
-            } else if (e.key === 'm' || e.key === 'M') {
-                toggleMessagesTab();
-            } else if (e.key === 'u' || e.key === 'U') {
-                toggleUiPanel();
-            } else if (e.key === 'h' || e.key === 'H') {
-                toggleLxnavWidget();
-            } else if (e.key === 'e' || e.key === 'E') {
-                toggleEisWidget();
-            } else if (e.key === 'o' || e.key === 'O') {
-                toggleActuatorsPanel();
             } else if (e.key === '[' || e.key === '{') {
                 prevLxnavPage();
             } else if (e.key === ']' || e.key === '}') {
@@ -16347,8 +16328,20 @@
             };
             const defaultModeColor = new THREE.Color(0x30d158).convertSRGBToLinear();
 
-            const extractMetric = (rec) => {
-                if (activePathColorMode === 'climb') return (typeof rec.crt === 'number' && isFinite(rec.crt)) ? rec.crt : 0;
+            const hasRealCrt = pointRecords.some(r => typeof r.crt === 'number' && isFinite(r.crt) && Math.abs(r.crt) > 0.15);
+            const extractMetric = (idx) => {
+                const rec = pointRecords[idx];
+                if (activePathColorMode === 'climb') {
+                    if (hasRealCrt && typeof rec.crt === 'number' && isFinite(rec.crt)) {
+                        return Math.max(-25, Math.min(25, rec.crt));
+                    }
+                    const i0 = Math.max(0, idx - 2);
+                    const i1 = Math.min(pointRecords.length - 1, idx + 2);
+                    const dt = (pointRecords[i1].time || 0) - (pointRecords[i0].time || 0);
+                    const a0 = (typeof pointRecords[i0].rel_alt === 'number') ? pointRecords[i0].rel_alt : (pointRecords[i0].alt || 0);
+                    const a1 = (typeof pointRecords[i1].rel_alt === 'number') ? pointRecords[i1].rel_alt : (pointRecords[i1].alt || 0);
+                    return (dt > 0.05) ? Math.max(-25, Math.min(25, (a1 - a0) / dt)) : 0;
+                }
                 if (activePathColorMode === 'altitude') return (typeof rec.rel_alt === 'number') ? rec.rel_alt : (rec.alt || 0);
                 if (activePathColorMode === 'speed') return (typeof rec.tas === 'number' && rec.tas > 0.5) ? rec.tas : (rec.gs || 0);
                 if (activePathColorMode === 'temp') return (typeof rec.arsp_temp === 'number' && Math.abs(rec.arsp_temp) > 0.05) ? rec.arsp_temp : (rec.baro_temp ?? rec.temp ?? 25);
@@ -16357,13 +16350,17 @@
 
             let mMin = Infinity, mMax = -Infinity;
             if (activePathColorMode !== 'mode') {
+                const vals = [];
                 for (let i = 0; i < pointRecords.length; i++) {
-                    const v = extractMetric(pointRecords[i]);
+                    const v = extractMetric(i);
+                    vals.push(v);
                     if (v < mMin) mMin = v;
                     if (v > mMax) mMax = v;
                 }
                 if (activePathColorMode === 'climb') {
-                    const absLim = Math.max(2.0, Math.min(8.0, Math.max(Math.abs(mMin), Math.abs(mMax))));
+                    const absSorted = vals.map(v => Math.abs(v)).sort((a, b) => a - b);
+                    const p95 = absSorted[Math.min(absSorted.length - 1, Math.floor(absSorted.length * 0.95))] || 2.0;
+                    const absLim = Math.max(1.5, Math.min(5.0, p95));
                     mMin = -absLim; mMax = absLim;
                 } else if (!isFinite(mMin) || mMax <= mMin) {
                     mMin = 0; mMax = 1;
@@ -16400,7 +16397,7 @@
                     const col = MODE_THREE_COLORS[mode] || defaultModeColor;
                     rawColors.push(col.clone());
                 } else {
-                    const v = extractMetric(pointRecords[i]);
+                    const v = extractMetric(i);
                     const t = (mMax > mMin) ? (v - mMin) / (mMax - mMin) : 0.5;
                     const stops = (activePathColorMode === 'climb') ? CLIMB_STOPS : HEAT_STOPS;
                     rawColors.push(_lerpColorStops(t, stops));
