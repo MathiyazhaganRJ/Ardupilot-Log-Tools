@@ -16065,27 +16065,43 @@
             }
         }
 
-        function closeAllHudPanels() {
+        function hasAnyHudPanelOpen() {
             const checkVis = (id) => {
                 const el = document.getElementById(id);
                 return el && el.style.display !== 'none' && window.getComputedStyle(el).display !== 'none';
             };
-            const anyOpen = checkVis('ui-panel') || checkVis('lxnav-mfd-widget') || checkVis('compass-widget') ||
+            return checkVis('ui-panel') || checkVis('lxnav-mfd-widget') || checkVis('compass-widget') ||
                 checkVis('actuators-panel') || checkVis('terrain-graph-container') || checkVis('weather-widget') ||
                 checkVis('eis-widget') || checkVis('fms-panel');
+        }
+        window.hasAnyHudPanelOpen = hasAnyHudPanelOpen;
 
-            if (anyOpen) {
-                window._hudSavedPanelState = {
-                    ui: checkVis('ui-panel'),
-                    lxnav: checkVis('lxnav-mfd-widget'),
-                    compass: checkVis('compass-widget'),
-                    actuators: checkVis('actuators-panel'),
-                    env: checkVis('terrain-graph-container'),
-                    weather: checkVis('weather-widget'),
-                    eis: checkVis('eis-widget'),
-                    fms: checkVis('fms-panel')
-                };
-                if (window._hudSavedPanelState.ui && typeof toggleUiPanel === 'function') toggleUiPanel();
+        function closeAllHudPanels(fromParent = false, forceClose = undefined) {
+            if (!fromParent && window.parent && window.parent !== window) {
+                window.parent.postMessage({ type: 'CLOSE_ALL_TABS' }, '*');
+                return;
+            }
+            const checkVis = (id) => {
+                const el = document.getElementById(id);
+                return el && el.style.display !== 'none' && window.getComputedStyle(el).display !== 'none';
+            };
+            const anyOpen = hasAnyHudPanelOpen();
+            const shouldClose = (forceClose !== undefined) ? !!forceClose : anyOpen;
+
+            if (shouldClose) {
+                if (anyOpen) {
+                    window._hudSavedPanelState = {
+                        ui: checkVis('ui-panel'),
+                        lxnav: checkVis('lxnav-mfd-widget'),
+                        compass: checkVis('compass-widget'),
+                        actuators: checkVis('actuators-panel'),
+                        env: checkVis('terrain-graph-container'),
+                        weather: checkVis('weather-widget'),
+                        eis: checkVis('eis-widget'),
+                        fms: checkVis('fms-panel')
+                    };
+                }
+                if (checkVis('ui-panel') && typeof toggleUiPanel === 'function') toggleUiPanel();
                 if (typeof toggleLxnavWidget === 'function') toggleLxnavWidget(false);
                 if (typeof toggleCompassWidget === 'function') toggleCompassWidget(false);
                 if (typeof toggleActuatorsPanel === 'function') toggleActuatorsPanel(false);
@@ -16098,7 +16114,7 @@
                 if (typeof showTacticalAlert === 'function') showTacticalAlert('ALL PANELS CLOSED (Q TO RESTORE)', 1200);
             } else if (window._hudSavedPanelState) {
                 const st = window._hudSavedPanelState;
-                if (st.ui && typeof toggleUiPanel === 'function') toggleUiPanel();
+                if (st.ui && !checkVis('ui-panel') && typeof toggleUiPanel === 'function') toggleUiPanel();
                 if (st.lxnav && typeof toggleLxnavWidget === 'function') toggleLxnavWidget(true);
                 if (st.compass && typeof toggleCompassWidget === 'function') toggleCompassWidget(true);
                 if (st.actuators && typeof toggleActuatorsPanel === 'function') toggleActuatorsPanel(true);

@@ -6830,7 +6830,7 @@
             </div>
 
             <!-- Telemetry Channels Toggle Button -->
-            <button class="aero-btn-switch active" id="btn-toggle-sidebar" onclick="toggleSidebar()" title="Toggle Telemetry Channels & Signal Tree">
+            <button class="aero-btn-switch" id="btn-toggle-sidebar" onclick="toggleSidebar()" title="Toggle Telemetry Channels &amp; Signal Tree">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                     <line x1="9" y1="3" x2="9" y2="21"></line>
@@ -6934,7 +6934,7 @@
 
         <!-- Left Sidebar: UAV Log Viewer Message & Field Selector -->
                 <!-- Left Sidebar: Telemetry Matrix & Channel Selector -->
-        <div id="sidebar">
+        <div id="sidebar" style="display: none;">
             <!-- Single-Log Telemetry Content (Active in SITL / Map Mode) -->
             <div id="sidebar-telemetry-content" style="display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;">
             <!-- Current File & Action Buttons -->
@@ -7985,7 +7985,7 @@
         let atisFilterQuery = '';
         let activeAtisFlight = null;
         let currentActiveViewMode = 'sitl';
-        let telemetrySidebarOpenPref = true;
+        let telemetrySidebarOpenPref = false;
         let logbookFiltersOpenPref = false;
 
         // View Mode Switcher (SITL Visualizer vs 2D Satellite Map vs ATIS Fleet Database)
@@ -12450,6 +12450,42 @@
             }
         }
 
+        let _savedCloseAllWorkspaceState = null;
+
+        function closeAllWorkspaceTabs() {
+            const sidebar = document.getElementById('sidebar');
+            const isSidebarOpen = sidebar && sidebar.style.display !== 'none' && getComputedStyle(sidebar).display !== 'none';
+            const msgsDrawer = document.getElementById('messages-drawer');
+            const isMsgsOpen = msgsDrawer && msgsDrawer.classList.contains('open');
+            const sitlIframe = document.getElementById('sitl-viewer-frame');
+            const hudHasOpen = (sitlIframe && sitlIframe.contentWindow && typeof sitlIframe.contentWindow.hasAnyHudPanelOpen === 'function')
+                ? sitlIframe.contentWindow.hasAnyHudPanelOpen()
+                : false;
+
+            if (isSidebarOpen || isPlotVisible || isMsgsOpen || hudHasOpen) {
+                _savedCloseAllWorkspaceState = {
+                    sidebar: isSidebarOpen,
+                    plot: !!isPlotVisible,
+                    msgs: isMsgsOpen
+                };
+                if (isSidebarOpen && typeof toggleSidebar === 'function') toggleSidebar();
+                if (isPlotVisible && typeof setPlotVisibility === 'function') setPlotVisibility(false);
+                if (isMsgsOpen && typeof toggleMessagesDrawer === 'function') toggleMessagesDrawer();
+                if (sitlIframe && sitlIframe.contentWindow && typeof sitlIframe.contentWindow.closeAllHudPanels === 'function') {
+                    sitlIframe.contentWindow.closeAllHudPanels(true, true);
+                }
+            } else if (_savedCloseAllWorkspaceState) {
+                const st = _savedCloseAllWorkspaceState;
+                if (st.sidebar && typeof toggleSidebar === 'function') toggleSidebar();
+                if (st.plot && typeof setPlotVisibility === 'function') setPlotVisibility(true);
+                if (st.msgs && typeof toggleMessagesDrawer === 'function') toggleMessagesDrawer();
+                if (sitlIframe && sitlIframe.contentWindow && typeof sitlIframe.contentWindow.closeAllHudPanels === 'function') {
+                    sitlIframe.contentWindow.closeAllHudPanels(true, false);
+                }
+                _savedCloseAllWorkspaceState = null;
+            }
+        }
+
         function handleGlobalShortcutKey(rawKey, rawCode) {
             if (rawCode === 'Space' || rawKey === ' ') {
                 if (typeof toggleReplayPlayback === 'function') toggleReplayPlayback();
@@ -12459,10 +12495,11 @@
             if (k === 'r') { if (typeof openLogReportModal === 'function') openLogReportModal(); return true; }
             if (k === 'p') { if (typeof openParametersModal === 'function') openParametersModal(); return true; }
             if (k === 'l') { if (typeof toggleDarkLightMode === 'function') toggleDarkLightMode(); return true; }
+            if (k === 'q') { closeAllWorkspaceTabs(); return true; }
             if (k === '1') { if (typeof setViewMode === 'function') setViewMode('sitl'); return true; }
             if (k === '2') { if (typeof setViewMode === 'function') setViewMode('map'); return true; }
             if (k === '3') { if (typeof setViewMode === 'function') setViewMode('atis'); return true; }
-            if (['c', 'e', 'h', 'w', 'm', 'f', 'a', 'o', 'q', '4'].includes(k)) {
+            if (['c', 'e', 'h', 'w', 'm', 'f', 'a', 'o', '4'].includes(k)) {
                 if (k === '4' && currentActiveViewMode === 'map') {
                     const idx = VALID_PATH_COLOR_MODES.indexOf(active2DPathColorMode);
                     set2DPathColorMode(VALID_PATH_COLOR_MODES[(idx + 1) % VALID_PATH_COLOR_MODES.length]);
@@ -12485,6 +12522,8 @@
             if (!event.data) return;
             if (event.data.type === 'PATH_COLOR_MODE') {
                 set2DPathColorMode(event.data.mode, true);
+            } else if (event.data.type === 'CLOSE_ALL_TABS') {
+                closeAllWorkspaceTabs();
             } else if (event.data.type === 'SHORTCUT_KEY') {
                 handleGlobalShortcutKey(event.data.key, event.data.code);
             }
