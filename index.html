@@ -2781,6 +2781,38 @@
             color: #ffffff;
         }
 
+        /* Filleted Floating Top Header & Bottom Playback Bar */
+        body {
+            display: flex !important;
+            flex-direction: column !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+        }
+        header {
+            margin: 8px 8px 0 8px !important;
+            border: 1px solid #242a36 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42) !important;
+        }
+        #workspace {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            height: auto !important;
+        }
+        #bottom-playback-bar {
+            margin: 0 8px 8px 8px !important;
+            border: 1px solid #242a36 !important;
+            border-radius: 12px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42) !important;
+            overflow: hidden !important;
+            flex-shrink: 0 !important;
+        }
+        [data-theme="light-clean"] header,
+        [data-theme="light-clean"] #bottom-playback-bar {
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
+        }
+
         /* Premium Solid-Canvas + Floating Filleted Rectangular Cards */
         body {
             background: #07090d !important;
@@ -7138,8 +7170,6 @@
                 <span id="meta-dur" class="aero-meta-item" title="Mission Elapsed Time (Total Session Duration)">MET: ---</span>
                 <span class="aero-meta-sep">|</span>
                 <span id="meta-flight-time" class="aero-meta-item" title="Airborne Flight Time (From Airspeed Alive to Touchdown)">FLT: ---</span>
-                <span class="aero-meta-sep">|</span>
-                <span id="meta-max-amsl" class="aero-meta-item" title="Maximum AMSL Altitude Reached">MAX AMSL: ---</span>
             </div>
         </div>
 
