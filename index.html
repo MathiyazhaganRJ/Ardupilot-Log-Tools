@@ -2806,15 +2806,22 @@
             overflow: hidden !important;
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
         }
-        #bottom-view {
+        #lower-viewports-wrapper {
             border: 1px solid #242a36 !important;
             border-radius: 12px !important;
             overflow: hidden !important;
+            isolation: isolate !important;
+            clip-path: inset(0 round 12px) !important;
             box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;
+            background: transparent !important;
         }
-        #sitl-pane, #map-pane, #atis-pane {
-            border-radius: 12px !important;
+        #sitl-pane, #sitl-viewer-frame, #map-pane, #atis-pane {
+            border-radius: 11px !important;
             overflow: hidden !important;
+            clip-path: inset(0 round 11px) !important;
+        }
+        #map-pane {
+            background: transparent !important;
         }
         [data-theme="light-clean"] body,
         [data-theme="light-clean"] #workspace {
@@ -2822,7 +2829,7 @@
         }
         [data-theme="light-clean"] #sidebar,
         [data-theme="light-clean"] #plot-container,
-        [data-theme="light-clean"] #bottom-view {
+        [data-theme="light-clean"] #lower-viewports-wrapper {
             border-color: #cbd5e1 !important;
             box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08) !important;
         }
