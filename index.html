@@ -2779,6 +2779,52 @@
             color: #ffffff;
         }
 
+        /* ArduPilot Log Organizer Light Mode Support & Filleted Cards */
+        #organizer-modal .modal-box {
+            border-radius: 12px !important;
+        }
+        [data-theme="light-clean"] #organizer-modal .modal-box {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16) !important;
+        }
+        [data-theme="light-clean"] #organizer-modal .modal-title {
+            border-bottom-color: #e2e8f0 !important;
+        }
+        [data-theme="light-clean"] #organizer-modal .modal-title span {
+            color: #0f172a !important;
+        }
+        [data-theme="light-clean"] #organizer-modal .modal-box > div[style*="background: #090a0c"],
+        [data-theme="light-clean"] #organizer-modal .modal-box div[style*="background: #090a0c"] {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+            border-radius: 10px !important;
+        }
+        [data-theme="light-clean"] #organizer-modal label,
+        [data-theme="light-clean"] #organizer-modal label span {
+            color: #334155 !important;
+        }
+        [data-theme="light-clean"] #organizer-modal input.modal-input,
+        [data-theme="light-clean"] #organizer-modal select.uav-axis-select,
+        [data-theme="light-clean"] #organizer-modal #org-tree-source,
+        [data-theme="light-clean"] #organizer-modal #org-tree-dest,
+        [data-theme="light-clean"] #organizer-modal #org-activity-list {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        [data-theme="light-clean"] #organizer-modal #org-cnt-total {
+            color: #0f172a !important;
+        }
+        [data-theme="light-clean"] #organizer-modal #org-footer-status {
+            color: #475569 !important;
+        }
+        [data-theme="light-clean"] #organizer-modal div[style*="background: #1a1c22"] {
+            background: #e2e8f0 !important;
+        }
+
         /* Filleted Floating Top Header & Bottom Playback Bar */
         body {
             display: flex !important;
@@ -11495,7 +11541,57 @@
             'XKF5': 'EKF3 Sensor Switch Innovations',
             'XKFS': 'EKF3 Sensor Selection State',
             'XKQ': 'EKF3 Quaternion State Vector',
-            'XKT': 'EKF3 Timing Statistics'
+            'XKT': 'EKF3 Timing Statistics',
+            'XKTV': 'EKF3 Terrain & Velocity State',
+            'XKFD': 'EKF3 Body Frame Innovation Data',
+            'XKV1': 'EKF3 Velocity Variance Data',
+            'XKV2': 'EKF3 Position Variance Data',
+            'XKY0': 'EKF3 Yaw Estimator Data',
+            'XKY1': 'EKF3 Yaw Innovations',
+            'ADSB': 'ADS-B detected traffic telemetry',
+            'AIS1': 'AIS marine traffic telemetry',
+            'ATSC': 'Auto-tuning step scale calibration',
+            'BCN': 'Beacon positioning rangefinder data',
+            'BCL': 'Battery cell-level voltages',
+            'CAM': 'Camera shutter trigger event',
+            'CAM1': 'Camera shutter trigger event',
+            'DCM': 'DCM Estimator Data',
+            'DMS': 'DataFlash logging statistics',
+            'DU32': 'Bitmask state variables',
+            'FENCE': 'Geofence breach and vertex telemetry',
+            'FMT': 'Message format definitions',
+            'FMTU': 'Message unit and multiplier definitions',
+            'GUID': 'Guided mode target position/velocity',
+            'ISBD': 'Inertial sensor raw FFT data',
+            'ISBH': 'Inertial sensor FFT batch header',
+            'LOG': 'Onboard DataFlash file metadata',
+            'MNT1': "Mount desired and actual roll, pitch, yaw",
+            'MULT': 'Message field multiplier table',
+            'OF': 'Optical flow sensor telemetry',
+            'PIDS': 'Steering rate PID information',
+            'PRX': 'Proximity obstacle distance data',
+            'PSCE': 'East position controller dynamics',
+            'PSCN': 'North position controller dynamics',
+            'PSCZ': 'Vertical position controller dynamics',
+            'RAD': 'Telemetry radio link diagnostics',
+            'RALY': 'Rally point coordinates',
+            'RPM': 'Rotor / Engine RPM telemetry',
+            'RSSI': 'Receiver signal strength indicator',
+            'SBRM': 'Servo/SBUS raw frame telemetry',
+            'SIDD': 'System Identification input data',
+            'SIDS': 'System Identification state',
+            'SIM2': 'Extended simulator state telemetry',
+            'SRTL': 'SmartRTL path points',
+            'TECS': 'Total Energy Control System telemetry',
+            'TRIG': 'Camera trigger timestamp & coordinates',
+            'UBX1': 'u-blox GPS receiver diagnostics 1',
+            'UBX2': 'u-blox GPS receiver diagnostics 2',
+            'UBX3': 'u-blox GPS receiver SV status',
+            'UNIT': 'Message field unit definitions',
+            'VISO': 'Visual odometry telemetry',
+            'WENC': 'Wheel encoder odometry',
+            'WINC': 'Winch controller telemetry',
+            'WIND': 'Estimated wind speed and direction'
         };
 
         function toggleUavSection(contentId, headerEl) {
@@ -11742,7 +11838,8 @@
                 node.dataset.msg = msgName;
 
                 const baseName = msgName.replace(/\[.*\]/, '');
-                const desc = ARDUPILOT_MSG_DESCRIPTIONS[msgName] || ARDUPILOT_MSG_DESCRIPTIONS[baseName] || '';
+                const alphaBase = baseName.replace(/[0-9]+$/, '');
+                const desc = ARDUPILOT_MSG_DESCRIPTIONS[msgName] || ARDUPILOT_MSG_DESCRIPTIONS[baseName] || ARDUPILOT_MSG_DESCRIPTIONS[alphaBase] || '';
                 node.dataset.desc = desc;
                 const safeDesc = desc ? desc.replace(/"/g, '&quot;') : msgName;
                 const header = document.createElement('div');
