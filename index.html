@@ -7228,7 +7228,7 @@
             </button>
 
             <!-- Graph Toggle Button -->
-            <button class="aero-btn-graph" id="btn-toggle-plot-layout" onclick="togglePlotVisibility()" title="Toggle Graph">
+            <button class="aero-btn-graph" id="btn-toggle-plot-layout" onclick="onGraphIconClick()" ondblclick="onGraphIconDblClick()" title="Click: Toggle Graph | Double-click: Full Screen Graph">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                 </svg>
@@ -10334,9 +10334,13 @@
             }
         }
 
-        // Full Screen Map vs Split Plot Layout Controller
+        // Full Screen Map vs Split Plot vs Full Screen Graph Layout Controller
+        let isPlotFullscreen = false;
+        let _graphBtnClickTimer = null;
+
         function setPlotVisibility(show) {
             isPlotVisible = show;
+            if (!show) isPlotFullscreen = false;
             const plotContainer = document.getElementById('plot-container');
             const lowerWrapper = document.getElementById('lower-viewports-wrapper');
             const toggleBtn = document.getElementById('btn-toggle-plot-layout');
@@ -10345,32 +10349,41 @@
                 if (plotContainer) {
                     plotContainer.classList.remove('collapsed');
                     plotContainer.style.display = 'flex';
-                    plotContainer.style.height = '48%';
+                    plotContainer.style.flex = isPlotFullscreen ? '1 1 auto' : '';
+                    plotContainer.style.height = isPlotFullscreen ? '100%' : '48%';
                 }
                 if (lowerWrapper) {
-                    lowerWrapper.classList.remove('fullscreen');
-                    lowerWrapper.style.height = '52%';
+                    if (isPlotFullscreen) {
+                        lowerWrapper.style.display = 'none';
+                    } else {
+                        lowerWrapper.style.display = '';
+                        lowerWrapper.classList.remove('fullscreen');
+                        lowerWrapper.style.height = '52%';
+                    }
                 }
                 if (toggleBtn) toggleBtn.classList.add('active');
                 setTimeout(() => {
                     Plotly.Plots.resize('main-plot');
-                    if (typeof map !== 'undefined' && map && map.invalidateSize) {
-                        map.invalidateSize();
+                    if (typeof updatePlotCursor === 'function') updatePlotCursor(currentTimeCursor, true);
+                    if (!isPlotFullscreen && typeof mapInstance !== 'undefined' && mapInstance && mapInstance.invalidateSize) {
+                        mapInstance.invalidateSize();
                     }
                 }, 180);
             } else {
                 if (plotContainer) {
                     plotContainer.classList.add('collapsed');
                     plotContainer.style.display = 'none';
+                    plotContainer.style.flex = '';
                 }
                 if (lowerWrapper) {
+                    lowerWrapper.style.display = '';
                     lowerWrapper.classList.add('fullscreen');
                     lowerWrapper.style.height = '100%';
                 }
                 if (toggleBtn) toggleBtn.classList.remove('active');
                 setTimeout(() => {
-                    if (typeof map !== 'undefined' && map && map.invalidateSize) {
-                        map.invalidateSize();
+                    if (typeof mapInstance !== 'undefined' && mapInstance && mapInstance.invalidateSize) {
+                        mapInstance.invalidateSize();
                     }
                 }, 180);
             }
@@ -10382,8 +10395,35 @@
                 const presetSel = document.getElementById('preset-select');
                 if (presetSel) presetSel.value = 'efficiency';
             } else {
+                isPlotFullscreen = false;
                 setPlotVisibility(!isPlotVisible);
             }
+        }
+
+        function togglePlotFullscreen() {
+            if (activeFields.length === 0) {
+                applyPreset('efficiency');
+                const presetSel = document.getElementById('preset-select');
+                if (presetSel) presetSel.value = 'efficiency';
+            }
+            isPlotFullscreen = !isPlotFullscreen;
+            setPlotVisibility(true);
+        }
+
+        function onGraphIconClick() {
+            if (_graphBtnClickTimer) clearTimeout(_graphBtnClickTimer);
+            _graphBtnClickTimer = setTimeout(() => {
+                _graphBtnClickTimer = null;
+                togglePlotVisibility();
+            }, 210);
+        }
+
+        function onGraphIconDblClick() {
+            if (_graphBtnClickTimer) {
+                clearTimeout(_graphBtnClickTimer);
+                _graphBtnClickTimer = null;
+            }
+            togglePlotFullscreen();
         }
 
         function resizeAllAtisCharts() {
