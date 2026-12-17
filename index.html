@@ -12974,6 +12974,9 @@
             } else {
                 autoScalePlotAxes(null, null);
             }
+            if (isPlotVisible && typeof updatePlotCursor === 'function') {
+                requestAnimationFrame(() => updatePlotCursor(currentTimeCursor, true));
+            }
         }
 
         function getInterpolatedTelemetry(timeSec) {
@@ -13306,26 +13309,39 @@
                 const curMax = Math.max(xa.range[0], xa.range[1]);
                 const span = Math.max(2, curMax - curMin);
                 const maxDur = flightMaxTime || curMax;
-                if (span < maxDur * 0.98 && (t < curMin + span * 0.2 || t > curMax - span * 0.2) && (nowMs - _lastFollowRelayoutMs > 150)) {
+                if (span < maxDur * 0.98 && (t < curMin + span * 0.25 || t > curMax - span * 0.25) && (nowMs - _lastFollowRelayoutMs > 80)) {
                     let w0 = Math.max(0, t - span * 0.5);
                     let w1 = Math.min(maxDur, w0 + span);
                     if (w1 - w0 < span) w0 = Math.max(0, w1 - span);
                     _lastFollowRelayoutMs = nowMs;
                     _isFollowRelayout = true;
-                    Promise.resolve(Plotly.relayout('main-plot', { 'xaxis.range': [w0, w1] })).finally(() => { _isFollowRelayout = false; });
+                    Promise.resolve(Plotly.relayout('main-plot', { 'xaxis.range': [w0, w1] })).finally(() => {
+                        _isFollowRelayout = false;
+                        updatePlotCursor(currentTimeCursor, true);
+                    });
                 }
             }
 
             const minX = Math.min(xa.range[0], xa.range[1]);
             const maxX = Math.max(xa.range[0], xa.range[1]);
+            if (!isFinite(minX) || !isFinite(maxX) || maxX <= minX) {
+                cursor.style.display = 'none';
+                return;
+            }
             if (t < minX || t > maxX) {
                 cursor.style.display = 'none';
                 return;
             }
 
-            const xPx = xa.d2p(t) + xa._offset;
-            const topPx = ya._offset;
-            const heightPx = ya._length;
+            const xLen = (typeof xa._length === 'number' && xa._length > 10) ? xa._length : Math.max(100, plotEl.clientWidth - 80);
+            const xOff = (typeof xa._offset === 'number' && isFinite(xa._offset)) ? xa._offset : 40;
+            let xRel = (typeof xa.d2p === 'function') ? xa.d2p(t) : NaN;
+            if (!isFinite(xRel)) {
+                xRel = ((t - minX) / (maxX - minX)) * xLen;
+            }
+            const xPx = xRel + xOff;
+            const topPx = (typeof ya._offset === 'number' && isFinite(ya._offset)) ? ya._offset : 10;
+            const heightPx = (typeof ya._length === 'number' && ya._length > 10) ? ya._length : Math.max(80, plotEl.clientHeight - 45);
 
             const ribbonEl = document.getElementById('plot-channel-ribbon');
             const ribbonOffset = (ribbonEl && ribbonEl.offsetParent) ? ribbonEl.offsetHeight : 0;
@@ -13336,7 +13352,9 @@
             cursor.style.display = 'block';
 
             if (badge) {
-                const sample = getInterpolatedTelemetry(t); const modeStr = sample && sample.mode ? ` · ${sample.mode}` : ''; badge.textContent = `T = ${formatFlightClock(t)}${modeStr}`;
+                const sample = getInterpolatedTelemetry(t);
+                const modeStr = sample && sample.mode ? ` · ${sample.mode}` : '';
+                badge.textContent = `T = ${formatFlightClock(t)}${modeStr}`;
             }
         }
 
