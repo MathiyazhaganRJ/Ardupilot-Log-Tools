@@ -672,9 +672,7 @@
             border-color: #cbd5e1;
             color: #0f172a;
         }
-        .msg-desc {
-            display: none !important;
-        }
+
 
         * {
             box-sizing: border-box;
@@ -12375,6 +12373,65 @@
                 resetPlotZoom();
             });
 
+            // Right-click drag to pan graph (left=select/zoom, scroll=zoom, double-click=autoscale)
+            plotEl.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+            });
+
+            let rPanState = null;
+            let rPanRaf = null;
+            plotEl.addEventListener('mousedown', function(e) {
+                if (e.button !== 2) return;
+                if (!plotEl._fullLayout || !plotEl._fullLayout.xaxis || !plotEl._fullLayout.yaxis) return;
+                const xa = plotEl._fullLayout.xaxis;
+                const ya = plotEl._fullLayout.yaxis;
+                if (!xa.range || !ya.range) return;
+                e.preventDefault();
+                e.stopPropagation();
+                rPanState = {
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    x0: Number(xa.range[0]),
+                    x1: Number(xa.range[1]),
+                    y0: Number(ya.range[0]),
+                    y1: Number(ya.range[1]),
+                    xLen: Math.max(10, xa._length || plotEl.clientWidth),
+                    yLen: Math.max(10, ya._length || plotEl.clientHeight),
+                    yFixed: !!ya.fixedrange
+                };
+            }, true);
+
+            window.addEventListener('mousemove', function(e) {
+                if (!rPanState) return;
+                const dx = e.clientX - rPanState.startX;
+                const dy = e.clientY - rPanState.startY;
+                const xSpan = rPanState.x1 - rPanState.x0;
+                const ySpan = rPanState.y1 - rPanState.y0;
+                const shiftX = -(dx / rPanState.xLen) * xSpan;
+                const shiftY = (dy / rPanState.yLen) * ySpan;
+                const nx0 = rPanState.x0 + shiftX;
+                const nx1 = rPanState.x1 + shiftX;
+
+                if (rPanRaf) cancelAnimationFrame(rPanRaf);
+                rPanRaf = requestAnimationFrame(() => {
+                    if (!rPanState) return;
+                    const upd = { 'xaxis.range': [nx0, nx1] };
+                    if (!rPanState.yFixed) {
+                        upd['yaxis.range'] = [rPanState.y0 + shiftY, rPanState.y1 + shiftY];
+                    }
+                    isRelayoutUpdating = true;
+                    Promise.resolve(Plotly.relayout('main-plot', upd)).finally(() => {
+                        isRelayoutUpdating = false;
+                    });
+                });
+            });
+
+            window.addEventListener('mouseup', function(e) {
+                if (rPanState && e.button === 2) {
+                    rPanState = null;
+                }
+            });
+
             // Click on graph to scrub / seek to that time location
             plotEl.on('plotly_click', function(data) {
                 if (data && data.points && data.points.length > 0) {
@@ -12596,7 +12653,7 @@
                 displayModeBar: true,
                 displaylogo: false,
                 modeBarButtonsToRemove: ['sendDataToCloud', 'hoverClosestCartesian', 'hoverCompareCartesian'],
-                doubleClick: 'reset'
+                doubleClick: 'autosize'
             };
 
             Plotly.react('main-plot', traces, layout, config);
