@@ -3208,19 +3208,36 @@
             flex: 1;
         }
         .msg-name {
-            font-family: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
-            font-size: 11px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 11.5px;
             font-weight: 700;
-            color: #ffffff;
+            color: #f8fafc;
             flex-shrink: 0;
+            letter-spacing: 0.1px;
         }
         .msg-desc {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            font-size: 10px;
-            color: #94a3b8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 11px;
+            font-weight: 400;
+            color: #9ca3af;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+        .field-item {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+            font-size: 11px !important;
+        }
+        .field-item .field-name {
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        [data-theme="light-clean"] .msg-name,
+        [data-theme="light-clean"] .field-item .field-name {
+            color: #0f172a !important;
+        }
+        [data-theme="light-clean"] .msg-desc {
+            color: #64748b !important;
         }
         .msg-chevron {
             font-size: 9px;
@@ -11611,8 +11628,9 @@
                 header.innerHTML = `
                     <div class="msg-header-left" title="${safeDesc}">
                         <span class="msg-name">${msgName}</span>
+                        ${desc ? `<span class="msg-desc">${desc}</span>` : ''}
                     </div>
-                    <span class="msg-chevron">&#9662;</span>
+                    <span class="msg-chevron">&#9656;</span>
                 `;
 
                 const fContainer = document.createElement('div');
@@ -11654,7 +11672,7 @@
                     fContainer.classList.toggle('expanded');
                     const chevron = header.querySelector('.msg-chevron');
                     if (chevron) {
-                        chevron.style.transform = fContainer.classList.contains('expanded') ? 'rotate(180deg)' : 'rotate(0deg)';
+                        chevron.style.transform = fContainer.classList.contains('expanded') ? 'rotate(90deg)' : 'rotate(0deg)';
                     }
                 };
 
