@@ -3864,27 +3864,34 @@
             transform: translateY(-1px);
         }
 
-        /* Compact Flight Path Color Selector & Grading Legend HUD */
+        /* Compact Flight Path Color Selector & Grading Legend HUD (Filleted Top-Left Card) */
         .path-color-hud {
             position: fixed;
             top: 14px;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 16px;
             z-index: 950;
             display: none;
             align-items: center;
             gap: 10px;
-            padding: 5px 10px;
-            background: rgba(18, 22, 30, 0.86);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            padding: 7px 11px;
+            background: rgba(18, 22, 30, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 8px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
             color: #e2e8f0;
             font-family: 'Inter', sans-serif;
             font-size: 11px;
             pointer-events: auto;
+        }
+        .floating-toolbar {
+            border-radius: 12px !important;
+            padding: 4px !important;
+            gap: 4px !important;
+        }
+        .floating-toolbar .toolbar-btn {
+            border-radius: 9px !important;
         }
         body.light-theme .path-color-hud {
             background: rgba(248, 250, 252, 0.92);
