@@ -4,12 +4,6 @@ A high-performance aeronautical telemetry analysis suite, 3D digital twin visual
 
 ---
 
-## Overview
-
-The Sharkee Flight Log Viewer provides synchronized, multi-perspective aerodynamic analysis for fixed-wing and VTOL aircraft. It combines a fast `pymavlink` binary parser, a Three.js 3D trajectory and digital twin visualizer, interactive 2D geospatial satellite mapping, Garmin-style glass cockpit instrumentation, historical flight logbook analytics, and formal LaTeX parameter reports.
-
----
-
 ## Key Capabilities
 
 ### 1. High-Speed DataFlash Binary Parser & Oscillograph
