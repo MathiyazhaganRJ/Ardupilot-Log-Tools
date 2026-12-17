@@ -127,7 +127,7 @@
 
             --header-h: 46px;
             --footer-h: 48px;
-            --sidebar-w: 290px;
+            --sidebar-w: 360px;
 
             /* Backward compatibility aliases */
             --av-cyan: var(--av-accent);
@@ -265,7 +265,7 @@
 
             --header-h: 46px;
             --footer-h: 48px;
-            --sidebar-w: 295px;
+            --sidebar-w: 360px;
 
             --av-cyan: #0284c7;
             --av-cyan-dim: #0369a1;
@@ -2516,7 +2516,7 @@
 
             --header-h: 46px;
             --footer-h: 48px;
-            --sidebar-w: 295px;
+            --sidebar-w: 360px;
 
             --av-cyan: var(--av-accent);
             --av-cyan-dim: var(--av-accent-dim);
@@ -3203,9 +3203,30 @@
         .msg-header-left {
             display: flex;
             align-items: baseline;
-            gap: 6px;
+            gap: 7px;
             overflow: hidden;
             flex: 1;
+            min-width: 0;
+        }
+        .field-left {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            overflow: hidden;
+            flex: 1;
+            min-width: 0;
+        }
+        .field-desc {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 10.5px;
+            font-weight: 400;
+            color: #9ca3af;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        [data-theme="light-clean"] .field-desc {
+            color: #64748b !important;
         }
         .msg-name {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -11603,6 +11624,68 @@
             });
         }
 
+        const ARDUPILOT_FIELD_DESCRIPTIONS = {
+            'CMD.CTot': 'Total number of mission commands',
+            'CMD.CNum': 'Index of current mission command',
+            'CMD.CId': 'MAVLink command ID',
+            'CMD.Lat': 'Command latitude',
+            'CMD.Lng': 'Command longitude',
+            'CMD.Alt': 'Command altitude',
+            'ATT.DesRoll': 'Desired roll angle',
+            'ATT.Roll': 'Actual roll angle',
+            'ATT.DesPitch': 'Desired pitch angle',
+            'ATT.Pitch': 'Actual pitch angle',
+            'ATT.DesYaw': 'Desired heading angle',
+            'ATT.Yaw': 'Actual heading angle',
+            'BARO.Alt': 'Calculated barometer altitude',
+            'BARO.Press': 'Measured atmospheric pressure',
+            'BARO.Temp': 'Barometer sensor temperature',
+            'BARO.CRt': 'Barometric climb rate',
+            'BAT.Volt': 'Measured pack voltage',
+            'BAT.Curr': 'Measured pack current',
+            'BAT.CurrTot': 'Total consumed capacity (mAh)',
+            'BAT.Temp': 'Battery sensor temperature',
+            'ARSP.Airspeed': 'Measured airspeed (EAS)',
+            'ARSP.DiffPress': 'Differential pitot pressure',
+            'ARSP.Temp': 'Airspeed sensor temperature',
+            'GPS.Status': 'GNSS fix type',
+            'GPS.NSats': 'Number of satellites in view',
+            'GPS.HDop': 'Horizontal dilution of precision',
+            'GPS.Lat': 'GNSS latitude',
+            'GPS.Lng': 'GNSS longitude',
+            'GPS.Alt': 'GNSS altitude AMSL',
+            'GPS.Spd': 'GNSS ground speed',
+            'GPS.GCrs': 'GNSS ground course',
+            'GPS.VZ': 'GNSS vertical velocity',
+            'CTUN.NavRoll': 'Target roll angle',
+            'CTUN.Roll': 'Actual roll angle',
+            'CTUN.NavPitch': 'Target pitch angle',
+            'CTUN.Pitch': 'Actual pitch angle',
+            'CTUN.ThO': 'Throttle output percentage',
+            'CTUN.As': 'Airspeed estimate',
+            'AOA.AOA': 'Angle of attack',
+            'AOA.SSA': 'Sideslip angle',
+            'AETR.Ail': 'Normalised aileron output',
+            'AETR.Elev': 'Normalised elevator output',
+            'AETR.Thr': 'Normalised throttle output',
+            'AETR.Rud': 'Normalised rudder output',
+            'AETR.Flap': 'Normalised flap output',
+            'ARM.ArmState': 'Vehicle arming state',
+            'MODE.Mode': 'Active flight mode number',
+            'MODE.ModeNum': 'Active flight mode ID',
+            'MODE.Rsn': 'Reason for mode change',
+            'IMU.GyrX': 'Gyro X-axis rate',
+            'IMU.GyrY': 'Gyro Y-axis rate',
+            'IMU.GyrZ': 'Gyro Z-axis rate',
+            'IMU.AccX': 'Accelerometer X-axis',
+            'IMU.AccY': 'Accelerometer Y-axis',
+            'IMU.AccZ': 'Accelerometer Z-axis',
+            'IMU.T': 'IMU sensor temperature',
+            'VIBE.VibeX': 'Vibration RMS X-axis',
+            'VIBE.VibeY': 'Vibration RMS Y-axis',
+            'VIBE.VibeZ': 'Vibration RMS Z-axis'
+        };
+
         function buildMessageTree(formats) {
             const treeContainer = document.getElementById('message-tree');
             if (!treeContainer) return;
@@ -11660,7 +11743,8 @@
                     }
 
                     fItem.dataset.origText = fullOrigText;
-                    fItem.innerHTML = `<span class="field-name">${displayHtml}</span><span class="plot-tag">+ PLOT</span>`;
+                    const fDesc = ARDUPILOT_FIELD_DESCRIPTIONS[`${baseName}.${col}`] || ARDUPILOT_FIELD_DESCRIPTIONS[`${msgName}.${col}`] || '';
+                    fItem.innerHTML = `<div class="field-left" title="${(fDesc || fullOrigText).replace(/"/g, '&quot;')}"><span class="field-name">${displayHtml}</span>${fDesc ? `<span class="field-desc">${fDesc}</span>` : ''}</div><span class="plot-tag">+ PLOT</span>`;
                     fItem.onclick = (e) => {
                         e.stopPropagation();
                         addFieldToPlot(`${msgName}.${col}`);
