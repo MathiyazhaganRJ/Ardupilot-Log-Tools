@@ -13,23 +13,23 @@ The Sharkee Flight Log Viewer provides synchronized, multi-perspective aerodynam
 ## Key Capabilities
 
 ### 1. High-Speed DataFlash Binary Parser & Oscillograph
-- Direct extraction of ArduPilot telemetry messages via `pymavlink` (`ATT`, `GPS`, `POS`, `BARO`, `BAT`, `ARSP`, `XKF1`, `XKF2`, `CTUN`, `RCOU`, `MODE`, `MSG`, `PARM`, `CMD`).
-- Automatic flight mode segmentation (`MANUAL`, `FBWA`, `AUTO`, `CRUISE`, `RTL`, `LOITER`, `QLOITER`, etc.) and airspeed-alive airborne time detection.
-- Interactive Plotly multi-axis oscillograph with custom formula expressions (`CHANNEL`, `CALC`, `SIGNAL`), mouse-wheel scroll zoom in/out, and synchronized replay cursor.
+- Direct extraction of ArduPilot telemetry messages via `pymavlink` (`ATT`, `GPS`, `POS`, `BARO`, `BAT`, `ARSP`, `XKF1`–`XKF5`, `CTUN`, `NTUN`, `TECS`, `RCOU`, `MODE`, `MSG`, `PARM`, `CMD`) with inline message and field descriptions.
+- Automatic flight mode segmentation (`MANUAL`, `FBWA`, `AUTO`, `CRUISE`, `RTL`, `LOITER`, `QLOITER`, etc.), airspeed-alive airborne time, distance flown, and peak `Max AMSL` altitude.
+- Interactive Plotly multi-axis oscillograph with custom formula expressions (`+ Add Expression`), `Follow Flight` vs `Free Graph` sync toggle, left-drag zoom box, right-drag pan, scroll-wheel zoom, left double-click auto-scale, and double-click Graph icon for full-screen graph mode.
 - Timely autopilot controller messages (`MSGS` live ticker and timeline drawer synced to current playback timestamp with click-to-seek).
 
 ### 2. 3D Aerodynamic Flight Visualizer (Three.js)
-- Ribbon corridor visualization showing true 3D spatial trajectory, altitude profile, and orientation.
-- 6-DOF aircraft attitude replay with roll, pitch, and yaw articulation (`Sharkee.glb`, `Endurance.glb`).
-- Multiple viewpoint modes: Orbit Camera, Chase Cam, Follow Cam, Cockpit View, and Overhead Orthographic.
+- Smooth 3D trajectory with color-grading selector and compact legend (`Flight Mode`, `Climb Rate`, `Altitude`, `Speed`, `Temp`).
+- 6-DOF aircraft attitude replay with roll, pitch, and yaw articulation (`Sharkee.glb`, `Endurance.glb`) and LXNAV glass cockpit gauges (PFD Horizon & Hawk Variometer).
+- Vertical right-side floating HUD toolbar with one-click Close-All (`Q`) toggle and multiple camera modes (Orbit, Chase, Follow, Cockpit, Overhead).
 
 ### 3. Interactive Geospatial Satellite Map (Leaflet)
-- Real-time GPS coordinate synchronization with satellite imagery (ESRI World Imagery, Google Satellite, OpenStreetMap, and optional local airfield tile cache).
-- Ground track breadcrumbs, waypoint corridors, and home elevation anchoring.
+- Real-time GPS coordinate synchronization with ESRI World Imagery, Google Satellite, and OpenStreetMap.
+- Full-resolution Leaflet Canvas track colored cleanly by `Flight Mode`, `Climb Rate`, `Altitude`, `Speed`, or `Temp` (synced with 3D view).
 
-### 4. Flight Logbook, Organizer & Parameter Reports
-- Fleet-wide historical flight logbook grouped by month with ambient temperature, prevailing wind (`m/s`), density altitude, flying weight, battery specs, and flight notes.
-- Full vehicle parameters register (`PARM`) with subsystem filter, `.param` / `.csv` export, previous-log diff, and formal LaTeX PDF / `.tex` / A4 print report generation.
+### 4. Logbook, Organizer, Debrief & LaTeX Reports
+- Fleet-wide historical `LOGBOOK` grouped by month with ambient temperature, prevailing wind (`m/s`), density altitude, flying weight, battery specs, and **Post-Flight Debrief** (`Flight Events` + `Action Before Next Flight` lists).
+- Full vehicle parameters register (`PARM`) with subsystem filter, `.param` / `.csv` export, previous-log diff, and two LaTeX report modes: **Pilot Report (2-Page)** and **Detailed Report (Full)** featuring `Field Elev`, `Max AMSL`, `Density Alt`, `Baro/Airspeed/IMU Avg Temps`, `Distance Flown`, `Wind Avg`, and Log Viewer battery mAh override.
 
 ---
 
@@ -140,8 +140,25 @@ python server.py --headless  # Run server only at http://localhost:8085/index.ht
 ---
 
 ## Quick Controls & Shortcuts
-- **`Space`**: Play / Pause log playback (when outside modals and text fields)
-- **`Left` / `Right` Arrow**: Step playback backward / forward by 2 seconds
-- **Mouse Wheel over Plot**: Zoom in / zoom out along the flight time axis (`Double-Click` to reset zoom)
-- **Click anywhere on Plot or Message row**: Seek replay, 3D model, and 2D map directly to that timestamp
-- **`Esc`**: Close the active modal dialog
+
+### Mouse & Plot Controls
+- **Left-Click Drag (Plot)**: Box-zoom / select time region (`Double-Click Left` to auto-scale)
+- **Right-Click Drag (Plot)**: Pan horizontally and vertically across the graph
+- **Mouse Wheel (Plot)**: Zoom in / zoom out along the flight time axis
+- **Double-Click Graph Icon**: Toggle Full-Screen Graph mode (`Single-Click` toggles split view)
+- **Click on Plot or Message Row**: Seek replay, 3D model, and 2D map directly to that timestamp
+
+### Keyboard Shortcuts *(disabled while typing in inputs/modals)*
+| Key | Action |
+| :--- | :--- |
+| **`Space`** | Play / Pause flight log replay |
+| **`Left` / `Right` Arrow** | Step replay backward / forward (`2s`) |
+| **`1` / `2` / `3`** | Switch between **3D Spatial Twin**, **2D Tactical Map**, and **Logbook** |
+| **`4`** | Cycle flight path color mode (`Mode` → `Climb` → `Altitude` → `Speed` → `Temp`) |
+| **`C` / `E` / `H`** | Toggle **Compass**, **Engine (EIS)**, or **HUD** (PFD / Hawk Vario) |
+| **`W` / `M` / `F`** | Toggle **Waypoints**, **2D/3D Topography**, or **Flight Telemetry** panel |
+| **`A` / `O`** | Toggle **Atmospheric** panel or **Servo Outputs** panel |
+| **`[` / `]`** | Flip LXNAV dial (**PFD Horizon** ↔ **Hawk Vario**) |
+| **`Q`** | **Close All** opened tabs/panels (`Q` again to restore) |
+| **`R` / `P` / `L`** | Open **Report**, open **Parameters** table, or toggle **Light / Dark** theme |
+| **`Esc`** | Close active modal dialog |
