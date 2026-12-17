@@ -3887,12 +3887,29 @@
             pointer-events: auto;
         }
         .floating-toolbar {
+            flex-direction: column !important;
+            top: 14px !important;
+            right: 12px !important;
+            background: rgba(16, 20, 26, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border-radius: 12px !important;
-            padding: 4px !important;
+            padding: 5px !important;
             gap: 4px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        body.light-theme .floating-toolbar {
+            background: rgba(248, 250, 252, 0.92);
+            border-color: #cbd5e1;
         }
         .floating-toolbar .toolbar-btn {
             border-radius: 9px !important;
+            width: 32px !important;
+            height: 32px !important;
+        }
+        #lxnav-mfd-widget, #eis-widget, #terrain-graph-container, #actuators-panel {
+            margin-right: 46px;
         }
         body.light-theme .path-color-hud {
             background: rgba(248, 250, 252, 0.92);
