@@ -2781,6 +2781,105 @@
             color: #ffffff;
         }
 
+        /* Left Sidebar Plot | Tools Tab Separation */
+        .sidebar-main-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 8px 12px;
+            background: #0f1013;
+            border-bottom: 1px solid var(--av-border);
+            flex-shrink: 0;
+        }
+        .sidebar-main-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border-radius: 9px;
+            border: 1px solid #242a36;
+            background: #14171f;
+            color: #94a3b8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .sidebar-main-tab:hover {
+            color: #f8fafc;
+            border-color: #3b4456;
+        }
+        .sidebar-main-tab.active {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: #22c55e;
+            color: #4ade80;
+            font-weight: 700;
+        }
+        .sidebar-tool-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #14171f;
+            border: 1px solid #242a36;
+            border-radius: 10px;
+            color: #e2e8f0;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.15s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .sidebar-tool-card:hover {
+            border-color: #22c55e;
+            background: #181d27;
+        }
+        .sidebar-tool-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+        .sidebar-tool-sub {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        .sidebar-tool-kbd {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: #0d1016;
+            border: 1px solid #2a3140;
+            color: #22c55e;
+            white-space: nowrap;
+        }
+        [data-theme="light-clean"] .sidebar-main-tabs {
+            background: #f8fafc !important;
+            border-bottom-color: #cbd5e1 !important;
+        }
+        [data-theme="light-clean"] .sidebar-main-tab,
+        [data-theme="light-clean"] .sidebar-tool-card {
+            background: #ffffff !important;
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        [data-theme="light-clean"] .sidebar-tool-title { color: #0f172a !important; }
+        [data-theme="light-clean"] .sidebar-main-tab.active {
+            background: rgba(34, 197, 94, 0.12) !important;
+            border-color: #16a34a !important;
+            color: #15803d !important;
+        }
+        [data-theme="light-clean"] .sidebar-tool-kbd {
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            color: #15803d !important;
+        }
+
         /* Filleted Landing Page & 3-Metric Summary Cards */
         .uav-file-capsule {
             display: flex;
@@ -7072,6 +7171,19 @@
                 </div>
             </div>
 
+            <!-- Left Sidebar Tab Separation: Plot | Tools -->
+            <div class="sidebar-main-tabs">
+                <button type="button" id="btn-sidebar-tab-plot" class="sidebar-main-tab active" onclick="switchSidebarMainTab('plot')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                    <span>Plot</span>
+                </button>
+                <button type="button" id="btn-sidebar-tab-tools" class="sidebar-main-tab" onclick="switchSidebarMainTab('tools')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                    <span>Tools</span>
+                </button>
+            </div>
+
+            <div id="sidebar-pane-plot" style="display: flex; flex-direction: column; flex: 1; min-height: 0; overflow: hidden;">
             <!-- Plots Setup Section -->
             <div class="sidebar-section">
                 <div class="uav-collapsible-title" onclick="toggleUavSection('plots-setup-wrapper', this)">
@@ -7132,6 +7244,45 @@
                     <div id="message-tree" style="flex: 1; overflow-y: auto;"></div>
                     <div id="parameters-tree" style="flex: 1; overflow-y: auto; display: none;"></div>
                 </div>
+            </div>
+            </div> <!-- /sidebar-pane-plot -->
+
+            <div id="sidebar-pane-tools" style="display: none; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; padding: 12px; gap: 8px; box-sizing: border-box;">
+                <button type="button" class="sidebar-tool-card" onclick="openLogReportModal()">
+                    <div>
+                        <div class="sidebar-tool-title">Flight Report (PDF / LaTeX)</div>
+                        <div class="sidebar-tool-sub">2-Page Pilot Report or Detailed Diff</div>
+                    </div>
+                    <span class="sidebar-tool-kbd">R</span>
+                </button>
+                <button type="button" class="sidebar-tool-card" onclick="openParametersModal()">
+                    <div>
+                        <div class="sidebar-tool-title">Vehicle Parameters Table</div>
+                        <div class="sidebar-tool-sub">Search &amp; inspect all logged PARM values</div>
+                    </div>
+                    <span class="sidebar-tool-kbd">P</span>
+                </button>
+                <button type="button" class="sidebar-tool-card" onclick="openFlightNotesModal()">
+                    <div>
+                        <div class="sidebar-tool-title">Post-Flight Debrief</div>
+                        <div class="sidebar-tool-sub">Log Flight Events &amp; Action Items</div>
+                    </div>
+                    <span class="sidebar-tool-kbd">NOTES</span>
+                </button>
+                <button type="button" class="sidebar-tool-card" onclick="toggleGraphFollowMode()">
+                    <div>
+                        <div class="sidebar-tool-title">Graph Follow / Free Sync</div>
+                        <div class="sidebar-tool-sub">Pan oscillograph automatically with flight</div>
+                    </div>
+                    <span class="sidebar-tool-kbd">SYNC</span>
+                </button>
+                <button type="button" class="sidebar-tool-card" onclick="openOrganizerModal()">
+                    <div>
+                        <div class="sidebar-tool-title">Organize &amp; Archive Logs</div>
+                        <div class="sidebar-tool-sub">Sort .bin files by Year &amp; Date</div>
+                    </div>
+                    <span class="sidebar-tool-kbd">ORG</span>
+                </button>
             </div>
             </div> <!-- /sidebar-telemetry-content -->
 
@@ -10138,6 +10289,18 @@
                 });
             });
             ro.observe(row);
+        }
+
+        function switchSidebarMainTab(tabName) {
+            const isTools = (tabName === 'tools');
+            const plotPane = document.getElementById('sidebar-pane-plot');
+            const toolsPane = document.getElementById('sidebar-pane-tools');
+            const btnPlot = document.getElementById('btn-sidebar-tab-plot');
+            const btnTools = document.getElementById('btn-sidebar-tab-tools');
+            if (plotPane) plotPane.style.display = isTools ? 'none' : 'flex';
+            if (toolsPane) toolsPane.style.display = isTools ? 'flex' : 'none';
+            if (btnPlot) btnPlot.classList.toggle('active', !isTools);
+            if (btnTools) btnTools.classList.toggle('active', isTools);
         }
 
         function toggleSidebar() {
